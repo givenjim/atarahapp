@@ -5,10 +5,14 @@ services:
     name: atarah-api
     runtime: docker
     plan: free
+    branch: main
     dockerfilePath: ./Dockerfile.backend
     dockerContext: .
     healthCheckPath: /health/ready
     envVars:
+      # Free plan sleeps after ~15 min idle; the API pings its own public /health/live every 10 min (see DEVELOPMENT.md).
+      - key: ATARAH_KEEP_ALIVE_MINUTES
+        value: '10'
       - key: ATARAH_REDIS_URL
         fromService:
           type: keyvalue
