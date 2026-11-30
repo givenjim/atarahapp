@@ -27,6 +27,10 @@ export class AppConfigService {
   get publicUrl(): string {
     return this.env.ATARAH_PUBLIC_URL;
   }
+  /** Minutes between self-pings that keep a free host awake; 0 is off. */
+  get keepAliveMinutes(): number {
+    return this.env.ATARAH_KEEP_ALIVE_MINUTES;
+  }
   get corsOrigins(): string[] {
     return this.env.ATARAH_CORS_ORIGINS;
   }

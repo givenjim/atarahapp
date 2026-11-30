@@ -28,6 +28,12 @@ export const envSchema = z
      */
     ATARAH_TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
     ATARAH_PUBLIC_URL: z.string().url(),
+    /**
+     * Keep a free hosted plan awake: every N minutes the API requests its own public `/health/live`, which counts as
+     * outside traffic for the host's idle timer (Render free sleeps after about 15 minutes). 0 turns it off. Use 10
+     * on the free hosted dev API; leave 0 locally and in tests.
+     */
+    ATARAH_KEEP_ALIVE_MINUTES: z.coerce.number().int().min(0).max(14).default(0),
     ATARAH_CORS_ORIGINS: csv,
 
     /** Supabase transaction pooler (port 6543 in the cloud), connecting as the `atarah_backend` role. */
