@@ -141,6 +141,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             ? () => context.push(Routes.mentorTools)
                             : name == l10n.mnBecomeMentor
                             ? () => context.push(Routes.mentorApply)
+                            : name == l10n.pfSellerTools
+                            ? () => context.push(Routes.myListings)
                             : () => _soon('p2', name),
                       ),
                   ],

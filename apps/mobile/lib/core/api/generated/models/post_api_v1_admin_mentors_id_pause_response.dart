@@ -10,15 +10,15 @@ part 'post_api_v1_admin_mentors_id_pause_response.g.dart';
 
 @JsonSerializable()
 class PostApiV1AdminMentorsIdPauseResponse {
-  const PostApiV1AdminMentorsIdPauseResponse({
-    required this.data,
-    this.meta,
-  });
-  
-  factory PostApiV1AdminMentorsIdPauseResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminMentorsIdPauseResponseFromJson(json);
-  
+  const PostApiV1AdminMentorsIdPauseResponse({required this.data, this.meta});
+
+  factory PostApiV1AdminMentorsIdPauseResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1AdminMentorsIdPauseResponseFromJson(json);
+
   final AdminMentorDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1AdminMentorsIdPauseResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1AdminMentorsIdPauseResponseToJson(this);
 }

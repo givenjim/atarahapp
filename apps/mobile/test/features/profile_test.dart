@@ -117,21 +117,31 @@ void main() {
       expect(find.text('Save changes'), findsOneWidget);
     });
 
-    testWidgets('tools appear only for mentors and sellers', (t) async {
-      await openApp(t);
-      expect(find.text('Your tools'), findsNothing);
-      expect(find.text('Mentor tools'), findsNothing);
-    });
+    testWidgets(
+      'a plain member is offered "Become a mentor", not mentor or seller tools',
+      (t) async {
+        final h = await openApp(t);
+        expect(find.text('Your tools'), findsOneWidget);
+        expect(find.text('Become a mentor'), findsOneWidget);
+        expect(find.text('Mentor tools'), findsNothing);
+        expect(find.text('Seller tools'), findsNothing);
+        await tapText(t, 'Become a mentor');
+        expect(h.path, '/mentorship/apply');
+      },
+    );
 
     testWidgets(
-      'a mentor sees mentor tools, which open the Phase 2 placeholder',
+      'a mentor sees mentor tools, which open the real mentor tools screen',
       (t) async {
-        await openApp(t, user: fakeUser(roles: const [MeDtoRoles.mentor]));
+        final h = await openApp(
+          t,
+          user: fakeUser(roles: const [MeDtoRoles.mentor]),
+        );
         expect(find.text('Your tools'), findsOneWidget);
         expect(find.text('Mentor tools'), findsOneWidget);
         expect(find.text('Seller tools'), findsNothing);
         await tapText(t, 'Mentor tools');
-        expect(find.text('Soon · P2'), findsOneWidget);
+        expect(h.path, '/mentorship/tools');
       },
     );
 

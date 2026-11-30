@@ -4,6 +4,7 @@ import 'package:atarah/core/l10n/app_localizations.dart';
 import 'package:atarah/core/routing/routes.dart';
 import 'package:atarah/features/mentorship/mentor_apply_screen.dart';
 import 'package:atarah/features/mentorship/mentor_manage_screens.dart';
+import 'package:atarah/features/mentorship/mentor_requests_screen.dart';
 import 'package:atarah/features/mentorship/mentor_screen.dart';
 import 'package:atarah/features/mentorship/mentor_tools_screen.dart';
 import 'package:atarah/features/mentorship/mentors_list_screen.dart';
@@ -241,8 +242,8 @@ void main() {
       expect(find.text('Book session · KES 1,000'), findsOneWidget);
       await t.tap(find.text('Book session · KES 1,000'));
       await t.pumpAndSettle();
-      // Booking is P2-M5: until then the button opens the labelled "Soon" screen.
-      expect(visited.any((v) => v.startsWith('/soon/p2')), isTrue);
+      // The button opens the booking flow for the chosen session type.
+      expect(visited, contains('/mentors/m-1/book?session=s-2'));
     });
 
     testWidgets('the premium gate screen explains Pro', (t) async {

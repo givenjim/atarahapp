@@ -157,6 +157,12 @@ class _PassportScreenState extends ConsumerState<PassportScreen> {
                         icon: LucideIcons.fileText,
                         onPressed: () => context.push(Routes.cv),
                       ),
+                      AtButton(
+                        label: l10n.vfGetVerified,
+                        variant: AtButtonVariant.tertiary,
+                        icon: LucideIcons.badgeCheck,
+                        onPressed: () => context.push(Routes.verification),
+                      ),
                     ],
                   ),
                 ),

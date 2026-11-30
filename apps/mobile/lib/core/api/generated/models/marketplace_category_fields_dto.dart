@@ -17,9 +17,10 @@ class MarketplaceCategoryFieldsDto {
     this.sortOrder,
     this.isActive,
   });
-  
-  factory MarketplaceCategoryFieldsDto.fromJson(Map<String, Object?> json) => _$MarketplaceCategoryFieldsDtoFromJson(json);
-  
+
+  factory MarketplaceCategoryFieldsDto.fromJson(Map<String, Object?> json) =>
+      _$MarketplaceCategoryFieldsDtoFromJson(json);
+
   final String name;
 
   /// Lucide icon name.

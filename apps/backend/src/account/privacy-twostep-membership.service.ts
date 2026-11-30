@@ -4,13 +4,10 @@ import { type Redis } from 'ioredis';
 import { ApiException } from '../common/api.exception';
 import { DEFAULT_VISIBILITY } from '../creative/sections';
 import { ProfileService } from '../creative/profile.service';
-import { PlatformSettingsService } from '../feature-flags/platform-settings.service';
 import { SecurityService } from '../identity/security.service';
-import { UserViewService } from '../identity/user-view.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { REDIS } from '../redis/redis.module';
 import {
-  type MembershipViewDto,
   type PrivacyDto,
   type PrivacyFieldKey,
   type TwoStepDto,
@@ -127,41 +124,5 @@ export class TwoStepService {
     }
     await this.redis.del(`2fa:on:${userId}`).catch(() => undefined);
     return this.get(userId);
-  }
-}
-
-/** The six rows of the Free versus Pro table (prototype). */
-const COMPARISON: MembershipViewDto['comparison'] = [
-  { label: 'Creative Passport & portfolio', free: true, pro: true },
-  { label: 'Opportunities & Skill Labs', free: true, pro: true },
-  { label: 'Community & groups', free: true, pro: true },
-  { label: 'Mentorship booking', free: false, pro: true },
-  { label: 'Verified Creative', free: false, pro: true },
-  { label: 'Reduced marketplace fees', free: false, pro: true },
-];
-
-/** Read-only in Phase 1: the current plan, the price and what Pro adds. Upgrading is Phase 2. */
-@Injectable()
-export class MembershipViewService {
-  constructor(
-    private readonly views: UserViewService,
-    private readonly settings: PlatformSettingsService,
-  ) {}
-
-  async get(userId: string): Promise<MembershipViewDto> {
-    const [me, minor, currency] = await Promise.all([
-      this.views.me(userId),
-      this.settings.get<number>('membership.pro.price_minor', 120_000),
-      this.settings.get<string>('membership.pro.currency', 'KES'),
-    ]);
-    const price = (minor / 100).toLocaleString('en-KE', { maximumFractionDigits: 0 });
-    return {
-      plan: me.membership.plan,
-      status: me.membership.status,
-      currentPeriodEnd: me.membership.currentPeriodEnd,
-      proPriceLabel: `${currency} ${price} a month`,
-      comparison: COMPARISON,
-      scholarshipNote: 'Students and programme participants may qualify for free Pro access.',
-    };
   }
 }

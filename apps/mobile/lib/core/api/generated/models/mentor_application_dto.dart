@@ -28,9 +28,10 @@ class MentorApplicationDto {
     this.reviewerNotes,
     this.reviewedAt,
   });
-  
-  factory MentorApplicationDto.fromJson(Map<String, Object?> json) => _$MentorApplicationDtoFromJson(json);
-  
+
+  factory MentorApplicationDto.fromJson(Map<String, Object?> json) =>
+      _$MentorApplicationDtoFromJson(json);
+
   final String id;
   final MentorApplicationStatus status;
   final String headline;

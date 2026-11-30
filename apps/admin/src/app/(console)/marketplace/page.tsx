@@ -85,8 +85,8 @@ export default async function ListingQueuePage({ searchParams }: { searchParams:
                   render: (l) => (
                     <details>
                       <summary>
-                        <strong>{l.title}</strong> · {l.type === 'PRODUCT' ? 'Product' : 'Service'} ·{' '}
-                        {l.categoryName}
+                        <strong>{l.title}</strong> · {l.type === 'PRODUCT' ? 'Product' : 'Service'}{' '}
+                        · {l.categoryName}
                       </summary>
                       <p>{l.description}</p>
                       {l.includedItems.length ? (

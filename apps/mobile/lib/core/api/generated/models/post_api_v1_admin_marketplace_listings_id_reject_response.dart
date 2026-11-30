@@ -14,11 +14,14 @@ class PostApiV1AdminMarketplaceListingsIdRejectResponse {
     required this.data,
     this.meta,
   });
-  
-  factory PostApiV1AdminMarketplaceListingsIdRejectResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminMarketplaceListingsIdRejectResponseFromJson(json);
-  
+
+  factory PostApiV1AdminMarketplaceListingsIdRejectResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1AdminMarketplaceListingsIdRejectResponseFromJson(json);
+
   final AdminListingDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1AdminMarketplaceListingsIdRejectResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1AdminMarketplaceListingsIdRejectResponseToJson(this);
 }

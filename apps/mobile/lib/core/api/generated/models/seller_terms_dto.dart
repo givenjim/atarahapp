@@ -14,9 +14,10 @@ class SellerTermsDto {
     required this.title,
     required this.body,
   });
-  
-  factory SellerTermsDto.fromJson(Map<String, Object?> json) => _$SellerTermsDtoFromJson(json);
-  
+
+  factory SellerTermsDto.fromJson(Map<String, Object?> json) =>
+      _$SellerTermsDtoFromJson(json);
+
   final String version;
 
   /// True while the text is the placeholder, not the owner-approved terms.

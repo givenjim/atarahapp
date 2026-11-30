@@ -10,13 +10,11 @@ part 'report_listing_dto.g.dart';
 
 @JsonSerializable()
 class ReportListingDto {
-  const ReportListingDto({
-    required this.reason,
-    this.note,
-  });
-  
-  factory ReportListingDto.fromJson(Map<String, Object?> json) => _$ReportListingDtoFromJson(json);
-  
+  const ReportListingDto({required this.reason, this.note});
+
+  factory ReportListingDto.fromJson(Map<String, Object?> json) =>
+      _$ReportListingDtoFromJson(json);
+
   final ReportReason reason;
   final String? note;
 

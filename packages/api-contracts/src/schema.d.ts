@@ -4212,6 +4212,358 @@ export interface paths {
         patch: operations["setDisabled"];
         trace?: never;
     };
+    "/api/v1/mentorship/bookings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list"];
+        put?: never;
+        post: operations["create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mentorship/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["payments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mentorship/my-mentors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["yourMentors"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mentorship/bookings/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mentorship/bookings/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mentorship/bookings/{id}/reschedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reschedule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mentorship/bookings/{id}/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["feedback"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mentorship/bookings/{id}/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["calendar"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/mentor/bookings/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["setLink"];
+        trace?: never;
+    };
+    "/api/v1/me/mentor/bookings/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["accept"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/mentor/bookings/{id}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["decline"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/mentor/bookings/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/mentorship/bookings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/mentorship/bookings/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/mentorship/bookings/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/mentorship/bookings/{id}/no-show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["noShow"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/mentorship/bookings/{id}/refund": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["refund"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/mentorship/payouts/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["payoutReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/mentorship/payouts/report.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["payoutCsv"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/mentorship/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["feedback"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/mentorship/feedback/{id}/hide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["hide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/mentorship/feedback/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["restore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/saved": {
         parameters: {
             query?: never;
@@ -4590,6 +4942,406 @@ export interface paths {
         get: operations["shares"];
         put?: never;
         post: operations["createShare"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/verification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["verificationOverview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/verification/creative": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["verificationCreative"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/verification/creative/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["startCreativeVerification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/verification/skills/{skillId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["verificationSkill"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/verification/skills/{skillId}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["startSkillVerification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/verification/cases/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["verificationCase"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/verification/cases/{id}/uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["requestEvidenceUpload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/verification/cases/{id}/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addVerificationEvidence"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/verification/cases/{id}/evidence/{evidenceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["removeVerificationEvidence"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/verification/cases/{id}/references": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addVerificationReference"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/verification/cases/{id}/references/{referenceId}/resend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["resendVerificationReference"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/verification/cases/{id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["submitVerification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/verification/references/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["verificationReferenceRequest"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/verification/references/{token}/respond": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["respondToVerificationReference"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/verification/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["verificationSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/verification/sla": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["verificationSla"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/verification/cases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["verificationCases"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/verification/cases/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["verificationCaseDetail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/verification/cases/{id}/claim": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["claimVerificationCase"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/verification/cases/{id}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["releaseVerificationCase"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/verification/cases/{id}/evidence/{evidenceId}/access": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["verificationEvidenceAccess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/verification/cases/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["approveVerificationCase"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/verification/cases/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["rejectVerificationCase"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/verification/cases/{id}/request-info": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["requestVerificationInfo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/verification/cases/{id}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["revokeVerification"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5022,6 +5774,438 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["cancelRefund"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/finance/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/finance/membership-revenue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["membershipRevenue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/finance/mentorship-earnings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["mentorshipEarnings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/finance/payouts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["payouts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/finance/failed-payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["failed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/finance/payouts.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["payoutsCsv"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/finance/ledger.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ledgerCsv"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/finance/payments.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["paymentsCsv"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/finance/reconciliation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reconcile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/membership/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/membership/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["resume"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/scholarship": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["apply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/scholarship/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["withdraw"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/scholarship/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["evidence"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/memberships": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/memberships/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["report"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/memberships/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/memberships/grant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["grant"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/memberships/{id}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["revoke"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/memberships/{id}/extend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["extend"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/membership-plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["plan"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/membership-plan/price": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["setPrice"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/scholarships": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["scholarshipList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/scholarships/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["scholarship"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/scholarships/{id}/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["evidence"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/scholarships/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/scholarships/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reject"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5977,6 +7161,8 @@ export interface components {
             displayName: string;
             avatarUrl: string | null;
             headline: string | null;
+            /** @description Verified Creative: an active identity badge (P2-M6). */
+            verified: boolean;
             discipline: components["schemas"]["DisciplineLite"] | null;
             specialisations: components["schemas"]["TaxonomyItemDto"][];
             openToCommissions: boolean;
@@ -6180,6 +7366,11 @@ export interface components {
             level?: "BEGINNER" | "INTERMEDIATE" | "ADVANCED" | "EXPERT" | null;
             /** @enum {string} */
             source: "SELF_DECLARED" | "LEARNING" | "VERIFIED";
+            /**
+             * @description Skill verification (P2-M6). Public views show VERIFIED or NOT_SUBMITTED only.
+             * @enum {string}
+             */
+            verificationStatus: "NOT_SUBMITTED" | "SUBMITTED" | "UNDER_REVIEW" | "VERIFIED" | "REJECTED" | "EXPIRED" | "REVOKED";
             /** @description Published projects of yours that use this skill. */
             projectCount: number;
         };
@@ -7450,7 +8641,6 @@ export interface components {
             openReports: number;
         };
         ReasonDto: {
-            /** @description Recorded in the audit log; the member sees it for rejections. */
             reason: string;
         };
         SetDirectPublishDto: {
@@ -8390,30 +9580,43 @@ export interface components {
         AdminCaseDetailDto: {
             /** Format: uuid */
             id: string;
-            targetType: components["schemas"]["ReportTargetType"];
-            /** Format: uuid */
-            targetId: string;
-            status: components["schemas"]["ReportStatus"];
-            priority: components["schemas"]["ModerationPriority"];
-            reportCount: number;
-            topReason: components["schemas"]["ReportReason"];
-            assignee: components["schemas"]["AdminPersonRefDto"] | null;
-            /** @description Whose content or account is reported. */
-            author: components["schemas"]["AdminPersonRefDto"] | null;
-            /** @description A short excerpt of what was reported. */
-            preview: string | null;
-            /** @description Hours since the first report. */
+            subjectType: components["schemas"]["VerificationSubjectType"];
+            status: components["schemas"]["VerificationStatus"];
+            applicantName: string;
+            applicantHandle?: string | null;
+            subjectLabel?: string | null;
+            /** Format: date-time */
+            submittedAt?: string | null;
+            /** @description Hours since submission (0 for a draft). */
             ageHours: number;
             /** Format: date-time */
-            createdAt: string;
+            slaDueAt?: string | null;
+            overdue: boolean;
+            /** Format: uuid */
+            reviewerId?: string | null;
+            reviewerName?: string | null;
+            /** @description The caller is the applicant, so cannot review this case. */
+            isOwnCase: boolean;
+            /** @description The caller is the assigned reviewer. */
+            assignedToMe: boolean;
             /** Format: date-time */
-            resolvedAt: string | null;
-            content: components["schemas"]["AdminCaseContentDto"];
-            reports: components["schemas"]["AdminCaseReportDto"][];
-            /** @description Oldest first. Append-only. */
-            history: components["schemas"]["AdminCaseActionDto"][];
-            /** @description The decisions that make sense for this kind of target. */
-            allowedActions: components["schemas"]["ModerationAction"][];
+            expiresAt?: string | null;
+            requirements: components["schemas"]["RequirementStateDto"][];
+            evidence: components["schemas"]["AdminEvidenceDto"][];
+            references: components["schemas"]["AdminReferenceDto"][];
+            events: components["schemas"]["AdminEventDto"][];
+            previousDecisions: components["schemas"]["AdminPriorCaseDto"][];
+            decisionNotes?: string | null;
+            feedback?: string | null;
+            moreInfoNote?: string | null;
+            /** @description The caller may open files: they are the assigned reviewer and not the applicant. */
+            canViewEvidence: boolean;
+            /** @description The caller may approve, reject or ask for more information. */
+            canDecide: boolean;
+            applicantMemberSince?: string | null;
+            applicantHeadline?: string | null;
+            /** @description Whether a confirmed reference exists (needed to approve a Verified Creative). */
+            hasConfirmedReference: boolean;
         };
         AssignCaseBodyDto: {
             /**
@@ -8825,16 +10028,27 @@ export interface components {
             sessionCount?: number;
             active?: boolean;
         };
+        /** @enum {string} */
+        BookingStatus: "PENDING_PAYMENT" | "CONFIRMED" | "COMPLETED" | "CANCELLED_BY_MENTEE" | "CANCELLED_BY_MENTOR" | "DECLINED_BY_MENTOR" | "NO_SHOW" | "PAYMENT_FAILED";
         BookingRequestDto: {
             /** Format: uuid */
             id: string;
+            status: components["schemas"]["BookingStatus"];
             menteeName: string;
+            menteeAvatarUrl?: string | null;
             sessionName: string;
+            durationMinutes: number;
             /** Format: date-time */
             startsAt: string;
             /** Format: date-time */
             endsAt: string;
-            status: string;
+            objective?: string | null;
+            meetingLink?: string | null;
+            /** @description The mentor has accepted (acknowledged) the booking. */
+            accepted: boolean;
+            priceMinor: number;
+            currency: string;
+            canCancel: boolean;
         };
         ApplicantRefDto: {
             /** Format: uuid */
@@ -8919,6 +10133,300 @@ export interface components {
             /** @description true switches the session type off for members; false allows it again. */
             disabled: boolean;
             note?: string;
+        };
+        BookingMentorDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            userId: string;
+            name: string;
+            avatarUrl?: string | null;
+            headline: string;
+        };
+        CancellationPolicyDto: {
+            freeHours: number;
+            lateRefundPercent: number;
+        };
+        CancelPreviewDto: {
+            percent: number;
+            /** @description Minor units. */
+            amountMinor: number;
+        };
+        BookingFeedbackViewDto: {
+            rating: number;
+            comment?: string | null;
+        };
+        BookingDto: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["BookingStatus"];
+            mentor: components["schemas"]["BookingMentorDto"];
+            /** Format: uuid */
+            sessionTypeId: string;
+            sessionName: string;
+            durationMinutes: number;
+            /** @example VIDEO_CALL */
+            format: string;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            objective?: string | null;
+            /**
+             * Format: date-time
+             * @description While PENDING_PAYMENT: when the slot hold ends.
+             */
+            holdExpiresAt?: string | null;
+            /** @description Minor units. */
+            priceMinor: number;
+            /** @description Service fee, minor units. */
+            feeMinor: number;
+            /** @example KES 0 · Pro member */
+            feeLabel: string;
+            /** @description Minor units. */
+            totalMinor: number;
+            currency: string;
+            policy: components["schemas"]["CancellationPolicyDto"];
+            menteeTimeZone: string;
+            /** @description Only while the session can be joined (15 minutes before the start until it ends). */
+            meetingLink?: string | null;
+            /** @description The mentor has set a meeting link. */
+            hasMeetingLink: boolean;
+            canJoin: boolean;
+            canReschedule: boolean;
+            canCancel: boolean;
+            /** @description What cancelling right now would refund. */
+            cancelPreview: components["schemas"]["CancelPreviewDto"];
+            accepted: boolean;
+            /** Format: uuid */
+            paymentId?: string | null;
+            receiptNumber?: string | null;
+            refundPercent?: number | null;
+            refundMinor?: number | null;
+            cancelReason?: string | null;
+            feedback: components["schemas"]["BookingFeedbackViewDto"] | null;
+            /** @description The session is over and the member has not rated it yet. */
+            canRate: boolean;
+            rescheduleCount: number;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        CreateBookingDto: {
+            /**
+             * Format: uuid
+             * @description The mentor profile id (`MentorCard.id`).
+             */
+            mentorId: string;
+            /** Format: uuid */
+            sessionTypeId: string;
+            /**
+             * Format: date-time
+             * @description A slot start returned by `GET /mentors/{id}/slots`.
+             */
+            startsAt: string;
+            /** @description What the member wants from the session. */
+            objective?: string;
+            /**
+             * @description The member time zone, for labels.
+             * @example Africa/Nairobi
+             */
+            timeZone?: string;
+        };
+        BookingPaymentDto: {
+            /** Format: uuid */
+            paymentId: string;
+            /** Format: uuid */
+            bookingId?: string | null;
+            amountMinor: number;
+            refundedMinor: number;
+            currency: string;
+            /** @example SUCCEEDED */
+            status: string;
+            receiptNumber?: string | null;
+            /** Format: date-time */
+            paidAt: string;
+            sessionName?: string | null;
+            mentorName?: string | null;
+        };
+        YourMentorDto: {
+            mentor: components["schemas"]["BookingMentorDto"];
+            sessionsTogether: number;
+            /** Format: date-time */
+            lastSessionAt: string;
+        };
+        CancelBookingDto: {
+            reason?: string;
+        };
+        RescheduleBookingDto: {
+            /** Format: date-time */
+            startsAt: string;
+        };
+        BookingFeedbackDto: {
+            rating: number;
+            comment?: string;
+        };
+        MentorBookingDto: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["BookingStatus"];
+            menteeName: string;
+            menteeAvatarUrl?: string | null;
+            sessionName: string;
+            durationMinutes: number;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            objective?: string | null;
+            meetingLink?: string | null;
+            /** @description The mentor has accepted (acknowledged) the booking. */
+            accepted: boolean;
+            priceMinor: number;
+            currency: string;
+            canCancel: boolean;
+        };
+        SetMeetingLinkDto: {
+            /** @description https link for this session. Null clears it (the profile default is not used again). */
+            meetingLink?: Record<string, never> | null;
+        };
+        AdminPersonDto: {
+            /** Format: uuid */
+            userId: string;
+            name: string;
+            email?: string | null;
+        };
+        AdminBookingDto: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["BookingStatus"];
+            mentee: components["schemas"]["AdminPersonDto"];
+            mentor: components["schemas"]["AdminPersonDto"];
+            sessionName: string;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            totalMinor: number;
+            currency: string;
+            refundMinor?: number | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        /** @enum {string} */
+        NoShowParty: "MENTEE" | "MENTOR";
+        AdminBookingPaymentDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example SUCCEEDED */
+            status: string;
+            amountMinor: number;
+            refundedMinor: number;
+            platformFeeMinor: number;
+            receiptNumber?: string | null;
+        };
+        AdminBookingRefundDto: {
+            /** Format: uuid */
+            id: string;
+            amountMinor: number;
+            /** @example SUCCEEDED */
+            status: string;
+            reason: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        AdminBookingLedgerDto: {
+            /** Format: uuid */
+            id: string;
+            /** @example PAYMENT */
+            type: string;
+            grossMinor: number;
+            platformFeeMinor: number;
+            netMinor: number;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        /** @enum {string} */
+        FeedbackVisibility: "VISIBLE" | "HIDDEN";
+        AdminFeedbackDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            bookingId: string;
+            menteeName: string;
+            mentorName: string;
+            rating: number;
+            comment?: string | null;
+            visibility: components["schemas"]["FeedbackVisibility"];
+            moderationNote?: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        AdminBookingDetailDto: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["BookingStatus"];
+            mentee: components["schemas"]["AdminPersonDto"];
+            mentor: components["schemas"]["AdminPersonDto"];
+            sessionName: string;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string;
+            totalMinor: number;
+            currency: string;
+            refundMinor?: number | null;
+            /** Format: date-time */
+            createdAt: string;
+            objective?: string | null;
+            meetingLink?: string | null;
+            cancelReason?: string | null;
+            noShowParty?: components["schemas"]["NoShowParty"] | null;
+            accepted: boolean;
+            rescheduleCount: number;
+            payment?: components["schemas"]["AdminBookingPaymentDto"] | null;
+            refunds: components["schemas"]["AdminBookingRefundDto"][];
+            ledger: components["schemas"]["AdminBookingLedgerDto"][];
+            feedback?: components["schemas"]["AdminFeedbackDto"] | null;
+        };
+        AdminCancelBookingDto: {
+            reason: string;
+        };
+        AdminNoShowDto: {
+            party: components["schemas"]["NoShowParty"];
+            reason: string;
+        };
+        AdminBookingRefundRequestDto: {
+            /** @description Minor units. Omit to refund everything still refundable. */
+            amountMinor?: number;
+            reason: string;
+        };
+        PayoutRowDto: {
+            /** Format: uuid */
+            mentorUserId: string;
+            mentorName: string;
+            mentorEmail?: string | null;
+            currency: string;
+            sessions: number;
+            /** @description Gross received, minor units. */
+            grossMinor: number;
+            /** @description Refunded, minor units. */
+            refundedMinor: number;
+            /** @description Platform fee kept (net of refunds), minor units. */
+            platformFeeMinor: number;
+            /** @description Refunds awaiting payout by finance, held back from the net. */
+            pendingRefundMinor: number;
+            /** @description Owed to the mentor (ledger net less pending refunds), minor units. */
+            netMinor: number;
+        };
+        PayoutReportDto: {
+            /** Format: date-time */
+            from: string;
+            /** Format: date-time */
+            to: string;
+            rows: components["schemas"]["PayoutRowDto"][];
+        };
+        ModerateFeedbackDto: {
+            reason: string;
         };
         /** @enum {string} */
         SavedKind: "ARTICLE" | "POST" | "LEARNING" | "CREATIVE" | "OPPORTUNITY" | "LISTING" | "MENTOR";
@@ -9095,18 +10603,64 @@ export interface components {
             /** @description Included in Pro. */
             pro: boolean;
         };
+        NextPaymentDto: {
+            /** @example KES 1,200 */
+            amountLabel: string;
+            /** Format: date-time */
+            dueAt: string;
+        };
+        LastPaymentDto: {
+            /** @example KES 1,200 */
+            amountLabel: string;
+            /** Format: date-time */
+            paidAt: string;
+        };
+        ScholarshipStateDto: {
+            /**
+             * @description The status of the latest application, or NONE.
+             * @enum {string}
+             */
+            status: "NONE" | "SUBMITTED" | "APPROVED" | "REJECTED" | "WITHDRAWN";
+            /** @description False while an application is open or the member already has Pro. */
+            canApply: boolean;
+            applicationId?: string | null;
+            decisionNote?: string | null;
+            /** @description Neutral description of who may apply. The product owner supplies the final criteria (Master Prompt section 12). */
+            criteria: string;
+        };
         MembershipViewDto: {
             /** @enum {string} */
             plan: "FREE" | "PRO";
-            status?: string | null;
+            /** @enum {string|null} */
+            status?: "ACTIVE" | "PAST_DUE" | "CANCELLED" | "EXPIRED" | null;
+            /** @enum {string|null} */
+            source?: "PAID" | "SCHOLARSHIP" | "ADMIN_GRANT" | "PARTNER" | null;
             /** Format: date-time */
             currentPeriodEnd?: string | null;
-            /** @description Pro monthly price, ready to show: "KES 1,200 a month". */
+            /** @description Pro monthly price from the platform setting, e.g. "KES 1,200/month". */
             proPriceLabel: string;
+            /** @description Pro monthly price in minor units (cents). */
+            priceMinor: number;
+            currency: string;
             /** @description The Free versus Pro table. */
             comparison: components["schemas"]["PlanRowDto"][];
             /** @description The scholarship note shown under the table. */
             scholarshipNote: string;
+            canUpgrade: boolean;
+            /** @description Paid Pro that is due (inside the reminder window) or past due. */
+            canRenew: boolean;
+            canCancel: boolean;
+            /** @description A cancelled membership that is still inside its paid period. */
+            canResume: boolean;
+            /** @description Paid, active and not cancelled: it will need a renewal payment. */
+            willRenew: boolean;
+            /** @description Payment is late; Pro stays on until graceEndsAt. */
+            inGrace: boolean;
+            /** Format: date-time */
+            graceEndsAt?: string | null;
+            nextPayment?: components["schemas"]["NextPaymentDto"] | null;
+            lastPayment?: components["schemas"]["LastPaymentDto"] | null;
+            scholarship: components["schemas"]["ScholarshipStateDto"];
         };
         CvFormatInfoDto: {
             /** @enum {string} */
@@ -9226,6 +10780,300 @@ export interface components {
         CreateShareDto: {
             /** @description The link stops working after this many days. Omit for no expiry. */
             expiresInDays?: number;
+        };
+        /** @enum {string} */
+        VerificationSubjectType: "CREATIVE_IDENTITY" | "SKILL" | "SELLER" | "OPPORTUNITY_PROVIDER" | "MENTOR";
+        RequirementStateDto: {
+            key: string;
+            label: string;
+            description: string;
+            /** @description How many items are needed. */
+            minCount: number;
+            /** @description How many are attached (capped at minCount). */
+            count: number;
+            met: boolean;
+        };
+        /** @enum {string} */
+        VerificationEvidenceType: "GOVERNMENT_ID" | "PORTFOLIO_PROJECT" | "REFERENCE" | "DOCUMENT" | "LINK";
+        EvidenceItemDto: {
+            /** Format: uuid */
+            id: string;
+            type: components["schemas"]["VerificationEvidenceType"];
+            label?: string | null;
+            /** Format: uuid */
+            projectId?: string | null;
+            projectTitle?: string | null;
+            url?: string | null;
+            /** Format: uuid */
+            referenceId?: string | null;
+            /** @description For uploaded files: PENDING_UPLOAD, UPLOADED, PROCESSING, READY, REJECTED. Never a download address. */
+            fileStatus: string | null;
+            /** @description The file was deleted under the retention rule. */
+            purged: boolean;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        /** @enum {string} */
+        VerificationReferenceStatus: "PENDING" | "CONFIRMED" | "DECLINED" | "EXPIRED";
+        ReferenceItemDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** @description Masked, for example "ab***@gmail.com". */
+            emailMasked: string;
+            relationship: string;
+            status: components["schemas"]["VerificationReferenceStatus"];
+            /** Format: date-time */
+            sentAt?: string | null;
+        };
+        TimelineStepDto: {
+            /** @enum {string} */
+            key: "SUBMITTED" | "UNDER_REVIEW" | "DECISION";
+            label: string;
+            /** @enum {string} */
+            state: "done" | "current" | "upcoming";
+            /** Format: date-time */
+            at?: string | null;
+        };
+        CaseViewDto: {
+            /**
+             * Format: uuid
+             * @description Null until a draft is started.
+             */
+            id?: string | null;
+            subjectType: components["schemas"]["VerificationSubjectType"];
+            /** Format: uuid */
+            subjectId: string;
+            status: components["schemas"]["VerificationStatus"];
+            /** @description The member holds the Pro entitlement needed to submit. */
+            entitled: boolean;
+            /** @description The member may start a new application now. */
+            canStart: boolean;
+            /** @description Evidence can be added or removed now. */
+            canEdit: boolean;
+            /** @description Every requirement is met and the case can be submitted. */
+            canSubmit: boolean;
+            /** @description A reviewer asked for more information; add it and submit again. */
+            needsInfo: boolean;
+            moreInfoNote?: string | null;
+            /** @description Feedback from the reviewer after a rejection or revocation. */
+            feedback?: string | null;
+            /** Format: date-time */
+            submittedAt?: string | null;
+            /** Format: date-time */
+            decidedAt?: string | null;
+            /** Format: date-time */
+            expiresAt?: string | null;
+            /** @description The reviewer service level, in working days, from platform settings. */
+            slaWorkingDays: number;
+            /** Format: date-time */
+            slaDueAt?: string | null;
+            requirements: components["schemas"]["RequirementStateDto"][];
+            evidence: components["schemas"]["EvidenceItemDto"][];
+            references: components["schemas"]["ReferenceItemDto"][];
+            timeline: components["schemas"]["TimelineStepDto"][];
+        };
+        VerificationOverviewDto: {
+            creative: components["schemas"]["CaseViewDto"];
+            /** @description The member holds the Pro entitlement for Verified Creative. */
+            creativeEntitled: boolean;
+            /** @description The member holds the Pro entitlement for skill verification. */
+            skillEntitled: boolean;
+            slaWorkingDays: number;
+        };
+        UploadEvidenceFileDto: {
+            /** @enum {string} */
+            kind: "IMAGE" | "DOCUMENT";
+            /** @example image/jpeg */
+            mimeType: string;
+            sizeBytes: number;
+        };
+        AddEvidenceDto: {
+            /**
+             * @description References have their own route.
+             * @enum {string}
+             */
+            type: "GOVERNMENT_ID" | "PORTFOLIO_PROJECT" | "DOCUMENT" | "LINK";
+            /**
+             * Format: uuid
+             * @description GOVERNMENT_ID and DOCUMENT: the id from the evidence upload.
+             */
+            mediaAssetId?: string;
+            /**
+             * Format: uuid
+             * @description PORTFOLIO_PROJECT: one of your own projects.
+             */
+            projectId?: string;
+            /** @description LINK: an https address. */
+            url?: string;
+            /** @description A short label, for example the name of a certificate. */
+            label?: string;
+        };
+        AddReferenceDto: {
+            name: string;
+            email: string;
+            /** @example Client */
+            relationship: string;
+        };
+        ReferenceRequestDto: {
+            refereeName: string;
+            /** @description The applicant, by display name only. */
+            applicantName: string;
+            relationship: string;
+            /** @enum {string} */
+            about: "VERIFIED_CREATIVE" | "SKILL";
+            /** @description The skill, when the request is about one. */
+            skillName?: string | null;
+            status: components["schemas"]["VerificationReferenceStatus"];
+        };
+        RespondReferenceDto: {
+            /** @description True when the referee confirms they know the applicant in the stated relationship. */
+            confirm: boolean;
+            /** @description A sentence or two about the work. Seen by the reviewer only. */
+            comment?: string;
+        };
+        AdminCaseCountDto: {
+            subjectType: components["schemas"]["VerificationSubjectType"];
+            waiting: number;
+            underReview: number;
+            overdue: number;
+            /** @description Age in hours of the oldest waiting case. */
+            oldestHours?: number | null;
+        };
+        AdminSummaryDto: {
+            slaWorkingDays: number;
+            byType: components["schemas"]["AdminCaseCountDto"][];
+            /** @description Verified badges that expire within 30 days. */
+            expiringSoon: number;
+        };
+        AdminSlaTypeDto: {
+            subjectType: components["schemas"]["VerificationSubjectType"];
+            /** @description Open cases (submitted or under review). */
+            open: number;
+            overdue: number;
+            /** @description Open cases submitted less than 24 hours ago. */
+            ageUnder24h: number;
+            /** @description Open cases 1 to 3 days old. */
+            age1to3d: number;
+            /** @description Open cases more than 3 days old. */
+            ageOver3d: number;
+            /** @description Approved in the last 30 days. */
+            approved30d: number;
+            /** @description Rejected in the last 30 days. */
+            rejected30d: number;
+            /** @description Decided (approved or rejected) in the last 7 days. */
+            decided7d: number;
+            /** @description Median hours from submission to decision, last 30 days. */
+            medianHoursToDecision30d?: number | null;
+        };
+        AdminSlaDto: {
+            slaWorkingDays: number;
+            byType: components["schemas"]["AdminSlaTypeDto"][];
+            /** @description Open and overdue across all types. */
+            totalOpen: number;
+            totalOverdue: number;
+            totalDecided30d: number;
+        };
+        AdminCaseRowDto: {
+            /** Format: uuid */
+            id: string;
+            subjectType: components["schemas"]["VerificationSubjectType"];
+            status: components["schemas"]["VerificationStatus"];
+            applicantName: string;
+            applicantHandle?: string | null;
+            subjectLabel?: string | null;
+            /** Format: date-time */
+            submittedAt?: string | null;
+            /** @description Hours since submission (0 for a draft). */
+            ageHours: number;
+            /** Format: date-time */
+            slaDueAt?: string | null;
+            overdue: boolean;
+            /** Format: uuid */
+            reviewerId?: string | null;
+            reviewerName?: string | null;
+            /** @description The caller is the applicant, so cannot review this case. */
+            isOwnCase: boolean;
+            /** @description The caller is the assigned reviewer. */
+            assignedToMe: boolean;
+            /** Format: date-time */
+            expiresAt?: string | null;
+        };
+        AdminEvidenceDto: {
+            /** Format: uuid */
+            id: string;
+            type: components["schemas"]["VerificationEvidenceType"];
+            label?: string | null;
+            url?: string | null;
+            /** Format: uuid */
+            projectId?: string | null;
+            projectTitle?: string | null;
+            projectRole?: string | null;
+            /** @description The evidence is a stored file the assigned reviewer can open. */
+            isFile: boolean;
+            mimeType?: string | null;
+            purged: boolean;
+            /** Format: date-time */
+            purgeAfter?: string | null;
+        };
+        AdminReferenceDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** @description Masked. */
+            emailMasked: string;
+            relationship: string;
+            status: components["schemas"]["VerificationReferenceStatus"];
+            comment?: string | null;
+            /** Format: date-time */
+            respondedAt?: string | null;
+        };
+        AdminEventDto: {
+            action: string;
+            actorName?: string | null;
+            note?: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        AdminPriorCaseDto: {
+            /** Format: uuid */
+            id: string;
+            subjectType: components["schemas"]["VerificationSubjectType"];
+            status: components["schemas"]["VerificationStatus"];
+            /** Format: date-time */
+            decidedAt?: string | null;
+            feedback?: string | null;
+        };
+        EvidenceAccessDto: {
+            /** @description Signed address that stops working after expiresAt. */
+            url: string;
+            /** Format: date-time */
+            expiresAt: string;
+            /** @description Overlay this on the evidence. Images also have it burned in. */
+            watermark: string;
+            mimeType: string;
+        };
+        ApproveCaseDto: {
+            /** @description Reviewer-only notes. */
+            notes?: string;
+            /**
+             * Format: date-time
+             * @description When the badge expires. Default: the platform setting; at most 24 months.
+             */
+            expiresAt?: string;
+        };
+        RejectCaseDto: {
+            /** @description Feedback the applicant will read. */
+            feedback: string;
+            notes?: string;
+        };
+        RequestInfoDto: {
+            /** @description What the applicant should add. */
+            message: string;
+        };
+        RevokeCaseDto: {
+            /** @description The reason. The applicant will read it. */
+            reason: string;
         };
         HelpArticleCardDto: {
             /** Format: uuid */
@@ -9659,6 +11507,324 @@ export interface components {
         CompleteRefundDto: {
             /** @description Reference of the manual payout (M-Pesa receipt or bank reference). */
             providerReference?: string;
+        };
+        FinancePurposeTotalsDto: {
+            /** @enum {string} */
+            purpose: "MEMBERSHIP" | "MENTORSHIP" | "VERIFICATION" | "OTHER";
+            payments: number;
+            /** @description Gross collected, minor units. */
+            grossMinor: number;
+            /** @description Refunded, minor units (positive). */
+            refundedMinor: number;
+            platformFeeMinor: number;
+            /** @description Net to payees (mentors) or the platform, after refunds. */
+            netMinor: number;
+        };
+        LedgerIntegrityDto: {
+            /** @description Sum of settled payments, all time, minor units. */
+            paymentsMinor: number;
+            /** @description Sum of completed refunds, all time. */
+            refundsMinor: number;
+            /** @description Sum of ledger gross (payments minus refunds). */
+            ledgerGrossMinor: number;
+            /** @description Ledger rows where platform fee plus net differs from gross. */
+            feeNetMismatches: number;
+            /** @description Payments minus refunds equals ledger gross and every row splits cleanly. */
+            reconciled: boolean;
+        };
+        FinanceSummaryDto: {
+            from: string;
+            to: string;
+            byPurpose: components["schemas"]["FinancePurposeTotalsDto"][];
+            /** @description Payments in the range by status. */
+            paymentsByStatus: {
+                [key: string]: number;
+            };
+            /** @description Failed, cancelled and stuck payments waiting to be looked at. */
+            failedQueue: number;
+            /** @description Manual refunds waiting for finance to pay out. */
+            pendingRefunds: number;
+            integrity: components["schemas"]["LedgerIntegrityDto"];
+        };
+        FinanceDayDto: {
+            /** @description Nairobi calendar day, YYYY-MM-DD. */
+            day: string;
+            payments: number;
+            grossMinor: number;
+            refundedMinor: number;
+        };
+        MembershipRevenueDto: {
+            from: string;
+            to: string;
+            grossMinor: number;
+            refundedMinor: number;
+            payments: number;
+            days: components["schemas"]["FinanceDayDto"][];
+        };
+        MentorshipEarningsDto: {
+            from: string;
+            to: string;
+            sessions: number;
+            grossMinor: number;
+            refundedMinor: number;
+            platformFeeMinor: number;
+            /** @description Owed to mentors after refunds, before pending manual refunds. */
+            mentorNetMinor: number;
+            days: components["schemas"]["FinanceDayDto"][];
+        };
+        FailedPaymentDto: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            kind: "FAILED" | "CANCELLED" | "STUCK";
+            status: string;
+            purpose: string;
+            amountMinor: number;
+            currency: string;
+            failureCode?: string | null;
+            failureReason?: string | null;
+            /** Format: uuid */
+            payerId: string;
+            payerName: string;
+            queryAttempts: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            expiresAt?: string | null;
+        };
+        ReconcileSummaryDto: {
+            statementRows: number;
+            matched: number;
+            mismatched: number;
+            unmatched: number;
+            duplicates: number;
+            missingFromStatement: number;
+            statementTotalMinor: number;
+            matchedTotalMinor: number;
+        };
+        ReconcileLineDto: {
+            line: number;
+            reference: string;
+            statementAmountMinor: number;
+            statementDay: string;
+            /** @enum {string} */
+            outcome: "MATCHED" | "MISMATCHED" | "UNMATCHED";
+            /** Format: uuid */
+            paymentId?: string | null;
+            paymentAmountMinor?: number | null;
+            paymentStatus?: string | null;
+            issues: string[];
+        };
+        ReconcileMissingDto: {
+            /** Format: uuid */
+            paymentId: string;
+            receiptNumber?: string | null;
+            amountMinor: number;
+            day?: string | null;
+        };
+        ReconcileRejectedDto: {
+            line: number;
+            reason: string;
+        };
+        ReconcileReportDto: {
+            summary: components["schemas"]["ReconcileSummaryDto"];
+            lines: components["schemas"]["ReconcileLineDto"][];
+            /** @description Settled payments in the statement period that the statement does not list. */
+            missing: components["schemas"]["ReconcileMissingDto"][];
+            /** @description Statement lines that could not be read. */
+            rejected: components["schemas"]["ReconcileRejectedDto"][];
+            /** @description Always false: reconciliation reports and never changes a payment. */
+            changedAnything: boolean;
+        };
+        ReconcileRequestDto: {
+            /** @description The provider statement as CSV text (header row with reference, amount and date columns; status optional). At most 1 MB and 5000 rows. */
+            csv: string;
+            /**
+             * @description Days the dates may differ by.
+             * @default 1
+             */
+            toleranceDays: number;
+        };
+        ScholarshipApplicationDto: {
+            id: string;
+            /** @enum {string} */
+            category: "STUDENT" | "PROGRAMME_PARTICIPANT" | "OTHER";
+            institution: string;
+            statement: string;
+            hasEvidence: boolean;
+            /** @enum {string} */
+            status: "SUBMITTED" | "APPROVED" | "REJECTED" | "WITHDRAWN";
+            decisionNote?: string | null;
+            grantedMonths?: number | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            decidedAt?: string | null;
+        };
+        ApplyScholarshipDto: {
+            /** @enum {string} */
+            category: "STUDENT" | "PROGRAMME_PARTICIPANT" | "OTHER";
+            /** @description Institution or programme. */
+            institution: string;
+            /** @description A short statement. */
+            statement: string;
+            /** @description An evidence upload from POST /me/scholarship/evidence. */
+            evidenceMediaId?: string;
+        };
+        ScholarshipEvidenceUploadResultDto: {
+            id: string;
+            uploadUrl: string;
+            /** @example PUT */
+            method: string;
+            headers: {
+                [key: string]: string;
+            };
+            /** Format: date-time */
+            expiresAt: string;
+        };
+        ScholarshipEvidenceUploadDto: {
+            /** @enum {string} */
+            kind: "IMAGE" | "DOCUMENT";
+            /** @example application/pdf */
+            mimeType: string;
+            /** @description Exact size in bytes. */
+            sizeBytes: number;
+        };
+        AdminMembershipDto: {
+            id: string;
+            userId: string;
+            memberName: string;
+            memberEmail?: string | null;
+            /** @enum {string} */
+            status: "ACTIVE" | "PAST_DUE" | "CANCELLED" | "EXPIRED";
+            /** @enum {string} */
+            source: "PAID" | "SCHOLARSHIP" | "ADMIN_GRANT" | "PARTNER";
+            entitled: boolean;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            currentPeriodEnd?: string | null;
+            /** Format: date-time */
+            cancelledAt?: string | null;
+        };
+        MembershipReportDto: {
+            activePro: number;
+            pastDue: number;
+            cancelledStillActive: number;
+            activeBySource: {
+                [key: string]: number;
+            };
+            /** @description Memberships started in the last 30 days. */
+            startedLast30Days: number;
+            /** @description Paid renewals in the last 30 days. */
+            renewedLast30Days: number;
+            /** @description Memberships that expired or were revoked in the last 30 days. */
+            churnedLast30Days: number;
+            /** @description Churned in 30 days divided by (active now + churned), 0 to 1. */
+            churnRate: number;
+            /** @description Paid memberships active now times the price, in minor units. */
+            monthlyRecurringMinor: number;
+            currency: string;
+            scholarshipsSubmitted: number;
+            scholarshipsApproved: number;
+            scholarshipsRejected: number;
+            /** @description Pro memberships from a scholarship that are active now. */
+            scholarshipMembersActive: number;
+        };
+        MembershipHistoryItemDto: {
+            id: string;
+            type: string;
+            fromStatus?: string | null;
+            toStatus?: string | null;
+            /** Format: date-time */
+            periodEnd?: string | null;
+            actorId?: string | null;
+            paymentId?: string | null;
+            reason?: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        AdminMembershipDetailDto: {
+            id: string;
+            userId: string;
+            memberName: string;
+            memberEmail?: string | null;
+            /** @enum {string} */
+            status: "ACTIVE" | "PAST_DUE" | "CANCELLED" | "EXPIRED";
+            /** @enum {string} */
+            source: "PAID" | "SCHOLARSHIP" | "ADMIN_GRANT" | "PARTNER";
+            entitled: boolean;
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            currentPeriodEnd?: string | null;
+            /** Format: date-time */
+            cancelledAt?: string | null;
+            history: components["schemas"]["MembershipHistoryItemDto"][];
+        };
+        GrantMembershipDto: {
+            userId: string;
+            months: number;
+            /**
+             * @default ADMIN_GRANT
+             * @enum {string}
+             */
+            source: "ADMIN_GRANT" | "PARTNER";
+            reason: string;
+        };
+        ExtendMembershipDto: {
+            reason: string;
+            /** @description Days to add to the paid period. */
+            days: number;
+        };
+        MembershipPlanSettingDto: {
+            /** @example membership.pro.price_minor */
+            priceSettingKey: string;
+            priceMinor: number;
+            currency: string;
+            priceLabel: string;
+            graceDays: number;
+            reminderDays: number;
+            scholarshipMonths: number;
+        };
+        SetPlanPriceDto: {
+            /** @description Minor units (cents). M-Pesa takes whole shillings, so a multiple of 100. */
+            priceMinor: number;
+            reason: string;
+        };
+        AdminScholarshipDto: {
+            id: string;
+            /** @enum {string} */
+            category: "STUDENT" | "PROGRAMME_PARTICIPANT" | "OTHER";
+            institution: string;
+            statement: string;
+            hasEvidence: boolean;
+            /** @enum {string} */
+            status: "SUBMITTED" | "APPROVED" | "REJECTED" | "WITHDRAWN";
+            decisionNote?: string | null;
+            grantedMonths?: number | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            decidedAt?: string | null;
+            applicantId: string;
+            applicantName: string;
+            applicantEmail?: string | null;
+            reviewerId?: string | null;
+            /** @description The applicant already has live Pro; approval would be refused. */
+            alreadyEntitled: boolean;
+        };
+        ScholarshipEvidenceUrlDto: {
+            url: string;
+            /** Format: date-time */
+            expiresAt: string;
+            mimeType: string;
+        };
+        DecideScholarshipDto: {
+            /** @description Approval only. Defaults to the platform setting (6 months). */
+            months?: number;
+            /** @description Shown to the member. Required. */
+            note: string;
         };
         ErrorEnvelopeDto: {
             error: {
@@ -50264,6 +52430,3254 @@ export interface operations {
             query?: {
                 page?: number;
                 limit?: number;
+                tab?: "upcoming" | "past";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BookingDto"][];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    create: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description A fresh UUID per booking attempt. */
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateBookingDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BookingDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    payments: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BookingPaymentDto"][];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    yourMentors: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["YourMentorDto"][];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BookingDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelBookingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BookingDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    reschedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RescheduleBookingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BookingDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    feedback: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BookingFeedbackDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BookingDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    calendar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description An iCalendar file. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/calendar": string;
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MentorBookingDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    setLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetMeetingLinkDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MentorBookingDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    accept: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MentorBookingDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    decline: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelBookingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MentorBookingDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelBookingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MentorBookingDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                status?: components["schemas"]["BookingStatus"];
+                /** @description Only cancelled, declined and no-show bookings. */
+                cancellations?: boolean;
+                /** @description Mentor profile id. */
+                mentorId?: string;
+                menteeId?: string;
+                /** @description Session starts on or after. */
+                from?: string;
+                /** @description Session starts before. */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminBookingDto"][];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminBookingDetailDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminCancelBookingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminBookingDetailDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    noShow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminNoShowDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminBookingDetailDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    refund: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminBookingRefundRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminBookingDetailDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    payoutReport: {
+        parameters: {
+            query?: {
+                /** @description Earnings recorded on or after (default: 30 days ago). */
+                from?: string;
+                /** @description Earnings recorded before (default: now). */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PayoutReportDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    payoutCsv: {
+        parameters: {
+            query?: {
+                /** @description Earnings recorded on or after (default: 30 days ago). */
+                from?: string;
+                /** @description Earnings recorded before (default: now). */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The payout report as CSV. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    feedback: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                visibility?: components["schemas"]["FeedbackVisibility"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminFeedbackDto"][];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    hide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModerateFeedbackDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminFeedbackDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    restore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModerateFeedbackDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminFeedbackDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
                 /** @description Only this kind. Omit for everything. */
                 type?: components["schemas"]["SavedKind"];
                 /** @description Only this collection. */
@@ -53823,6 +59237,3254 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["CvShareCreatedDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    verificationOverview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["VerificationOverviewDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    verificationCreative: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CaseViewDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    startCreativeVerification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CaseViewDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    verificationSkill: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                skillId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CaseViewDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    startSkillVerification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                skillId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CaseViewDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    verificationCase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CaseViewDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    requestEvidenceUpload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UploadEvidenceFileDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UploadTicketDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    addVerificationEvidence: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddEvidenceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CaseViewDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    removeVerificationEvidence: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                evidenceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CaseViewDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    addVerificationReference: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddReferenceDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CaseViewDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    resendVerificationReference: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                referenceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CaseViewDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    submitVerification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CaseViewDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    verificationReferenceRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReferenceRequestDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    respondToVerificationReference: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RespondReferenceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    verificationSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminSummaryDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    verificationSla: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminSlaDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    verificationCases: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                type?: components["schemas"]["VerificationSubjectType"];
+                status?: components["schemas"]["VerificationStatus"];
+                assigned?: "any" | "mine" | "unassigned";
+                /** @description Only cases past their service-level date. */
+                overdue?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminCaseRowDto"][];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    verificationCaseDetail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminCaseDetailDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    claimVerificationCase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminCaseDetailDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    releaseVerificationCase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminCaseDetailDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    verificationEvidenceAccess: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                evidenceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EvidenceAccessDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    approveVerificationCase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApproveCaseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminCaseDetailDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    rejectVerificationCase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectCaseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminCaseDetailDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    requestVerificationInfo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestInfoDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminCaseDetailDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    revokeVerification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevokeCaseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminCaseDetailDto"];
                         meta?: {
                             [key: string]: unknown;
                         };
@@ -58282,6 +66944,3259 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["AdminPaymentDetailDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    summary: {
+        parameters: {
+            query?: {
+                /** @description Recorded on or after (default: 30 days ago). */
+                from?: string;
+                /** @description Recorded before (default: now). At most 366 days from `from`. */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["FinanceSummaryDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    membershipRevenue: {
+        parameters: {
+            query?: {
+                /** @description Recorded on or after (default: 30 days ago). */
+                from?: string;
+                /** @description Recorded before (default: now). At most 366 days from `from`. */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MembershipRevenueDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    mentorshipEarnings: {
+        parameters: {
+            query?: {
+                /** @description Recorded on or after (default: 30 days ago). */
+                from?: string;
+                /** @description Recorded before (default: now). At most 366 days from `from`. */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MentorshipEarningsDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    payouts: {
+        parameters: {
+            query?: {
+                /** @description Earnings recorded on or after (default: 30 days ago). */
+                from?: string;
+                /** @description Earnings recorded before (default: now). */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PayoutReportDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    failed: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                kind?: "FAILED" | "CANCELLED" | "STUCK";
+                purpose?: "MEMBERSHIP" | "MENTORSHIP" | "VERIFICATION" | "OTHER";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["FailedPaymentDto"][];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    payoutsCsv: {
+        parameters: {
+            query?: {
+                /** @description Earnings recorded on or after (default: 30 days ago). */
+                from?: string;
+                /** @description Earnings recorded before (default: now). */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The mentor payout report as CSV. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    ledgerCsv: {
+        parameters: {
+            query?: {
+                /** @description Recorded on or after (default: 30 days ago). */
+                from?: string;
+                /** @description Recorded before (default: now). At most 366 days from `from`. */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Ledger transactions as CSV. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    paymentsCsv: {
+        parameters: {
+            query?: {
+                /** @description Recorded on or after (default: 30 days ago). */
+                from?: string;
+                /** @description Recorded before (default: now). At most 366 days from `from`. */
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Payments (metadata only) as CSV. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    reconcile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReconcileRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReconcileReportDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MembershipViewDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    resume: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MembershipViewDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    apply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApplyScholarshipDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ScholarshipApplicationDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    withdraw: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ScholarshipApplicationDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    evidence: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScholarshipEvidenceUploadDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ScholarshipEvidenceUploadResultDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    list: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Name, email or phone. */
+                q?: string;
+                status?: "ACTIVE" | "PAST_DUE" | "CANCELLED" | "EXPIRED";
+                source?: "PAID" | "SCHOLARSHIP" | "ADMIN_GRANT" | "PARTNER";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminMembershipDto"][];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    report: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MembershipReportDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminMembershipDetailDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    grant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GrantMembershipDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminMembershipDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    revoke: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminMembershipDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    extend: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExtendMembershipDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminMembershipDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    plan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MembershipPlanSettingDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    setPrice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPlanPriceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MembershipPlanSettingDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    scholarshipList: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                status?: "SUBMITTED" | "APPROVED" | "REJECTED" | "WITHDRAWN";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminScholarshipDto"][];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    scholarship: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminScholarshipDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    evidence: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ScholarshipEvidenceUrlDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    approve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecideScholarshipDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminScholarshipDto"];
+                        meta?: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid. `details.fields` lists each problem. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_ERROR",
+                     *         "message": "Some of the information you sent is not valid.",
+                     *         "details": {
+                     *           "fields": [
+                     *             {
+                     *               "field": "title",
+                     *               "messages": [
+                     *                 "title must be a string"
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description No valid session: sign in again. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTHENTICATION_REQUIRED",
+                     *         "message": "Please sign in to continue.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The account or role may not do this (also PREMIUM_REQUIRED and VERIFICATION_REQUIRED). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "FORBIDDEN",
+                     *         "message": "You do not have permission to do that.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description It does not exist, or it is not yours or not visible to you. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RESOURCE_NOT_FOUND",
+                     *         "message": "We could not find what you were looking for.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description The change conflicts with the current state (CONFLICT or INVALID_STATE). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "CONFLICT",
+                     *         "message": "That cannot be done in its current state.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+            /** @description Too many requests. Wait for `Retry-After` seconds. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMITED",
+                     *         "message": "Too many requests. Please try again shortly.",
+                     *         "details": {},
+                     *         "requestId": "c0a8012e-7b6d-4d2e-9a43-0f3c1d6a9b10"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorEnvelopeDto"];
+                };
+            };
+        };
+    };
+    reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecideScholarshipDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminScholarshipDto"];
                         meta?: {
                             [key: string]: unknown;
                         };

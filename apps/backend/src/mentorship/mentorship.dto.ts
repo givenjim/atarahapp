@@ -1,4 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { MentorBookingDto } from './booking.dto';
 import { Transform, Type } from 'class-transformer';
 import {
   ArrayMaxSize,
@@ -547,14 +548,8 @@ export class MyMentorDto {
   @ApiProperty({ description: 'Visible in the directory right now.' }) listed!: boolean;
 }
 
-export class BookingRequestDto {
-  @ApiProperty({ format: 'uuid' }) id!: string;
-  @ApiProperty() menteeName!: string;
-  @ApiProperty() sessionName!: string;
-  @ApiProperty({ format: 'date-time' }) startsAt!: string;
-  @ApiProperty({ format: 'date-time' }) endsAt!: string;
-  @ApiProperty() status!: string;
-}
+/** A booking as the mentor sees it in "Booking requests" (P2-M5). */
+export class BookingRequestDto extends MentorBookingDto {}
 
 // ---- admin -------------------------------------------------------------------------------------------------------
 

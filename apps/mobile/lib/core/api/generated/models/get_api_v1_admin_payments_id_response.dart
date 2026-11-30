@@ -10,15 +10,14 @@ part 'get_api_v1_admin_payments_id_response.g.dart';
 
 @JsonSerializable()
 class GetApiV1AdminPaymentsIdResponse {
-  const GetApiV1AdminPaymentsIdResponse({
-    required this.data,
-    this.meta,
-  });
-  
-  factory GetApiV1AdminPaymentsIdResponse.fromJson(Map<String, Object?> json) => _$GetApiV1AdminPaymentsIdResponseFromJson(json);
-  
+  const GetApiV1AdminPaymentsIdResponse({required this.data, this.meta});
+
+  factory GetApiV1AdminPaymentsIdResponse.fromJson(Map<String, Object?> json) =>
+      _$GetApiV1AdminPaymentsIdResponseFromJson(json);
+
   final AdminPaymentDetailDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$GetApiV1AdminPaymentsIdResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$GetApiV1AdminPaymentsIdResponseToJson(this);
 }

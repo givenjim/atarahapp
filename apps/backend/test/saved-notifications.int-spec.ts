@@ -876,7 +876,7 @@ describe('Saved, activity, notifications, help and broadcasts (integration)', ()
     it('shows the Free plan, the price and the Free versus Pro table', async () => {
       const me = await member();
       const m = (await as(me.token).get('/me/membership').expect(200)).body.data;
-      expect(m).toMatchObject({ plan: 'FREE', proPriceLabel: 'KES 1,200 a month' });
+      expect(m).toMatchObject({ plan: 'FREE', proPriceLabel: 'KES 1,200/month' });
       expect(m.comparison).toHaveLength(6);
       expect(m.comparison[0]).toEqual({
         label: 'Creative Passport & portfolio',

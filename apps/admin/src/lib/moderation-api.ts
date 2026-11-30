@@ -3,7 +3,16 @@ import type { Schemas } from '@atarah/api-contracts';
 import { api } from './api';
 
 export type AdminCase = Schemas['AdminCaseDto'];
-export type AdminCaseDetail = Schemas['AdminCaseDetailDto'];
+/**
+ * The generated schema has two `AdminCaseDetailDto` classes (verification and community) and keeps only one, so the
+ * moderation detail is composed from its parts.
+ */
+export type AdminCaseDetail = Schemas['AdminCaseDto'] & {
+  content: Schemas['AdminCaseContentDto'];
+  reports: Schemas['AdminCaseReportDto'][];
+  history: Schemas['AdminCaseActionDto'][];
+  allowedActions: Schemas['ModerationAction'][];
+};
 export type AdminGroup = Schemas['AdminGroupDto'];
 export type AdminAnnouncement = Schemas['PostViewDto'];
 

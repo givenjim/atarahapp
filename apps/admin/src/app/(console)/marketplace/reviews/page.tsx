@@ -31,8 +31,8 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Sear
       <div className="page-head">
         <h1>Review moderation</h1>
         <p>
-          Reviews come only from members with a closed request on that listing. Hide one that
-          breaks the rules; it stops counting towards the seller&apos;s rating.
+          Reviews come only from members with a closed request on that listing. Hide one that breaks
+          the rules; it stops counting towards the seller&apos;s rating.
         </p>
       </div>
       <section className="card" aria-label="Reviews">

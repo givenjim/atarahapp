@@ -54,7 +54,10 @@ export async function listingDecisionAction(
   return settle(error, response);
 }
 
-export async function featureListingAction(id: string, until: string | null): Promise<ActionResult> {
+export async function featureListingAction(
+  id: string,
+  until: string | null,
+): Promise<ActionResult> {
   if (!(await allowed('marketplace.manage'))) return { ok: false, error: DENIED };
   const { error, response } = await featureListing(id, until);
   return settle(error, response);

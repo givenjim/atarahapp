@@ -12,11 +12,25 @@ export function transcodeArgs(input: string, outMp4: string, outPoster: string) 
   const scale = "scale=-2:'min(720,ih)'";
   return {
     mp4: [
-      '-y', '-i', input,
-      '-vf', scale,
-      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p',
-      '-c:a', 'aac', '-b:a', '128k',
-      '-movflags', '+faststart',
+      '-y',
+      '-i',
+      input,
+      '-vf',
+      scale,
+      '-c:v',
+      'libx264',
+      '-preset',
+      'veryfast',
+      '-crf',
+      '23',
+      '-pix_fmt',
+      'yuv420p',
+      '-c:a',
+      'aac',
+      '-b:a',
+      '128k',
+      '-movflags',
+      '+faststart',
       outMp4,
     ],
     poster: ['-y', '-ss', '1', '-i', input, '-frames:v', '1', '-vf', scale, '-q:v', '3', outPoster],
@@ -62,11 +76,13 @@ export class VideoTranscoder {
 
   async transcode(assetId: string): Promise<{ status: 'done' | 'skipped' | 'unreadable' }> {
     const asset = await this.prisma.mediaAsset.findUnique({ where: { id: assetId } });
-    if (!asset || asset.kind !== 'VIDEO' || asset.status !== 'READY' || asset.deletedAt) return { status: 'skipped' };
+    if (!asset || asset.kind !== 'VIDEO' || asset.status !== 'READY' || asset.deletedAt)
+      return { status: 'skipped' };
     const existing = (asset.variants as Record<string, string> | null) ?? {};
     if (existing.mp4) return { status: 'done' };
 
-    const bucket: BucketKind = asset.bucket === 'PUBLIC' ? 'public' : asset.bucket === 'PRIVATE' ? 'private' : 'evidence';
+    const bucket: BucketKind =
+      asset.bucket === 'PUBLIC' ? 'public' : asset.bucket === 'PRIVATE' ? 'private' : 'evidence';
     const dir = await mkdtemp(path.join(tmpdir(), 'atarah-video-'));
     try {
       const input = path.join(dir, 'in');
@@ -119,7 +135,9 @@ export class VideoTranscoder {
   }
 
   private missing(): { status: 'skipped' } {
-    this.log.warn('ffmpeg is not installed: lesson videos play as uploaded (not re-encoded to 720p).');
+    this.log.warn(
+      'ffmpeg is not installed: lesson videos play as uploaded (not re-encoded to 720p).',
+    );
     return { status: 'skipped' };
   }
 }

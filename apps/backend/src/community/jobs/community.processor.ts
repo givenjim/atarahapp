@@ -8,10 +8,7 @@ import {
   OPP_LINKS_JOB,
   OPP_REMINDERS_JOB,
 } from '../../opportunities/jobs/job-names';
-import {
-  LEARNING_LINKS_JOB,
-  LearningJobsService,
-} from '../../learning/jobs/learning-jobs.service';
+import { LEARNING_LINKS_JOB, LearningJobsService } from '../../learning/jobs/learning-jobs.service';
 import { AccountJobsService } from '../../account/jobs/account-jobs.service';
 import {
   ACC_BROADCAST_JOB,
@@ -99,7 +96,9 @@ export class CommunityProcessor extends WorkerHost implements OnApplicationBoots
     }
   }
 
-  async process(job: Job<{ postId?: string; requestId?: string; renderId?: string }>): Promise<unknown> {
+  async process(
+    job: Job<{ postId?: string; requestId?: string; renderId?: string }>,
+  ): Promise<unknown> {
     switch (job.name) {
       case LINK_PREVIEW_JOB:
         return this.jobs.fetchLinkPreview(String(job.data.postId));

@@ -20,9 +20,10 @@ class SellerCardDto {
     this.avatarUrl,
     this.ratingAverage,
   });
-  
-  factory SellerCardDto.fromJson(Map<String, Object?> json) => _$SellerCardDtoFromJson(json);
-  
+
+  factory SellerCardDto.fromJson(Map<String, Object?> json) =>
+      _$SellerCardDtoFromJson(json);
+
   /// The seller profile id.
   final String id;
   final String displayName;

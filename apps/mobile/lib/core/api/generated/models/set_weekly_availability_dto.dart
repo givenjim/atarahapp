@@ -10,13 +10,11 @@ part 'set_weekly_availability_dto.g.dart';
 
 @JsonSerializable()
 class SetWeeklyAvailabilityDto {
-  const SetWeeklyAvailabilityDto({
-    required this.weekly,
-    this.timeZone,
-  });
-  
-  factory SetWeeklyAvailabilityDto.fromJson(Map<String, Object?> json) => _$SetWeeklyAvailabilityDtoFromJson(json);
-  
+  const SetWeeklyAvailabilityDto({required this.weekly, this.timeZone});
+
+  factory SetWeeklyAvailabilityDto.fromJson(Map<String, Object?> json) =>
+      _$SetWeeklyAvailabilityDtoFromJson(json);
+
   /// IANA zone the ranges are in; defaults to the profile zone.
   final String? timeZone;
 

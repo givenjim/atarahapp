@@ -146,7 +146,11 @@ export class SupabaseAuthGuard implements CanActivate {
   }
 
   /** New device plus two-step on means the second-factor challenge comes first (see two-step.policy.ts). */
-  private async enforceTwoStep(userId: string, sessionId: string, aal: 'aal1' | 'aal2'): Promise<void> {
+  private async enforceTwoStep(
+    userId: string,
+    sessionId: string,
+    aal: 'aal1' | 'aal2',
+  ): Promise<void> {
     if (!(await this.twoStepOn(userId))) return;
     const enforced = await this.settings.get<boolean>('auth.two_step_enforced', true);
     const device = await this.prisma.userDevice.findFirst({

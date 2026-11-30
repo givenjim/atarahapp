@@ -14,11 +14,14 @@ class PostApiV1MeMentorAvailabilityExceptionsResponse {
     required this.data,
     this.meta,
   });
-  
-  factory PostApiV1MeMentorAvailabilityExceptionsResponse.fromJson(Map<String, Object?> json) => _$PostApiV1MeMentorAvailabilityExceptionsResponseFromJson(json);
-  
+
+  factory PostApiV1MeMentorAvailabilityExceptionsResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1MeMentorAvailabilityExceptionsResponseFromJson(json);
+
   final ExceptionDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1MeMentorAvailabilityExceptionsResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1MeMentorAvailabilityExceptionsResponseToJson(this);
 }

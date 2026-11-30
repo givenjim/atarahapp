@@ -5,9 +5,18 @@ import { AdminMentorshipController } from './admin-mentorship.controller';
 import { AdminMentorshipService } from './admin-mentorship.service';
 import { AvailabilityService } from './availability.service';
 import { MentorshipHooks } from './busy-slots';
+import { AdminBookingsService } from './admin-bookings.service';
+import { BookingHooksRegistrar } from './booking-hooks.registrar';
+import { BookingService } from './booking.service';
+import { MentorshipBookingCoreModule } from './mentorship-booking-core.module';
 import { MentorApplicationService } from './mentor-application.service';
 import { MentorToolsService } from './mentor-tools.service';
 import { MentorViewsService } from './mentor-views.service';
+import {
+  AdminBookingsController,
+  BookingsController,
+  MentorBookingsController,
+} from './booking.controller';
 import {
   MentorApplicationController,
   MentorshipController,
@@ -17,16 +26,19 @@ import { MentorshipService } from './mentorship.service';
 
 /**
  * Mentorship discovery and mentor onboarding (P2-M4): hub, directory, mentor profile, applications, mentor tools and
- * staff operations. Booking, payment and sessions arrive in P2-M5, which plugs into `AvailabilityService` and
- * `MentorshipHooks` (both exported) instead of changing this module.
+ * staff operations. Booking, payment and sessions (P2-M5) plug in through `MentorshipHooks`; the state machine lives in
+ * `MentorshipBookingCoreModule`, shared with the worker.
  */
 @Module({
-  imports: [AdminModule, MediaModule],
+  imports: [AdminModule, MediaModule, MentorshipBookingCoreModule],
   controllers: [
     MentorshipController,
     MentorApplicationController,
     MentorToolsController,
     AdminMentorshipController,
+    BookingsController,
+    MentorBookingsController,
+    AdminBookingsController,
   ],
   providers: [
     MentorshipHooks,
@@ -36,7 +48,10 @@ import { MentorshipService } from './mentorship.service';
     MentorApplicationService,
     MentorToolsService,
     AdminMentorshipService,
+    BookingService,
+    AdminBookingsService,
+    BookingHooksRegistrar,
   ],
-  exports: [MentorshipHooks, AvailabilityService],
+  exports: [MentorshipHooks, AvailabilityService, AdminBookingsService],
 })
 export class MentorshipModule {}

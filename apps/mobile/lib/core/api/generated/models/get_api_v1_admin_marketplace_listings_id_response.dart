@@ -14,11 +14,14 @@ class GetApiV1AdminMarketplaceListingsIdResponse {
     required this.data,
     this.meta,
   });
-  
-  factory GetApiV1AdminMarketplaceListingsIdResponse.fromJson(Map<String, Object?> json) => _$GetApiV1AdminMarketplaceListingsIdResponseFromJson(json);
-  
+
+  factory GetApiV1AdminMarketplaceListingsIdResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$GetApiV1AdminMarketplaceListingsIdResponseFromJson(json);
+
   final AdminListingDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$GetApiV1AdminMarketplaceListingsIdResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$GetApiV1AdminMarketplaceListingsIdResponseToJson(this);
 }

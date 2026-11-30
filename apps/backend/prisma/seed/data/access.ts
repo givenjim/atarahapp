@@ -164,11 +164,25 @@ export const PERMISSIONS: readonly PermissionDef[] = [
   { key: 'settings.manage', description: 'Manage platform settings and feature flags.' },
   { key: 'ai.configure', description: 'Configure AI capabilities and limits.' },
   { key: 'payment.view', description: 'View payment records (metadata only).' },
+  {
+    key: 'finance.view',
+    description: 'View finance totals, revenue, earnings, payouts and the failed-payments queue.',
+  },
 
   // ---- SUPER_ADMIN only ----
   {
     key: 'payment.manage',
     description: 'Refund, re-query and reconcile payments. Separate from platform admin.',
+  },
+  {
+    key: 'finance.export',
+    description:
+      'Download finance CSV exports (ledger, payments, mentor payouts). Separate from finance.view.',
+  },
+  {
+    key: 'finance.reconcile',
+    description:
+      'Check a provider statement against payments (report only; never changes a payment).',
   },
   { key: 'role.manage', description: 'Assign and revoke roles.' },
   { key: 'permission.manage', description: 'Manage role permissions.' },
@@ -213,6 +227,7 @@ const PLATFORM_ADMIN_PERMISSIONS = [
   'settings.manage',
   'ai.configure',
   'payment.view',
+  'finance.view',
   'report.view',
   'report.resolve',
   'moderation.act',

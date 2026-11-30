@@ -1,6 +1,6 @@
 # Database ER diagram
 
-Generated from `apps/backend/prisma/schema` by `pnpm --filter @atarah/backend db:erd` (98 tables). Do not edit by hand.
+Generated from `apps/backend/prisma/schema` by `pnpm --filter @atarah/backend db:erd` (130 tables). Do not edit by hand.
 `users.id` also references `auth.users.id` in Supabase Auth (a foreign key created in SQL, not shown here).
 
 ```mermaid
@@ -434,6 +434,35 @@ erDiagram
     DateTime createdAt
     DateTime updatedAt
   }
+  creative_documents {
+    String id PK
+    String profileId
+    CreativeDocumentFormat format
+    ProfileSection sections
+    String projectIds
+    ProfileSection restricted
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  creative_document_renders {
+    String id PK
+    String documentId
+    DocumentRenderStatus status
+    String objectKey
+    Int sizeBytes
+    String error
+    DateTime requestedAt
+    DateTime readyAt
+  }
+  document_share_links {
+    String id PK
+    String documentId
+    String tokenHash UK
+    String tokenHint
+    DateTime expiresAt
+    DateTime revokedAt
+    DateTime createdAt
+  }
   users {
     String id PK
     String email UK
@@ -603,6 +632,121 @@ erDiagram
     String actorId
     DateTime createdAt
   }
+  seller_profiles {
+    String id PK
+    String userId UK
+    SellerStatus status
+    VerificationStatus verificationStatus
+    String termsVersion
+    DateTime termsAcceptedAt
+    Boolean canPublishDirectly
+    String suspendedReason
+    DateTime suspendedAt
+    Float ratingAverage
+    Int ratingCount
+    Int completedCount
+    Int medianReplyMinutes
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  listings {
+    String id PK
+    String sellerId
+    ListingType type
+    String title
+    String categoryId
+    String description
+    Json includedItems
+    Int deliveryDays
+    WorkMode workMode
+    String locationText
+    String audienceText
+    PricingType pricingType
+    Int priceMinMinor
+    Int priceMaxMinor
+    String currency
+    ListingStatus status
+    String rejectionReason
+    String suspendedReason
+    DateTime featuredUntil
+    DateTime publishedAt
+    String profileServiceId UK
+    Boolean isDemo
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  listing_media {
+    String id PK
+    String listingId
+    String mediaId
+    Int sortOrder
+    DateTime createdAt
+  }
+  listing_portfolio_links {
+    String id PK
+    String listingId
+    String projectId
+    Int sortOrder
+    DateTime createdAt
+  }
+  listing_reviews {
+    String id PK
+    String listingId
+    String enquiryId UK
+    String reviewerId
+    Int rating
+    String body
+    ReviewVisibility status
+    String hiddenReason
+    String hiddenById
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  enquiries {
+    String id PK
+    String listingId
+    String buyerId
+    String sellerUserId
+    String message
+    Int budgetMinor
+    String preferredTiming
+    EnquiryStatus status
+    DateTime firstReplyAt
+    DateTime lastMessageAt
+    DateTime buyerReadAt
+    DateTime sellerReadAt
+    DateTime closedAt
+    String closedById
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  enquiry_messages {
+    String id PK
+    String enquiryId
+    String senderId
+    String body
+    DateTime createdAt
+  }
+  listing_reports {
+    String id PK
+    String listingId
+    String reporterId
+    ReportReason reason
+    String note
+    ListingReportStatus status
+    String resolution
+    String resolvedById
+    DateTime resolvedAt
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  listing_views {
+    String id PK
+    String listingId
+    String viewerId
+    DateTime viewedOn
+    DateTime createdAt
+  }
   media_assets {
     String id PK
     String ownerId
@@ -695,7 +839,165 @@ erDiagram
     DateTime cancelledAt
     String grantedById
     String note
+    DateTime renewalReminderSentAt
     Int version
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  membership_events {
+    String id PK
+    String membershipId
+    String userId
+    MembershipEventType type
+    MembershipStatus fromStatus
+    MembershipStatus toStatus
+    DateTime periodEnd
+    String actorId
+    String paymentId UK
+    String reason
+    DateTime createdAt
+  }
+  scholarship_applications {
+    String id PK
+    String applicantId
+    ScholarshipCategory category
+    String institution
+    String statement
+    String evidenceMediaId
+    ScholarshipStatus status
+    String reviewerId
+    String decisionNote
+    Int grantedMonths
+    String membershipId
+    DateTime decidedAt
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  mentor_profiles {
+    String id PK
+    String userId UK
+    String headline
+    Int yearsExperience
+    String bio
+    String expertiseTags
+    String disciplineIds
+    Json credentials
+    String timeZone
+    String videoCallLink
+    MentorStatus status
+    VerificationStatus verificationStatus
+    Boolean featured
+    Float ratingAverage
+    Int ratingCount
+    Int sessionsCount
+    DateTime approvedAt
+    String statusReason
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  mentor_session_types {
+    String id PK
+    String mentorId
+    String name
+    String description
+    Int durationMinutes
+    Int priceMinor
+    String currency
+    MentorSessionFormat format
+    Int sessionCount
+    Boolean active
+    Boolean disabledByStaff
+    String staffNote
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  mentor_availability {
+    String id PK
+    String mentorId
+    Int weekday
+    Int startMinute
+    Int endMinute
+    String timeZone
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  mentor_availability_exceptions {
+    String id PK
+    String mentorId
+    DateTime date
+    String reason
+    DateTime createdAt
+  }
+  mentor_applications {
+    String id PK
+    String userId
+    MentorApplicationStatus status
+    String headline
+    Int yearsExperience
+    String statement
+    String expertiseTags
+    String disciplineIds
+    Json credentials
+    Json proposedSessionTypes
+    String evidenceLinks
+    String timeZone
+    Json passportSnapshot
+    DateTime termsAcceptedAt
+    String reviewedById
+    DateTime reviewedAt
+    String reviewerNotes
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  mentorship_bookings {
+    String id PK
+    String menteeId
+    String mentorId
+    String mentorUserId
+    String sessionTypeId
+    String sessionName
+    Int durationMinutes
+    DateTime startsAt
+    DateTime endsAt
+    String objective
+    BookingStatus status
+    DateTime holdExpiresAt
+    Int priceMinor
+    Int feeMinor
+    Int totalMinor
+    String currency
+    String menteeTimeZone
+    String idempotencyKey
+    String paymentId
+    String meetingLink
+    DateTime confirmedAt
+    DateTime scheduledAt
+    DateTime acceptedAt
+    DateTime completedAt
+    DateTime cancelledAt
+    String cancelledById
+    String cancelReason
+    Int refundPercent
+    Int refundMinor
+    NoShowParty noShowParty
+    Int rescheduleCount
+    DateTime reminder24SentAt
+    DateTime reminder1SentAt
+    Int version
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  mentorship_feedback {
+    String id PK
+    String bookingId UK
+    String menteeId
+    String mentorId
+    Int rating
+    String comment
+    FeedbackVisibility visibility
+    String moderatedById
+    DateTime moderatedAt
+    String moderationNote
     DateTime createdAt
     DateTime updatedAt
   }
@@ -786,6 +1088,92 @@ erDiagram
     Int httpStatus
     LinkStatus result
     String error
+  }
+  payments {
+    String id PK
+    PaymentPurpose purpose
+    String referenceType
+    String referenceId
+    String payerId
+    String payeeId
+    BigInt amountMinor
+    String currency
+    BigInt platformFeeMinor
+    BigInt refundedMinor
+    PaymentMethod method
+    PaymentProviderKey provider
+    String providerReference
+    String merchantReference
+    String receiptNumber
+    String msisdnLast4
+    PaymentStatus status
+    String idempotencyKey
+    String failureCode
+    String failureReason
+    String description
+    DateTime expiresAt
+    DateTime lastQueriedAt
+    Int queryAttempts
+    DateTime initiatedAt
+    DateTime completedAt
+    Int version
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  payment_events {
+    String id PK
+    String paymentId
+    PaymentEventKind kind
+    PaymentEventSource source
+    PaymentStatus fromStatus
+    PaymentStatus toStatus
+    String summary
+    String payloadEncrypted
+    String dedupeKey UK
+    String actorId
+    DateTime createdAt
+  }
+  refunds {
+    String id PK
+    String paymentId
+    BigInt amountMinor
+    String reason
+    RefundStatus status
+    String mode
+    String providerReference
+    String failureReason
+    String requestedById
+    String idempotencyKey
+    DateTime completedAt
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  transactions {
+    String id PK
+    String paymentId
+    String refundId UK
+    LedgerEntryType type
+    String payerId
+    String payeeId
+    BigInt grossMinor
+    BigInt platformFeeMinor
+    BigInt netMinor
+    String currency
+    DateTime createdAt
+  }
+  payouts {
+    String id PK
+    String payeeId
+    BigInt amountMinor
+    String currency
+    PayoutStatus status
+    DateTime periodStart
+    DateTime periodEnd
+    String providerReference
+    String note
+    DateTime paidAt
+    DateTime createdAt
+    DateTime updatedAt
   }
   projects {
     String id PK
@@ -1006,6 +1394,90 @@ erDiagram
     DateTime createdAt
     DateTime updatedAt
   }
+  verification_cases {
+    String id PK
+    String applicantId
+    VerificationSubjectType subjectType
+    String subjectId
+    VerificationStatus status
+    Json subjectMeta
+    DateTime submittedAt
+    DateTime slaDueAt
+    String reviewerId
+    DateTime assignedAt
+    DateTime decidedAt
+    String feedback
+    String decisionNotes
+    String moreInfoNote
+    DateTime moreInfoRequestedAt
+    DateTime expiresAt
+    DateTime expiryReminderSentAt
+    Int version
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  verification_requirements {
+    String id PK
+    VerificationSubjectType subjectType
+    String key
+    String label
+    String description
+    VerificationEvidenceType evidenceTypes
+    Int minCount
+    Int sortOrder
+    Boolean isActive
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  verification_evidence {
+    String id PK
+    String caseId
+    VerificationEvidenceType type
+    String label
+    String mediaAssetId
+    String projectId
+    String url
+    String referenceId UK
+    String note
+    DateTime purgeAfter
+    DateTime purgedAt
+    DateTime createdAt
+  }
+  verification_references {
+    String id PK
+    String caseId
+    String name
+    String email
+    String relationship
+    VerificationReferenceStatus status
+    String tokenHash UK
+    DateTime tokenExpiresAt
+    DateTime sentAt
+    DateTime respondedAt
+    String comment
+    DateTime createdAt
+    DateTime updatedAt
+  }
+  verification_badges {
+    String id PK
+    String userId
+    VerificationSubjectType subjectType
+    String subjectId
+    String caseId UK
+    DateTime grantedAt
+    DateTime expiresAt
+    DateTime endedAt
+    VerificationBadgeEndReason endReason
+    DateTime createdAt
+  }
+  verification_case_events {
+    String id PK
+    String caseId
+    String action
+    String actorId
+    String note
+    DateTime createdAt
+  }
   roles ||--o{ role_permissions : "role"
   permissions ||--o{ role_permissions : "permission"
   users ||--o{ user_roles : "user"
@@ -1078,6 +1550,9 @@ erDiagram
   creative_profiles ||--o{ profile_links : "profile"
   users ||--o{ connections : "requester"
   users ||--o{ connections : "addressee"
+  creative_profiles ||--o{ creative_documents : "profile"
+  creative_documents ||--o{ creative_document_renders : "document"
+  creative_documents ||--o{ document_share_links : "document"
   users ||--o{ member_preferences : "user"
   users ||--o{ consent_records : "user"
   users ||--o{ user_devices : "user"
@@ -1103,6 +1578,26 @@ erDiagram
   users ||--o{ certificates : "user"
   courses ||--o{ certificates : "course"
   achievements |o--o{ certificates : "achievement"
+  users ||--o{ seller_profiles : "user"
+  seller_profiles ||--o{ listings : "seller"
+  marketplace_categories ||--o{ listings : "category"
+  profile_services |o--o{ listings : "profileService"
+  listings ||--o{ listing_media : "listing"
+  media_assets ||--o{ listing_media : "media"
+  listings ||--o{ listing_portfolio_links : "listing"
+  projects ||--o{ listing_portfolio_links : "project"
+  listings ||--o{ listing_reviews : "listing"
+  enquiries ||--o{ listing_reviews : "enquiry"
+  users ||--o{ listing_reviews : "reviewer"
+  listings ||--o{ enquiries : "listing"
+  users ||--o{ enquiries : "buyer"
+  users ||--o{ enquiries : "seller"
+  enquiries ||--o{ enquiry_messages : "enquiry"
+  users ||--o{ enquiry_messages : "sender"
+  listings ||--o{ listing_reports : "listing"
+  users ||--o{ listing_reports : "reporter"
+  listings ||--o{ listing_views : "listing"
+  users ||--o{ listing_views : "viewer"
   users |o--o{ media_assets : "owner"
   users ||--o{ notifications : "user"
   users ||--o{ notification_preferences : "user"
@@ -1111,6 +1606,13 @@ erDiagram
   entitlements ||--o{ membership_entitlements : "entitlement"
   users ||--o{ memberships : "user"
   membership_plans ||--o{ memberships : "plan"
+  memberships ||--o{ membership_events : "membership"
+  users ||--o{ membership_events : "user"
+  users ||--o{ scholarship_applications : "applicant"
+  mentor_profiles ||--o{ mentor_session_types : "mentor"
+  mentor_profiles ||--o{ mentor_availability : "mentor"
+  mentor_profiles ||--o{ mentor_availability_exceptions : "mentor"
+  mentorship_bookings ||--o{ mentorship_feedback : "booking"
   media_assets |o--o{ opportunity_providers : "logoMedia"
   users |o--o{ opportunity_providers : "owner"
   opportunity_providers ||--o{ opportunities : "provider"
@@ -1123,6 +1625,11 @@ erDiagram
   users ||--o{ opportunity_trackings : "user"
   opportunities ||--o{ opportunity_trackings : "opportunity"
   opportunities ||--o{ external_link_checks : "opportunity"
+  users ||--o{ payments : "payer"
+  payments ||--o{ payment_events : "payment"
+  payments ||--o{ refunds : "payment"
+  payments ||--o{ transactions : "payment"
+  refunds |o--o{ transactions : "refund"
   creative_profiles ||--o{ projects : "profile"
   disciplines |o--o{ projects : "discipline"
   projects ||--o{ project_media : "project"
@@ -1139,4 +1646,12 @@ erDiagram
   counties ||--o{ towns : "county"
   disciplines ||--o{ specialisations : "discipline"
   disciplines |o--o{ skills : "discipline"
+  users ||--o{ verification_cases : "applicant"
+  users |o--o{ verification_cases : "reviewer"
+  verification_cases ||--o{ verification_evidence : "case"
+  verification_references |o--o{ verification_evidence : "reference"
+  verification_cases ||--o{ verification_references : "case"
+  users ||--o{ verification_badges : "user"
+  verification_cases ||--o{ verification_badges : "case"
+  verification_cases ||--o{ verification_case_events : "case"
 ```

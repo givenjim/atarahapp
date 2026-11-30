@@ -54,7 +54,8 @@ const PORTFOLIO: Record<string, { file: string; projects: ProjectSeed[] }> = {
         title: 'Kibanda Tales',
         role: 'Director and lead animator',
         client: 'Community health NGO (demo)',
-        description: 'A 30-second 2D short about a corner kiosk that becomes the heart of a neighbourhood.',
+        description:
+          'A 30-second 2D short about a corner kiosk that becomes the heart of a neighbourhood.',
         outcome: 'Screened at three community events.',
         monthsAgo: 2,
         captions: ['Key frame from the opening shot', 'Colour script'],
@@ -86,7 +87,8 @@ const PORTFOLIO: Record<string, { file: string; projects: ProjectSeed[] }> = {
         title: 'Sauti EP',
         role: 'Producer and mix engineer',
         client: 'Independent artist (demo)',
-        description: 'Five-track afro-soul EP recorded between a home studio and a hired live room.',
+        description:
+          'Five-track afro-soul EP recorded between a home studio and a hired live room.',
         outcome: 'Released on all major streaming platforms.',
         monthsAgo: 3,
         captions: ['Session artwork', 'Studio day'],
@@ -127,7 +129,8 @@ const PORTFOLIO: Record<string, { file: string; projects: ProjectSeed[] }> = {
         title: 'Proverbs poster set',
         role: 'Illustrator',
         client: 'Cultural centre (demo)',
-        description: 'A set of illustrated posters pairing Swahili proverbs with bold coastal colour.',
+        description:
+          'A set of illustrated posters pairing Swahili proverbs with bold coastal colour.',
         outcome: null,
         monthsAgo: 5,
         captions: ['Poster one', 'Poster two'],
@@ -209,7 +212,13 @@ const PORTFOLIO: Record<string, { file: string; projects: ProjectSeed[] }> = {
   },
 };
 
-const GROUP_COVERS = ['atarah-community', 'nairobi-creatives', 'animators-of-kenya', 'music-makers', 'atarah-fellows'];
+const GROUP_COVERS = [
+  'atarah-community',
+  'nairobi-creatives',
+  'animators-of-kenya',
+  'music-makers',
+  'atarah-fellows',
+];
 
 /** Demo posts that get photos, found by the start of their text (see demo-community.ts). */
 const POST_PHOTOS: { startsWith: string; files: string[] }[] = [
@@ -309,7 +318,9 @@ export async function seedDemoMedia(
     select: { id: true, userId: true, user: { select: { email: true } } },
   });
   for (const p of profiles) {
-    const file = (p.user.email && DEMO_AVATARS[p.user.email]) ?? AVATAR_POOL[bucketOf(p.id, AVATAR_POOL.length)]!;
+    const file =
+      (p.user.email && DEMO_AVATARS[p.user.email]) ??
+      AVATAR_POOL[bucketOf(p.id, AVATAR_POOL.length)]!;
     const id = await image(`avatars/${file}`, `avatar-${p.id}`, p.userId);
     await prisma.creativeProfile.update({ where: { id: p.id }, data: { avatarMediaId: id } });
     result.avatars += 1;
@@ -319,7 +330,12 @@ export async function seedDemoMedia(
   for (const [email, def] of Object.entries(PORTFOLIO)) {
     const profile = await prisma.creativeProfile.findFirst({
       where: { user: { email } },
-      select: { id: true, userId: true, primaryDisciplineId: true, _count: { select: { projects: true } } },
+      select: {
+        id: true,
+        userId: true,
+        primaryDisciplineId: true,
+        _count: { select: { projects: true } },
+      },
     });
     if (!profile || profile._count.projects > 0) continue;
     for (const [i, pr] of def.projects.entries()) {
@@ -357,7 +373,9 @@ export async function seedDemoMedia(
   }
 
   // ---- articles: hero picture, plus one inline picture in the first article ----
-  const articles = await prisma.article.findMany({ where: options.everything ? {} : { isDemo: true } });
+  const articles = await prisma.article.findMany({
+    where: options.everything ? {} : { isDemo: true },
+  });
   for (const a of articles) {
     const file = existsSync(join(DIR, 'articles', `${a.slug}.jpg`))
       ? `articles/${a.slug}`
@@ -365,15 +383,29 @@ export async function seedDemoMedia(
     let changed = false;
     const data: Prisma.ArticleUpdateInput = {};
     if (!a.heroMediaId) {
-      data.heroMedia = { connect: { id: await image(file, `article-hero-${a.id}`, a.createdById) } };
+      data.heroMedia = {
+        connect: { id: await image(file, `article-hero-${a.id}`, a.createdById) },
+      };
       changed = true;
     }
     const blocks = Array.isArray(a.body) ? (a.body as Prisma.JsonArray) : [];
     const hasImage = blocks.some((b) => (b as { type?: string } | null)?.type === 'image');
-    if (a.slug === 'how-to-price-commissioned-illustration-in-kenya' && !hasImage && blocks.length > 1) {
-      const mediaId = await image('articles/inline-studio', `article-inline-${a.id}`, a.createdById);
+    if (
+      a.slug === 'how-to-price-commissioned-illustration-in-kenya' &&
+      !hasImage &&
+      blocks.length > 1
+    ) {
+      const mediaId = await image(
+        'articles/inline-studio',
+        `article-inline-${a.id}`,
+        a.createdById,
+      );
       const next = [...blocks];
-      next.splice(2, 0, { type: 'image', mediaId, caption: 'Work in progress in a Nairobi studio (placeholder)' });
+      next.splice(2, 0, {
+        type: 'image',
+        mediaId,
+        caption: 'Work in progress in a Nairobi studio (placeholder)',
+      });
       data.body = next;
       changed = true;
     }
@@ -384,7 +416,9 @@ export async function seedDemoMedia(
   }
 
   // ---- group covers ----
-  const groups = await prisma.group.findMany({ where: { coverMediaId: null, ...(options.everything ? {} : { isDemo: true }) } });
+  const groups = await prisma.group.findMany({
+    where: { coverMediaId: null, ...(options.everything ? {} : { isDemo: true }) },
+  });
   for (const g of groups) {
     const file = GROUP_COVERS.includes(g.slug)
       ? g.slug
@@ -438,9 +472,16 @@ export async function seedDemoMedia(
   const links = await prisma.postLink.findMany({ where: { image: null, post: { isDemo: true } } });
   if (links.length) {
     await image('posts/link-preview', 'link-preview', null);
-    const base = (process.env.ATARAH_SUPABASE_PUBLIC_URL || process.env.ATARAH_SUPABASE_URL || '').replace(/\/$/, '');
+    const base = (
+      process.env.ATARAH_SUPABASE_PUBLIC_URL ||
+      process.env.ATARAH_SUPABASE_URL ||
+      ''
+    ).replace(/\/$/, '');
     const url = `${base}/storage/v1/object/public/${bucket}/media/seed/link-preview/w1200.webp`;
-    await prisma.postLink.updateMany({ where: { id: { in: links.map((l) => l.id) } }, data: { image: url } });
+    await prisma.postLink.updateMany({
+      where: { id: { in: links.map((l) => l.id) } },
+      data: { image: url },
+    });
   }
 
   return result;
@@ -461,6 +502,8 @@ async function put(
   body: Buffer,
   contentType: string,
 ): Promise<void> {
-  const { error } = await supabase.storage.from(bucket).upload(key, body, { contentType, upsert: true });
+  const { error } = await supabase.storage
+    .from(bucket)
+    .upload(key, body, { contentType, upsert: true });
   if (error) throw new Error(`Upload of ${key} failed: ${error.message}`);
 }

@@ -8,13 +8,11 @@ part 'cv_preview_skill_dto.g.dart';
 
 @JsonSerializable()
 class CvPreviewSkillDto {
-  const CvPreviewSkillDto({
-    required this.name,
-    required this.verified,
-  });
-  
-  factory CvPreviewSkillDto.fromJson(Map<String, Object?> json) => _$CvPreviewSkillDtoFromJson(json);
-  
+  const CvPreviewSkillDto({required this.name, required this.verified});
+
+  factory CvPreviewSkillDto.fromJson(Map<String, Object?> json) =>
+      _$CvPreviewSkillDtoFromJson(json);
+
   final String name;
 
   /// True only when Atarah has verified this skill.

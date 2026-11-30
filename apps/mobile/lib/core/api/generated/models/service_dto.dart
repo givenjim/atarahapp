@@ -23,9 +23,10 @@ class ServiceDto {
     this.listingId,
     this.listingStatus,
   });
-  
-  factory ServiceDto.fromJson(Map<String, Object?> json) => _$ServiceDtoFromJson(json);
-  
+
+  factory ServiceDto.fromJson(Map<String, Object?> json) =>
+      _$ServiceDtoFromJson(json);
+
   final String id;
   final String title;
   final String? description;

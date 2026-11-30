@@ -14,11 +14,14 @@ class GetApiV1AdminMentorApplicationsResponse {
     required this.data,
     this.meta,
   });
-  
-  factory GetApiV1AdminMentorApplicationsResponse.fromJson(Map<String, Object?> json) => _$GetApiV1AdminMentorApplicationsResponseFromJson(json);
-  
+
+  factory GetApiV1AdminMentorApplicationsResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$GetApiV1AdminMentorApplicationsResponseFromJson(json);
+
   final List<AdminApplicationDto> data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$GetApiV1AdminMentorApplicationsResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$GetApiV1AdminMentorApplicationsResponseToJson(this);
 }

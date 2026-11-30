@@ -15,9 +15,10 @@ class PaymentMethodOptionDto {
     required this.label,
     required this.description,
   });
-  
-  factory PaymentMethodOptionDto.fromJson(Map<String, Object?> json) => _$PaymentMethodOptionDtoFromJson(json);
-  
+
+  factory PaymentMethodOptionDto.fromJson(Map<String, Object?> json) =>
+      _$PaymentMethodOptionDtoFromJson(json);
+
   final PaymentMethodOptionDtoMethod method;
   final String label;
   final String description;

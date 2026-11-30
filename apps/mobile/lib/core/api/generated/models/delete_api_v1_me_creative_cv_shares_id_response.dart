@@ -14,11 +14,14 @@ class DeleteApiV1MeCreativeCvSharesIdResponse {
     required this.data,
     this.meta,
   });
-  
-  factory DeleteApiV1MeCreativeCvSharesIdResponse.fromJson(Map<String, Object?> json) => _$DeleteApiV1MeCreativeCvSharesIdResponseFromJson(json);
-  
+
+  factory DeleteApiV1MeCreativeCvSharesIdResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$DeleteApiV1MeCreativeCvSharesIdResponseFromJson(json);
+
   final CvShareDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$DeleteApiV1MeCreativeCvSharesIdResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$DeleteApiV1MeCreativeCvSharesIdResponseToJson(this);
 }

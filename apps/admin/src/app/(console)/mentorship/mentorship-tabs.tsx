@@ -7,6 +7,10 @@ const TABS = [
   { href: '/mentorship', label: 'Applications', exact: true },
   { href: '/mentorship/mentors', label: 'Mentors' },
   { href: '/mentorship/session-types', label: 'Session types' },
+  { href: '/mentorship/bookings', label: 'Bookings' },
+  { href: '/mentorship/cancellations', label: 'Cancellations' },
+  { href: '/mentorship/payouts', label: 'Payouts' },
+  { href: '/mentorship/reviews', label: 'Reviews' },
 ] as const;
 
 /** Section navigation inside Mentorship. */

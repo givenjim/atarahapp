@@ -258,14 +258,21 @@ class _CreativeProfileScreenState extends ConsumerState<CreativeProfileScreen> {
                   ),
                   const SizedBox(height: 16),
                 ],
-                // A verified tick appears next to the name only when a real verification exists (none yet).
+                // The verified tick appears next to the name only for a real, active identity badge.
                 Semantics(
                   header: true,
-                  child: Text(
-                    p.displayName,
-                    style: AtTextStyles.detailTitle.copyWith(
-                      color: context.at.ink,
-                    ),
+                  child: Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 8,
+                    children: [
+                      Text(
+                        p.displayName,
+                        style: AtTextStyles.detailTitle.copyWith(
+                          color: context.at.ink,
+                        ),
+                      ),
+                      if (p.verified) const AtVerifiedTick(size: 20),
+                    ],
                   ),
                 ),
                 if (p.headline != null) ...[

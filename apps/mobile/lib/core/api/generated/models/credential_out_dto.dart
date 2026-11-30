@@ -8,14 +8,11 @@ part 'credential_out_dto.g.dart';
 
 @JsonSerializable()
 class CredentialOutDto {
-  const CredentialOutDto({
-    required this.title,
-    this.issuer,
-    this.year,
-  });
-  
-  factory CredentialOutDto.fromJson(Map<String, Object?> json) => _$CredentialOutDtoFromJson(json);
-  
+  const CredentialOutDto({required this.title, this.issuer, this.year});
+
+  factory CredentialOutDto.fromJson(Map<String, Object?> json) =>
+      _$CredentialOutDtoFromJson(json);
+
   final String title;
   final String? issuer;
   final num? year;

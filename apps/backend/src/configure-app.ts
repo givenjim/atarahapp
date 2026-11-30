@@ -22,6 +22,11 @@ export function configureApp(app: INestApplication, options: { useLogger?: boole
 
   // Explicit payload limits (Express would apply 100 KB silently, which is too small for a 1 MB CSV import and was never
   // a stated choice). Strings are also length-limited by their DTOs; uploads go to Storage, not through the API.
+  // `req.ip` feeds the rate limiter, the audit log and the M-Pesa callback allow-list, so it has to be the client, not the
+  // load balancer in front of us (P2-M8). Off by default; set ATARAH_TRUST_PROXY to the number of proxies in front.
+  if (config.trustProxyHops > 0) {
+    (app as NestExpressApplication).set('trust proxy', config.trustProxyHops);
+  }
   (app as NestExpressApplication).useBodyParser('json', { limit: JSON_BODY_LIMIT });
   (app as NestExpressApplication).useBodyParser('urlencoded', { extended: true, limit: '100kb' });
   app.use(requestIdMiddleware);

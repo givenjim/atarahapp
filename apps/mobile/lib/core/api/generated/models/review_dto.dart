@@ -8,13 +8,11 @@ part 'review_dto.g.dart';
 
 @JsonSerializable()
 class ReviewDto {
-  const ReviewDto({
-    required this.rating,
-    this.body,
-  });
-  
-  factory ReviewDto.fromJson(Map<String, Object?> json) => _$ReviewDtoFromJson(json);
-  
+  const ReviewDto({required this.rating, this.body});
+
+  factory ReviewDto.fromJson(Map<String, Object?> json) =>
+      _$ReviewDtoFromJson(json);
+
   final num rating;
   final String? body;
 

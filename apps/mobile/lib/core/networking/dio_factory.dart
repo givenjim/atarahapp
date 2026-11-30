@@ -13,8 +13,9 @@ bool _isPublic(String path) => _publicPaths.any(path.startsWith);
 
 BaseOptions _baseOptions(AppConfig config) => BaseOptions(
   baseUrl: config.apiBaseUrl,
-  connectTimeout: const Duration(seconds: 12),
-  receiveTimeout: const Duration(seconds: 20),
+  // Generous enough for the free hosted dev API to wake from sleep (30 to 70 s on the first request).
+  connectTimeout: const Duration(seconds: 30),
+  receiveTimeout: const Duration(seconds: 45),
   sendTimeout: const Duration(seconds: 20),
   contentType: Headers.jsonContentType,
   responseType: ResponseType.json,
@@ -195,11 +196,15 @@ class RetryInterceptor extends Interceptor {
   final int maxRetries;
   static const _attemptKey = 'atarah.retry_attempt';
 
+  /// 502/503/504 are what a sleeping or restarting host (the free hosted dev API) answers while it wakes.
+  static const _gatewayStatuses = {502, 503, 504};
+
   bool _retryable(DioException e) =>
       e.requestOptions.method.toUpperCase() == 'GET' &&
       (e.type == DioExceptionType.connectionError ||
           e.type == DioExceptionType.connectionTimeout ||
-          e.type == DioExceptionType.receiveTimeout);
+          e.type == DioExceptionType.receiveTimeout ||
+          _gatewayStatuses.contains(e.response?.statusCode));
 
   @override
   Future<void> onError(

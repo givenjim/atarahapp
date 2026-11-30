@@ -20,9 +20,10 @@ class UpdateMentorProfileDto {
     this.timeZone,
     this.videoCallLink,
   });
-  
-  factory UpdateMentorProfileDto.fromJson(Map<String, Object?> json) => _$UpdateMentorProfileDtoFromJson(json);
-  
+
+  factory UpdateMentorProfileDto.fromJson(Map<String, Object?> json) =>
+      _$UpdateMentorProfileDtoFromJson(json);
+
   final String? headline;
   final String? bio;
   final num? yearsExperience;

@@ -10,15 +10,15 @@ part 'post_api_v1_me_listings_id_submit_response.g.dart';
 
 @JsonSerializable()
 class PostApiV1MeListingsIdSubmitResponse {
-  const PostApiV1MeListingsIdSubmitResponse({
-    required this.data,
-    this.meta,
-  });
-  
-  factory PostApiV1MeListingsIdSubmitResponse.fromJson(Map<String, Object?> json) => _$PostApiV1MeListingsIdSubmitResponseFromJson(json);
-  
+  const PostApiV1MeListingsIdSubmitResponse({required this.data, this.meta});
+
+  factory PostApiV1MeListingsIdSubmitResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1MeListingsIdSubmitResponseFromJson(json);
+
   final SubmitResultDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1MeListingsIdSubmitResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1MeListingsIdSubmitResponseToJson(this);
 }

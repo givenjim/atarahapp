@@ -10,15 +10,15 @@ part 'post_api_v1_me_mentor_session_types_response.g.dart';
 
 @JsonSerializable()
 class PostApiV1MeMentorSessionTypesResponse {
-  const PostApiV1MeMentorSessionTypesResponse({
-    required this.data,
-    this.meta,
-  });
-  
-  factory PostApiV1MeMentorSessionTypesResponse.fromJson(Map<String, Object?> json) => _$PostApiV1MeMentorSessionTypesResponseFromJson(json);
-  
+  const PostApiV1MeMentorSessionTypesResponse({required this.data, this.meta});
+
+  factory PostApiV1MeMentorSessionTypesResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1MeMentorSessionTypesResponseFromJson(json);
+
   final SessionTypeDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1MeMentorSessionTypesResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1MeMentorSessionTypesResponseToJson(this);
 }

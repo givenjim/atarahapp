@@ -14,11 +14,14 @@ class PostApiV1AdminMarketplaceListingsIdSuspendResponse {
     required this.data,
     this.meta,
   });
-  
-  factory PostApiV1AdminMarketplaceListingsIdSuspendResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminMarketplaceListingsIdSuspendResponseFromJson(json);
-  
+
+  factory PostApiV1AdminMarketplaceListingsIdSuspendResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1AdminMarketplaceListingsIdSuspendResponseFromJson(json);
+
   final AdminListingDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1AdminMarketplaceListingsIdSuspendResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1AdminMarketplaceListingsIdSuspendResponseToJson(this);
 }

@@ -33,10 +33,23 @@ export class QueueAdminService {
     @InjectQueue('notifications') notifications: Queue,
     @InjectQueue('media') media: Queue,
     @InjectQueue('payments') payments: Queue,
+    @InjectQueue('membership') membership: Queue,
     @InjectQueue('analytics') analytics: Queue,
     @InjectQueue('maintenance') maintenance: Queue,
+    @InjectQueue('verification') verification: Queue,
+    @InjectQueue('mentorship') mentorship: Queue,
   ) {
-    this.queues = { system, notifications, media, payments, analytics, maintenance };
+    this.queues = {
+      system,
+      notifications,
+      media,
+      payments,
+      membership,
+      analytics,
+      maintenance,
+      verification,
+      mentorship,
+    };
   }
 
   private queue(name: string): Queue {

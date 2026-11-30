@@ -10,15 +10,15 @@ part 'get_api_v1_me_creative_cv_renders_id_response.g.dart';
 
 @JsonSerializable()
 class GetApiV1MeCreativeCvRendersIdResponse {
-  const GetApiV1MeCreativeCvRendersIdResponse({
-    required this.data,
-    this.meta,
-  });
-  
-  factory GetApiV1MeCreativeCvRendersIdResponse.fromJson(Map<String, Object?> json) => _$GetApiV1MeCreativeCvRendersIdResponseFromJson(json);
-  
+  const GetApiV1MeCreativeCvRendersIdResponse({required this.data, this.meta});
+
+  factory GetApiV1MeCreativeCvRendersIdResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$GetApiV1MeCreativeCvRendersIdResponseFromJson(json);
+
   final CvRenderDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$GetApiV1MeCreativeCvRendersIdResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$GetApiV1MeCreativeCvRendersIdResponseToJson(this);
 }

@@ -10,13 +10,11 @@ part 'get_api_v1_mentorship_home_response.g.dart';
 
 @JsonSerializable()
 class GetApiV1MentorshipHomeResponse {
-  const GetApiV1MentorshipHomeResponse({
-    required this.data,
-    this.meta,
-  });
-  
-  factory GetApiV1MentorshipHomeResponse.fromJson(Map<String, Object?> json) => _$GetApiV1MentorshipHomeResponseFromJson(json);
-  
+  const GetApiV1MentorshipHomeResponse({required this.data, this.meta});
+
+  factory GetApiV1MentorshipHomeResponse.fromJson(Map<String, Object?> json) =>
+      _$GetApiV1MentorshipHomeResponseFromJson(json);
+
   final MentorshipHomeDto data;
   final dynamic meta;
 

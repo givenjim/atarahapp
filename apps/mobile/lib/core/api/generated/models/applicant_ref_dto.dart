@@ -14,9 +14,10 @@ class ApplicantRefDto {
     this.handle,
     this.email,
   });
-  
-  factory ApplicantRefDto.fromJson(Map<String, Object?> json) => _$ApplicantRefDtoFromJson(json);
-  
+
+  factory ApplicantRefDto.fromJson(Map<String, Object?> json) =>
+      _$ApplicantRefDtoFromJson(json);
+
   final String userId;
   final String displayName;
   final String? handle;

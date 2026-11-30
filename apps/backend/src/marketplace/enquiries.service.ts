@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import { AnalyticsService } from '../analytics/analytics.service';
 import { AuditService } from '../audit/audit.service';
 import { ApiException } from '../common/api.exception';
 import { pageMeta, toSkipTake } from '../common/pagination';
@@ -52,6 +53,7 @@ export class EnquiriesService {
     private readonly media: MediaService,
     private readonly audit: AuditService,
     private readonly support: MarketplaceSupportService,
+    private readonly analytics: AnalyticsService,
   ) {}
 
   // ---- sending a request --------------------------------------------------------------------------------------
@@ -112,6 +114,7 @@ export class EnquiriesService {
       }
       throw e;
     }
+    this.analytics.track('listing_enquiry_created', {}, buyerId);
     await this.support.tell(sellerUserId, {
       type: 'marketplace.enquiry.new',
       title: 'New request on your listing',

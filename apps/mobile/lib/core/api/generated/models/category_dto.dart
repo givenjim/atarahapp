@@ -16,9 +16,10 @@ class CategoryDto {
     required this.tone,
     required this.count,
   });
-  
-  factory CategoryDto.fromJson(Map<String, Object?> json) => _$CategoryDtoFromJson(json);
-  
+
+  factory CategoryDto.fromJson(Map<String, Object?> json) =>
+      _$CategoryDtoFromJson(json);
+
   final String id;
   final String slug;
   final String name;

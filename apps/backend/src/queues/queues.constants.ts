@@ -4,8 +4,11 @@ export const QUEUE_NAMES = [
   'notifications',
   'media',
   'payments',
+  'membership',
   'analytics',
   'maintenance',
+  'mentorship',
+  'verification',
 ] as const;
 
 export type QueueName = (typeof QUEUE_NAMES)[number];

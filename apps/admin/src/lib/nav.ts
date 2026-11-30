@@ -44,7 +44,7 @@ export const NAV: readonly NavSection[] = [
     label: 'Memberships',
     href: '/memberships',
     permission: 'membership.manage',
-    phase: 'P2',
+    phase: 'live',
     summary: 'Membership history, grants, scholarships and extensions.',
   },
   {
@@ -60,7 +60,7 @@ export const NAV: readonly NavSection[] = [
     label: 'Verification',
     href: '/verification',
     permission: 'verification.review',
-    phase: 'P2',
+    phase: 'live',
     summary: 'Review verification cases and evidence.',
   },
   {
@@ -175,6 +175,15 @@ export const NAV: readonly NavSection[] = [
     permission: 'payment.view',
     phase: 'live',
     summary: 'Payment records, event history, re-checks and refunds.',
+  },
+  {
+    slug: 'finance',
+    label: 'Finance',
+    href: '/finance',
+    permission: 'finance.view',
+    phase: 'live',
+    summary:
+      'Revenue, mentor earnings, failed payments, ledger integrity, CSV exports and statement reconciliation.',
   },
   {
     slug: 'notifications',

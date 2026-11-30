@@ -1,9 +1,4 @@
-import {
-  Controller,
-  Get,
-  Param,
-  Query,
-} from '@nestjs/common';
+import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { type AuthContext } from '../access/access.types';
@@ -11,11 +6,7 @@ import { OptionalAuth, Viewer } from '../access/decorators';
 import { ApiEnvelope } from '../common/api-envelope';
 import { Paged } from '../common/response-envelope.interceptor';
 import { ArticlesService } from './articles.service';
-import {
-  ArticleCardDto,
-  ArticleDto,
-  ArticlesQueryDto,
-  } from './content.dto';
+import { ArticleCardDto, ArticleDto, ArticlesQueryDto } from './content.dto';
 
 @ApiTags('Articles')
 @ApiBearerAuth('access-token')

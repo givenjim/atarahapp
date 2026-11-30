@@ -42,3 +42,57 @@ export function mentorshipMessage(status: number | undefined, message: string): 
   if (status === 409) return message || 'That is not possible in the current state.';
   return message;
 }
+
+export const BOOKING_STATUSES = [
+  'PENDING_PAYMENT',
+  'CONFIRMED',
+  'COMPLETED',
+  'CANCELLED_BY_MENTEE',
+  'CANCELLED_BY_MENTOR',
+  'DECLINED_BY_MENTOR',
+  'NO_SHOW',
+  'PAYMENT_FAILED',
+] as const;
+
+export const bookingStatusLabel = (s: string): string =>
+  s === 'DECLINED_BY_MENTOR' ? 'Declined by mentor' : titleCase(s);
+
+export const bookingTone = (s: string): string => {
+  switch (s) {
+    case 'CONFIRMED':
+    case 'COMPLETED':
+      return 'success';
+    case 'PENDING_PAYMENT':
+      return 'warning';
+    case 'CANCELLED_BY_MENTEE':
+    case 'CANCELLED_BY_MENTOR':
+    case 'DECLINED_BY_MENTOR':
+    case 'NO_SHOW':
+    case 'PAYMENT_FAILED':
+      return 'danger';
+    default:
+      return '';
+  }
+};
+
+/** Bookings staff can still cancel. */
+export const canCancelBooking = (s: string): boolean =>
+  s === 'CONFIRMED' || s === 'PENDING_PAYMENT';
+/** Only a confirmed session can be marked as a no-show. */
+export const canRecordNoShow = (s: string): boolean => s === 'CONFIRMED';
+
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** A `YYYY-MM-DD` query value that is a real calendar date, else undefined. */
+export function dateParam(v: string | undefined): string | undefined {
+  if (!v || !DATE_ONLY.test(v)) return undefined;
+  return Number.isNaN(new Date(`${v}T00:00:00Z`).getTime()) ? undefined : v;
+}
+
+/** What a payment still allows to be refunded: paid less already refunded. */
+export const refundableOf = (
+  p: { amountMinor: number; refundedMinor: number } | null | undefined,
+) => (p ? Math.max(0, p.amountMinor - p.refundedMinor) : 0);
+
+export const when = (iso: string | null | undefined): string =>
+  iso ? new Date(iso).toLocaleString('en-KE') : '—';

@@ -18,9 +18,10 @@ class AdminMarketplaceCategoryDto {
     required this.sortOrder,
     required this.isActive,
   });
-  
-  factory AdminMarketplaceCategoryDto.fromJson(Map<String, Object?> json) => _$AdminMarketplaceCategoryDtoFromJson(json);
-  
+
+  factory AdminMarketplaceCategoryDto.fromJson(Map<String, Object?> json) =>
+      _$AdminMarketplaceCategoryDtoFromJson(json);
+
   final String id;
   final String slug;
   final String name;

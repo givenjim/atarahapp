@@ -194,7 +194,9 @@ export class MediaService {
     const variants = (asset.variants as Record<string, string> | null) ?? {};
     return {
       url: await this.storage.signedDownloadUrl(bucket, variants.mp4 ?? asset.objectKey, ttl),
-      posterUrl: variants.poster ? await this.storage.signedDownloadUrl(bucket, variants.poster, ttl) : null,
+      posterUrl: variants.poster
+        ? await this.storage.signedDownloadUrl(bucket, variants.poster, ttl)
+        : null,
       expiresAt: new Date(Date.now() + ttl * 1000),
       durationSeconds: asset.durationSeconds,
     };

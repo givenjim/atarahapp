@@ -14,11 +14,14 @@ class PostApiV1MeMentorApplicationWithdrawResponse {
     required this.data,
     this.meta,
   });
-  
-  factory PostApiV1MeMentorApplicationWithdrawResponse.fromJson(Map<String, Object?> json) => _$PostApiV1MeMentorApplicationWithdrawResponseFromJson(json);
-  
+
+  factory PostApiV1MeMentorApplicationWithdrawResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1MeMentorApplicationWithdrawResponseFromJson(json);
+
   final MentorApplicationDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1MeMentorApplicationWithdrawResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1MeMentorApplicationWithdrawResponseToJson(this);
 }

@@ -20,6 +20,16 @@ describe('analytics catalogue', () => {
         'cv_generated',
         'cv_shared',
         'cv_viewed',
+        'pro_started',
+        'pro_renewed',
+        'pro_churned',
+        'scholarship_granted',
+        'booking_created',
+        'booking_completed',
+        'booking_cancelled',
+        'listing_enquiry_created',
+        'verification_submitted',
+        'verification_decided',
         'onboarding_completed',
         'opportunity_applied',
         'opportunity_saved',
@@ -31,6 +41,25 @@ describe('analytics catalogue', () => {
         'search_performed',
       ].sort(),
     );
+  });
+
+  it('accepts the Phase 2 props and refuses anything personal', () => {
+    expect(EVENT_SCHEMAS.pro_started.safeParse({ source: 'PAID' }).success).toBe(true);
+    expect(EVENT_SCHEMAS.pro_churned.safeParse({ reason: 'refunded' }).success).toBe(true);
+    expect(EVENT_SCHEMAS.booking_cancelled.safeParse({ by: 'mentee' }).success).toBe(true);
+    expect(
+      EVENT_SCHEMAS.verification_decided.safeParse({ type: 'SKILL', outcome: 'approved' }).success,
+    ).toBe(true);
+    expect(EVENT_SCHEMAS.pro_started.safeParse({ source: 'PAID', amount: 300 }).success).toBe(
+      false,
+    );
+    expect(EVENT_SCHEMAS.pro_churned.safeParse({ reason: 'because I said so' }).success).toBe(
+      false,
+    );
+    expect(EVENT_SCHEMAS.listing_enquiry_created.safeParse({ message: 'hi' }).success).toBe(false);
+    expect(
+      EVENT_SCHEMAS.verification_submitted.safeParse({ type: 'SKILL', name: 'A' }).success,
+    ).toBe(false);
   });
 
   it('accepts the documented props', () => {

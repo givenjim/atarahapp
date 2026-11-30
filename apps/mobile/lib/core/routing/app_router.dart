@@ -37,12 +37,16 @@ import '../../features/marketplace/marketplace_browse_screen.dart';
 import '../../features/marketplace/marketplace_screen.dart';
 import '../../features/marketplace/my_listings_screen.dart';
 import '../../features/marketplace/seller_screen.dart';
+import '../../features/membership/scholarship_screen.dart';
+import '../../features/mentorship/booking_screens.dart';
 import '../../features/mentorship/mentor_apply_screen.dart';
 import '../../features/mentorship/mentor_manage_screens.dart';
+import '../../features/mentorship/mentor_requests_screen.dart';
 import '../../features/mentorship/mentor_screen.dart';
 import '../../features/mentorship/mentor_tools_screen.dart';
 import '../../features/mentorship/mentors_list_screen.dart';
 import '../../features/mentorship/mentorship_hub_screen.dart';
+import '../../features/mentorship/my_sessions_screen.dart';
 import '../../features/notifications/notifications_screen.dart';
 import '../../features/onboarding/onboarding_providers.dart';
 import '../../features/onboarding/onboarding_screen.dart';
@@ -75,6 +79,7 @@ import '../../features/settings/settings_screen.dart';
 import '../../features/settings/two_step_screen.dart';
 import '../../features/shell/app_shell.dart';
 import '../../features/shell/future_route_screen.dart';
+import '../../features/verification/verification_screen.dart';
 import '../api/generated/export.dart'
     show LearningContentType, OpportunityType, TaxonomyItemDto;
 import '../auth/session_controller.dart';
@@ -193,6 +198,17 @@ GoRouter appRouter(Ref ref) {
       ),
       GoRoute(path: Routes.skills, builder: (_, _) => const SkillsScreen()),
       GoRoute(
+        path: Routes.verification,
+        builder: (_, _) => const VerificationScreen(),
+      ),
+      GoRoute(
+        path: Routes.skillVerification,
+        builder: (_, state) => SkillVerificationScreen(
+          skillId: state.pathParameters['skillId'] ?? '',
+          skillName: state.uri.queryParameters['name'],
+        ),
+      ),
+      GoRoute(
         path: Routes.experience,
         builder: (_, _) => const ExperienceScreen(),
       ),
@@ -233,6 +249,10 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: Routes.membership,
         builder: (_, _) => const MembershipScreen(),
+      ),
+      GoRoute(
+        path: Routes.scholarship,
+        builder: (_, _) => const ScholarshipScreen(),
       ),
       GoRoute(
         path: Routes.deleteAccount,
@@ -442,6 +462,27 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: Routes.mentorRequests,
         builder: (_, _) => const MentorRequestsScreen(),
+      ),
+      GoRoute(
+        path: Routes.mySessions,
+        builder: (_, _) => const MySessionsScreen(),
+      ),
+      GoRoute(
+        path: Routes.bookingDone,
+        builder: (_, state) =>
+            BookingDoneScreen(bookingId: state.pathParameters['id'] ?? ''),
+      ),
+      GoRoute(
+        path: Routes.bookingSummary,
+        builder: (_, state) =>
+            BookingSummaryScreen(bookingId: state.pathParameters['id'] ?? ''),
+      ),
+      GoRoute(
+        path: Routes.mentorBook,
+        builder: (_, state) => BookScreen(
+          mentorId: state.pathParameters['id'] ?? '',
+          sessionTypeId: state.uri.queryParameters['session'] ?? '',
+        ),
       ),
       GoRoute(
         path: Routes.mentor,

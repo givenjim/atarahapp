@@ -268,6 +268,16 @@ export const EVENT_LABELS: Record<string, string> = {
   cv_downloaded: 'CV PDFs downloaded',
   cv_shared: 'CV share links created',
   cv_viewed: 'CV share links opened',
+  pro_started: 'Pro memberships started',
+  pro_renewed: 'Pro renewals',
+  pro_churned: 'Pro memberships ended',
+  scholarship_granted: 'Scholarships granted',
+  booking_created: 'Mentorship bookings confirmed',
+  booking_completed: 'Mentorship sessions completed',
+  booking_cancelled: 'Mentorship bookings cancelled',
+  listing_enquiry_created: 'Listing enquiries sent',
+  verification_submitted: 'Verification applications submitted',
+  verification_decided: 'Verification decisions',
   search_performed: 'Searches',
 };
 export const EVENT_NAMES = Object.keys(EVENT_LABELS);

@@ -38,7 +38,13 @@ export class VerificationJobsService {
   async expire(now = new Date()): Promise<{ expired: number; reminded: number }> {
     const due = await this.prisma.verificationCase.findMany({
       where: { status: 'VERIFIED', expiresAt: { lte: now } },
-      select: { id: true, applicantId: true, subjectType: true, subjectId: true, subjectMeta: true },
+      select: {
+        id: true,
+        applicantId: true,
+        subjectType: true,
+        subjectId: true,
+        subjectMeta: true,
+      },
       take: 500,
     });
     let expired = 0;
@@ -134,7 +140,10 @@ export class VerificationJobsService {
           });
         }
       }
-      await this.prisma.verificationEvidence.update({ where: { id: e.id }, data: { purgedAt: now } });
+      await this.prisma.verificationEvidence.update({
+        where: { id: e.id },
+        data: { purgedAt: now },
+      });
       await this.audit.record({
         actorType: 'SYSTEM',
         action: 'verification.id.purge',
@@ -156,7 +165,12 @@ export class VerificationJobsService {
     return { expired: res.count };
   }
 
-  private async tell(userId: string, type: string, subjectType: string, body: string): Promise<void> {
+  private async tell(
+    userId: string,
+    type: string,
+    subjectType: string,
+    body: string,
+  ): Promise<void> {
     try {
       await this.notifications.notify({
         userId,

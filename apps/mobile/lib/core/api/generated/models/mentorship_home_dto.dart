@@ -19,9 +19,10 @@ class MentorshipHomeDto {
     this.applicationStatus,
     this.nextSession,
   });
-  
-  factory MentorshipHomeDto.fromJson(Map<String, Object?> json) => _$MentorshipHomeDtoFromJson(json);
-  
+
+  factory MentorshipHomeDto.fromJson(Map<String, Object?> json) =>
+      _$MentorshipHomeDtoFromJson(json);
+
   /// The caller holds MENTORSHIP_BOOKING (Atarah Pro).
   final bool canBook;
 

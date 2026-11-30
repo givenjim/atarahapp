@@ -14,11 +14,14 @@ class PostApiV1MeCreativeCvRendersIdDownloadResponse {
     required this.data,
     this.meta,
   });
-  
-  factory PostApiV1MeCreativeCvRendersIdDownloadResponse.fromJson(Map<String, Object?> json) => _$PostApiV1MeCreativeCvRendersIdDownloadResponseFromJson(json);
-  
+
+  factory PostApiV1MeCreativeCvRendersIdDownloadResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1MeCreativeCvRendersIdDownloadResponseFromJson(json);
+
   final CvDownloadDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1MeCreativeCvRendersIdDownloadResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1MeCreativeCvRendersIdDownloadResponseToJson(this);
 }

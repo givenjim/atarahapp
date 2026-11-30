@@ -57,7 +57,9 @@ export function marketplaceMessage(status: number | undefined, message: string):
 }
 
 /** Which of the review-queue actions a listing offers in its current status. */
-export function listingVerbs(status: string): Array<'approve' | 'reject' | 'suspend' | 'reinstate'> {
+export function listingVerbs(
+  status: string,
+): Array<'approve' | 'reject' | 'suspend' | 'reinstate'> {
   switch (status) {
     case 'UNDER_REVIEW':
       return ['approve', 'reject', 'suspend'];

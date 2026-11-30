@@ -10,13 +10,11 @@ part 'get_api_v1_mentors_response.g.dart';
 
 @JsonSerializable()
 class GetApiV1MentorsResponse {
-  const GetApiV1MentorsResponse({
-    required this.data,
-    this.meta,
-  });
-  
-  factory GetApiV1MentorsResponse.fromJson(Map<String, Object?> json) => _$GetApiV1MentorsResponseFromJson(json);
-  
+  const GetApiV1MentorsResponse({required this.data, this.meta});
+
+  factory GetApiV1MentorsResponse.fromJson(Map<String, Object?> json) =>
+      _$GetApiV1MentorsResponseFromJson(json);
+
   final List<MentorCardDto> data;
   final dynamic meta;
 

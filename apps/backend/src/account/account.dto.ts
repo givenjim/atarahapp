@@ -196,16 +196,3 @@ export class PlanRowDto {
   @ApiProperty({ description: 'Included in the Free plan.' }) free!: boolean;
   @ApiProperty({ description: 'Included in Pro.' }) pro!: boolean;
 }
-
-export class MembershipViewDto {
-  @ApiProperty({ enum: ['FREE', 'PRO'] }) plan!: 'FREE' | 'PRO';
-  @ApiPropertyOptional({ type: String, nullable: true }) status!: string | null;
-  @ApiPropertyOptional({ type: String, format: 'date-time', nullable: true })
-  currentPeriodEnd!: Date | null;
-  @ApiProperty({ description: 'Pro monthly price, ready to show: "KES 1,200 a month".' })
-  proPriceLabel!: string;
-  @ApiProperty({ type: [PlanRowDto], description: 'The Free versus Pro table.' })
-  comparison!: PlanRowDto[];
-  @ApiProperty({ description: 'The scholarship note shown under the table.' })
-  scholarshipNote!: string;
-}

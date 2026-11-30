@@ -14,11 +14,14 @@ class PostApiV1AdminMentorApplicationsIdApproveResponse {
     required this.data,
     this.meta,
   });
-  
-  factory PostApiV1AdminMentorApplicationsIdApproveResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminMentorApplicationsIdApproveResponseFromJson(json);
-  
+
+  factory PostApiV1AdminMentorApplicationsIdApproveResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1AdminMentorApplicationsIdApproveResponseFromJson(json);
+
   final AdminApplicationDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1AdminMentorApplicationsIdApproveResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1AdminMentorApplicationsIdApproveResponseToJson(this);
 }

@@ -6,6 +6,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 import 'skill_entry_dto_level.dart';
 import 'skill_entry_dto_source.dart';
+import 'skill_entry_dto_verification_status.dart';
 
 part 'skill_entry_dto.g.dart';
 
@@ -16,17 +17,22 @@ class SkillEntryDto {
     required this.slug,
     required this.name,
     required this.source,
+    required this.verificationStatus,
     required this.projectCount,
     this.level,
   });
-  
-  factory SkillEntryDto.fromJson(Map<String, Object?> json) => _$SkillEntryDtoFromJson(json);
-  
+
+  factory SkillEntryDto.fromJson(Map<String, Object?> json) =>
+      _$SkillEntryDtoFromJson(json);
+
   final String id;
   final String slug;
   final String name;
   final SkillEntryDtoLevel? level;
   final SkillEntryDtoSource source;
+
+  /// Skill verification (P2-M6). Public views show VERIFIED or NOT_SUBMITTED only.
+  final SkillEntryDtoVerificationStatus verificationStatus;
 
   /// Published projects of yours that use this skill.
   final num projectCount;

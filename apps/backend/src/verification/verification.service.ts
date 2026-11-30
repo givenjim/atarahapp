@@ -9,6 +9,7 @@ import {
   type VerificationSubjectType,
 } from '@prisma/client';
 import { AccessService } from '../access/access.service';
+import { AnalyticsService } from '../analytics/analytics.service';
 import { AuditService } from '../audit/audit.service';
 import { ApiException } from '../common/api.exception';
 import { ErrorCode } from '../common/error-codes';
@@ -78,6 +79,7 @@ export class VerificationService {
     private readonly badges: VerificationBadgeService,
     private readonly config: AppConfigService,
     @Inject(EMAIL_PROVIDER) private readonly email: EmailProvider,
+    private readonly analytics: AnalyticsService,
   ) {}
 
   // ---- reading ----------------------------------------------------------------------------------------------------
@@ -92,7 +94,12 @@ export class VerificationService {
       this.access.entitlements(userId),
       this.slaDays(),
     ]);
-    const creative = await this.caseView(userId, 'CREATIVE_IDENTITY', profile?.id ?? null, entitlements);
+    const creative = await this.caseView(
+      userId,
+      'CREATIVE_IDENTITY',
+      profile?.id ?? null,
+      entitlements,
+    );
     return {
       creative,
       creativeEntitled: entitlements.has('CREATIVE_VERIFICATION'),
@@ -126,7 +133,10 @@ export class VerificationService {
       ? await this.prisma.verificationCase.findFirst({
           where: { applicantId: userId, subjectType, subjectId },
           orderBy: { createdAt: 'desc' },
-          include: { evidence: { orderBy: { createdAt: 'asc' } }, references: { orderBy: { createdAt: 'asc' } } },
+          include: {
+            evidence: { orderBy: { createdAt: 'asc' } },
+            references: { orderBy: { createdAt: 'asc' } },
+          },
         })
       : null;
     if (c) return this.viewOf(c, entitlements);
@@ -191,16 +201,14 @@ export class VerificationService {
       slaDueAt: REVIEWABLE.includes(c.status) ? c.slaDueAt : null,
       requirements: states,
       evidence,
-      references: c.references.map(
-        (r): ReferenceItemDto => ({
-          id: r.id,
-          name: r.name,
-          emailMasked: maskEmail(r.email),
-          relationship: r.relationship,
-          status: r.status,
-          sentAt: r.sentAt,
-        }),
-      ),
+      references: c.references.map((r): ReferenceItemDto => ({
+        id: r.id,
+        name: r.name,
+        emailMasked: maskEmail(r.email),
+        relationship: r.relationship,
+        status: r.status,
+        sentAt: r.sentAt,
+      })),
       timeline: this.timeline(c.status, c.submittedAt, c.decidedAt),
     };
   }
@@ -210,10 +218,16 @@ export class VerificationService {
     const projectIds = c.evidence.flatMap((e) => (e.projectId ? [e.projectId] : []));
     const [assets, projects] = await Promise.all([
       assetIds.length
-        ? this.prisma.mediaAsset.findMany({ where: { id: { in: assetIds } }, select: { id: true, status: true } })
+        ? this.prisma.mediaAsset.findMany({
+            where: { id: { in: assetIds } },
+            select: { id: true, status: true },
+          })
         : [],
       projectIds.length
-        ? this.prisma.project.findMany({ where: { id: { in: projectIds } }, select: { id: true, title: true } })
+        ? this.prisma.project.findMany({
+            where: { id: { in: projectIds } },
+            select: { id: true, title: true },
+          })
         : [],
     ]);
     const status = new Map(assets.map((a) => [a.id, a.status as string]));
@@ -226,13 +240,21 @@ export class VerificationService {
       projectTitle: e.projectId ? (title.get(e.projectId) ?? null) : null,
       url: e.url,
       referenceId: e.referenceId,
-      fileStatus: e.mediaAssetId ? (e.purgedAt ? 'DELETED' : (status.get(e.mediaAssetId) ?? 'DELETED')) : null,
+      fileStatus: e.mediaAssetId
+        ? e.purgedAt
+          ? 'DELETED'
+          : (status.get(e.mediaAssetId) ?? 'DELETED')
+        : null,
       purged: e.purgedAt !== null,
       createdAt: e.createdAt,
     }));
   }
 
-  timeline(status: VerificationStatus, submittedAt: Date | null, decidedAt: Date | null): TimelineStepDto[] {
+  timeline(
+    status: VerificationStatus,
+    submittedAt: Date | null,
+    decidedAt: Date | null,
+  ): TimelineStepDto[] {
     const submitted = status !== 'NOT_SUBMITTED';
     const decided = ['VERIFIED', 'REJECTED', 'EXPIRED', 'REVOKED'].includes(status);
     const label =
@@ -244,7 +266,12 @@ export class VerificationService {
             ? 'Revoked'
             : 'Decision';
     return [
-      { key: 'SUBMITTED', label: 'Application submitted', state: submitted ? 'done' : 'upcoming', at: submittedAt },
+      {
+        key: 'SUBMITTED',
+        label: 'Application submitted',
+        state: submitted ? 'done' : 'upcoming',
+        at: submittedAt,
+      },
       {
         key: 'UNDER_REVIEW',
         label: 'Under review',
@@ -269,12 +296,19 @@ export class VerificationService {
     return this.start(userId, 'SKILL', skillId);
   }
 
-  private async start(userId: string, subjectType: VerificationSubjectType, subjectId: string): Promise<CaseViewDto> {
+  private async start(
+    userId: string,
+    subjectType: VerificationSubjectType,
+    subjectId: string,
+  ): Promise<CaseViewDto> {
     await this.requireEntitlement(userId, subjectType);
     const latest = await this.prisma.verificationCase.findFirst({
       where: { applicantId: userId, subjectType, subjectId },
       orderBy: { createdAt: 'desc' },
-      include: { evidence: { orderBy: { createdAt: 'asc' } }, references: { orderBy: { createdAt: 'asc' } } },
+      include: {
+        evidence: { orderBy: { createdAt: 'asc' } },
+        references: { orderBy: { createdAt: 'asc' } },
+      },
     });
     if (latest && !TERMINAL.includes(latest.status)) {
       if (latest.status === 'VERIFIED') {
@@ -292,8 +326,16 @@ export class VerificationService {
       // A second tap racing the first: the partial unique index allows only one open case.
       if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
         const open = await this.prisma.verificationCase.findFirstOrThrow({
-          where: { applicantId: userId, subjectType, subjectId, status: { in: ['NOT_SUBMITTED', 'SUBMITTED', 'UNDER_REVIEW'] } },
-          include: { evidence: { orderBy: { createdAt: 'asc' } }, references: { orderBy: { createdAt: 'asc' } } },
+          where: {
+            applicantId: userId,
+            subjectType,
+            subjectId,
+            status: { in: ['NOT_SUBMITTED', 'SUBMITTED', 'UNDER_REVIEW'] },
+          },
+          include: {
+            evidence: { orderBy: { createdAt: 'asc' } },
+            references: { orderBy: { createdAt: 'asc' } },
+          },
         });
         return this.viewOf(open);
       }
@@ -305,7 +347,8 @@ export class VerificationService {
   async requestEvidenceUpload(userId: string, caseId: string, dto: UploadEvidenceFileDto) {
     const c = await this.editableCase(userId, caseId);
     const count = c.evidence.filter((e) => e.mediaAssetId).length;
-    if (count >= MAX_EVIDENCE) throw ApiException.invalidState('That is enough files for one application.');
+    if (count >= MAX_EVIDENCE)
+      throw ApiException.invalidState('That is enough files for one application.');
     return this.media.requestUpload(
       userId,
       { kind: dto.kind, mimeType: dto.mimeType, sizeBytes: dto.sizeBytes, visibility: 'PRIVATE' },
@@ -337,7 +380,8 @@ export class VerificationService {
         break;
       }
       case 'PORTFOLIO_PROJECT': {
-        if (!dto.projectId) throw ApiException.validation('Choose a project.', { field: 'projectId' });
+        if (!dto.projectId)
+          throw ApiException.validation('Choose a project.', { field: 'projectId' });
         const profile = await this.profileOf(userId);
         const project = profile
           ? await this.prisma.project.findFirst({
@@ -347,15 +391,21 @@ export class VerificationService {
           : null;
         if (!project) throw ApiException.notFound('We could not find that project.');
         if (c.subjectType === 'CREATIVE_IDENTITY' && !project.role?.trim()) {
-          throw ApiException.validation('Add your role to this project first, so the reviewer can see what you did.', {
-            field: 'projectId',
-            code: 'ROLE_MISSING',
-          });
+          throw ApiException.validation(
+            'Add your role to this project first, so the reviewer can see what you did.',
+            {
+              field: 'projectId',
+              code: 'ROLE_MISSING',
+            },
+          );
         }
         if (c.subjectType === 'SKILL' && !project.skills.some((s) => s.skillId === c.subjectId)) {
-          throw ApiException.validation('That project does not list this skill. Add the skill to the project first.', {
-            field: 'projectId',
-          });
+          throw ApiException.validation(
+            'That project does not list this skill. Add the skill to the project first.',
+            {
+              field: 'projectId',
+            },
+          );
         }
         if (c.evidence.some((e) => e.projectId === project.id)) {
           throw ApiException.conflict('You already added that project.');
@@ -387,7 +437,8 @@ export class VerificationService {
     const e = c.evidence.find((x) => x.id === evidenceId);
     if (!e) throw ApiException.notFound('We could not find that item.');
     if (e.type === 'REFERENCE') {
-      if (e.referenceId) await this.prisma.verificationReference.delete({ where: { id: e.referenceId } });
+      if (e.referenceId)
+        await this.prisma.verificationReference.delete({ where: { id: e.referenceId } });
     } else {
       await this.prisma.verificationEvidence.delete({ where: { id: e.id } });
     }
@@ -401,7 +452,10 @@ export class VerificationService {
       throw ApiException.invalidState(`You can add up to ${MAX_REFERENCES} references.`);
     }
     const email = dto.email.trim().toLowerCase();
-    const me = await this.prisma.user.findUnique({ where: { id: userId }, select: { email: true } });
+    const me = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { email: true },
+    });
     if (me?.email && me.email.toLowerCase() === email) {
       throw ApiException.validation('A reference has to be someone else.', { field: 'email' });
     }
@@ -423,7 +477,8 @@ export class VerificationService {
       data: { caseId, type: 'REFERENCE', label: ref.name, referenceId: ref.id },
     });
     // A draft sends nothing yet: referees are emailed when the application is submitted.
-    if (c.status !== 'NOT_SUBMITTED') await this.sendReferenceEmail(ref, token, userId, c.subjectType);
+    if (c.status !== 'NOT_SUBMITTED')
+      await this.sendReferenceEmail(ref, token, userId, c.subjectType);
     return this.getCase(userId, caseId);
   }
 
@@ -434,7 +489,11 @@ export class VerificationService {
     if (c.status === 'NOT_SUBMITTED') {
       throw ApiException.invalidState('Referees are emailed when you submit your application.');
     }
-    if (!['SUBMITTED', 'UNDER_REVIEW'].includes(c.status) || ref.status === 'CONFIRMED' || ref.status === 'DECLINED') {
+    if (
+      !['SUBMITTED', 'UNDER_REVIEW'].includes(c.status) ||
+      ref.status === 'CONFIRMED' ||
+      ref.status === 'DECLINED'
+    ) {
       throw ApiException.invalidState('This reference cannot be sent again.');
     }
     if (ref.sentAt && Date.now() - ref.sentAt.getTime() < RESEND_COOLDOWN_MS) {
@@ -465,7 +524,10 @@ export class VerificationService {
     }
 
     const requirements = await this.requirementRows(c.subjectType);
-    const states = evaluateRequirements(requirements, c.evidence.map((e) => e.type));
+    const states = evaluateRequirements(
+      requirements,
+      c.evidence.map((e) => e.type),
+    );
     const unmet = states.filter((r) => !r.met);
     if (unmet.length > 0) {
       throw ApiException.validation('Add everything that is required, then submit.', {
@@ -482,12 +544,22 @@ export class VerificationService {
         where: { id: c.id, status: c.status, version: c.version },
         data:
           action === 'SUBMIT'
-            ? { status: to, submittedAt: now, slaDueAt: addWorkingDays(now, sla), version: { increment: 1 } }
+            ? {
+                status: to,
+                submittedAt: now,
+                slaDueAt: addWorkingDays(now, sla),
+                version: { increment: 1 },
+              }
             : { moreInfoNote: null, moreInfoRequestedAt: null, version: { increment: 1 } },
       });
-      if (claimed.count !== 1) throw ApiException.conflict('This application just changed. Refresh and try again.');
+      if (claimed.count !== 1)
+        throw ApiException.conflict('This application just changed. Refresh and try again.');
       await tx.verificationCaseEvent.create({
-        data: { caseId: c.id, action: action === 'SUBMIT' ? 'SUBMITTED' : 'RESUBMITTED', actorId: userId },
+        data: {
+          caseId: c.id,
+          action: action === 'SUBMIT' ? 'SUBMITTED' : 'RESUBMITTED',
+          actorId: userId,
+        },
       });
       if (action === 'SUBMIT') await this.badges.mirrorStatus(tx, c, to);
       await this.audit.record(
@@ -503,6 +575,9 @@ export class VerificationService {
       );
     });
 
+    if (action === 'SUBMIT') {
+      this.analytics.track('verification_submitted', { type: c.subjectType }, userId);
+    }
     // Referees named before submitting are emailed now; unsent ones from an earlier failure are retried.
     await this.sendPendingReferences(c.id, userId, c.subjectType);
     return this.getCase(userId, caseId);
@@ -519,10 +594,14 @@ export class VerificationService {
       for (const id of assetIds) {
         const s = byId.get(id);
         if (s === 'REJECTED' || !s) {
-          throw ApiException.validation('One of your files could not be used. Remove it and add it again.');
+          throw ApiException.validation(
+            'One of your files could not be used. Remove it and add it again.',
+          );
         }
         if (s !== 'READY') {
-          throw ApiException.invalidState('Your files are still being checked. Try again in a moment.');
+          throw ApiException.invalidState(
+            'Your files are still being checked. Try again in a moment.',
+          );
         }
       }
     }
@@ -535,7 +614,9 @@ export class VerificationService {
       });
       const ok = live.filter((p) => c.subjectType !== 'CREATIVE_IDENTITY' || p.role?.trim());
       if (ok.length !== projectIds.length) {
-        throw ApiException.validation('One of your projects was removed or has no role. Check your projects and try again.');
+        throw ApiException.validation(
+          'One of your projects was removed or has no role. Check your projects and try again.',
+        );
       }
     }
   }
@@ -563,11 +644,16 @@ export class VerificationService {
 
   async respondToReference(token: string, confirm: boolean, comment?: string) {
     const ref = await this.referenceByToken(token);
-    if (ref.status !== 'PENDING') throw ApiException.invalidState('You already responded. Thank you.');
+    if (ref.status !== 'PENDING')
+      throw ApiException.invalidState('You already responded. Thank you.');
     const now = new Date();
     const done = await this.prisma.verificationReference.updateMany({
       where: { id: ref.id, status: 'PENDING', tokenExpiresAt: { gt: now } },
-      data: { status: confirm ? 'CONFIRMED' : 'DECLINED', respondedAt: now, comment: comment?.trim() || null },
+      data: {
+        status: confirm ? 'CONFIRMED' : 'DECLINED',
+        respondedAt: now,
+        comment: comment?.trim() || null,
+      },
     });
     if (done.count !== 1) throw ApiException.invalidState('This link has expired.');
     await this.prisma.verificationCaseEvent.create({
@@ -604,7 +690,11 @@ export class VerificationService {
 
   // ---- emails ----------------------------------------------------------------------------------------------------
 
-  private async sendPendingReferences(caseId: string, userId: string, subjectType: VerificationSubjectType) {
+  private async sendPendingReferences(
+    caseId: string,
+    userId: string,
+    subjectType: VerificationSubjectType,
+  ) {
     const refs = await this.prisma.verificationReference.findMany({
       where: { caseId, status: 'PENDING', sentAt: null },
     });
@@ -613,7 +703,10 @@ export class VerificationService {
       const { token, hash } = newReferenceToken();
       const updated = await this.prisma.verificationReference.update({
         where: { id: r.id },
-        data: { tokenHash: hash, tokenExpiresAt: new Date(Date.now() + REFERENCE_TTL_DAYS * 86_400_000) },
+        data: {
+          tokenHash: hash,
+          tokenExpiresAt: new Date(Date.now() + REFERENCE_TTL_DAYS * 86_400_000),
+        },
       });
       await this.sendReferenceEmail(updated, token, userId, subjectType);
     }
@@ -638,7 +731,10 @@ export class VerificationService {
     });
     try {
       await this.email.send({ to: ref.email, ...mail });
-      await this.prisma.verificationReference.update({ where: { id: ref.id }, data: { sentAt: new Date() } });
+      await this.prisma.verificationReference.update({
+        where: { id: ref.id },
+        data: { sentAt: new Date() },
+      });
     } catch (err) {
       // The reference stays PENDING and unsent; the applicant can resend, and the next submit retries it.
       this.log.warn(`Reference email for ${ref.id} failed: ${(err as Error).message}`);
@@ -655,19 +751,28 @@ export class VerificationService {
     });
   }
 
-  private async entitled(userId: string, subjectType: VerificationSubjectType, known?: Set<EntitlementKey>) {
+  private async entitled(
+    userId: string,
+    subjectType: VerificationSubjectType,
+    known?: Set<EntitlementKey>,
+  ) {
     const key = ENTITLEMENT[subjectType];
     if (!key) return false;
     return (known ?? (await this.access.entitlements(userId))).has(key);
   }
 
-  private async requireEntitlement(userId: string, subjectType: VerificationSubjectType): Promise<void> {
+  private async requireEntitlement(
+    userId: string,
+    subjectType: VerificationSubjectType,
+  ): Promise<void> {
     const key = ENTITLEMENT[subjectType];
     if (!key || !MEMBER_SUBJECTS.includes(subjectType)) {
       throw ApiException.invalidState('This type of verification is not open to applications yet.');
     }
     if (!(await this.access.hasEntitlement(userId, key))) {
-      throw new ApiException(ErrorCode.PREMIUM_REQUIRED, 'This is part of Atarah Pro.', 403, { entitlement: key });
+      throw new ApiException(ErrorCode.PREMIUM_REQUIRED, 'This is part of Atarah Pro.', 403, {
+        entitlement: key,
+      });
     }
   }
 
@@ -697,7 +802,10 @@ export class VerificationService {
   private async ownCase(userId: string, caseId: string): Promise<CaseFull> {
     const c = await this.prisma.verificationCase.findFirst({
       where: { id: caseId, applicantId: userId },
-      include: { evidence: { orderBy: { createdAt: 'asc' } }, references: { orderBy: { createdAt: 'asc' } } },
+      include: {
+        evidence: { orderBy: { createdAt: 'asc' } },
+        references: { orderBy: { createdAt: 'asc' } },
+      },
     });
     // The same answer for another member's case and for one that does not exist.
     if (!c) throw ApiException.notFound('We could not find that application.');
@@ -715,21 +823,32 @@ export class VerificationService {
     return c;
   }
 
-  private async ownedEvidenceAsset(userId: string, assetId: string | undefined, c: CaseFull): Promise<string> {
-    if (!assetId) throw ApiException.validation('Upload the file first.', { field: 'mediaAssetId' });
+  private async ownedEvidenceAsset(
+    userId: string,
+    assetId: string | undefined,
+    c: CaseFull,
+  ): Promise<string> {
+    if (!assetId)
+      throw ApiException.validation('Upload the file first.', { field: 'mediaAssetId' });
     const asset = await this.prisma.mediaAsset.findFirst({
       where: { id: assetId, ownerId: userId, bucket: 'EVIDENCE', deletedAt: null },
       select: { id: true, status: true },
     });
-    if (!asset || asset.status === 'PENDING_UPLOAD' || asset.status === 'REJECTED' || asset.status === 'DELETED') {
-      throw ApiException.validation('We have not received that file. Upload it again.', { field: 'mediaAssetId' });
+    if (
+      !asset ||
+      asset.status === 'PENDING_UPLOAD' ||
+      asset.status === 'REJECTED' ||
+      asset.status === 'DELETED'
+    ) {
+      throw ApiException.validation('We have not received that file. Upload it again.', {
+        field: 'mediaAssetId',
+      });
     }
     if (c.evidence.some((e) => e.mediaAssetId === asset.id)) {
       throw ApiException.conflict('That file is already attached.');
     }
     return asset.id;
   }
-
 }
 
 const REVIEWABLE: readonly VerificationStatus[] = ['SUBMITTED', 'UNDER_REVIEW'];

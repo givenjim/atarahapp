@@ -23,9 +23,10 @@ class AdminRefundDto {
     required this.createdAt,
     required this.completedAt,
   });
-  
-  factory AdminRefundDto.fromJson(Map<String, Object?> json) => _$AdminRefundDtoFromJson(json);
-  
+
+  factory AdminRefundDto.fromJson(Map<String, Object?> json) =>
+      _$AdminRefundDtoFromJson(json);
+
   final String id;
   final num amountMinor;
   final String reason;

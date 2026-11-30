@@ -421,7 +421,8 @@ void main() {
       expect(find.byType(AtPremiumGate), findsOneWidget);
       expect(find.text('Premium Skill Labs is part of Pro'), findsOneWidget);
       expect(find.text('Start learning'), findsNothing);
-      expect(find.text('See Pro'), findsOneWidget);
+      // The gate button carries the server price once the plan has loaded ("See Pro · KES ...") and just "See Pro" before.
+      expect(find.textContaining('See Pro'), findsOneWidget);
     });
 
     testWidgets('a PREMIUM_REQUIRED answer to enrolling shows the gate', (

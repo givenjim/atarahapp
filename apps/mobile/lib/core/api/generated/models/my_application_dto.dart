@@ -15,9 +15,10 @@ class MyApplicationDto {
     this.latest,
     this.cannotApplyReason,
   });
-  
-  factory MyApplicationDto.fromJson(Map<String, Object?> json) => _$MyApplicationDtoFromJson(json);
-  
+
+  factory MyApplicationDto.fromJson(Map<String, Object?> json) =>
+      _$MyApplicationDtoFromJson(json);
+
   final MentorApplicationDto? latest;
 
   /// The member may submit a new application now.

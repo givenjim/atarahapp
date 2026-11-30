@@ -14,9 +14,10 @@ class NextSessionDto {
     required this.sessionName,
     required this.startsAt,
   });
-  
-  factory NextSessionDto.fromJson(Map<String, Object?> json) => _$NextSessionDtoFromJson(json);
-  
+
+  factory NextSessionDto.fromJson(Map<String, Object?> json) =>
+      _$NextSessionDtoFromJson(json);
+
   final String bookingId;
   final String mentorName;
   final String sessionName;

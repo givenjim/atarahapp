@@ -25,9 +25,10 @@ class CvStateDto {
     required this.shares,
     this.latestRender,
   });
-  
-  factory CvStateDto.fromJson(Map<String, Object?> json) => _$CvStateDtoFromJson(json);
-  
+
+  factory CvStateDto.fromJson(Map<String, Object?> json) =>
+      _$CvStateDtoFromJson(json);
+
   final CvFormatInfoDto info;
   final CvConfigDto config;
   final List<CvSectionAudienceDto> sections;

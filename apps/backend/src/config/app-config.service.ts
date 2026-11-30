@@ -20,6 +20,10 @@ export class AppConfigService {
   get port(): number {
     return this.env.ATARAH_PORT;
   }
+  /** Reverse-proxy hops to trust for `req.ip` (Express "trust proxy"). */
+  get trustProxyHops(): number {
+    return this.env.ATARAH_TRUST_PROXY;
+  }
   get publicUrl(): string {
     return this.env.ATARAH_PUBLIC_URL;
   }

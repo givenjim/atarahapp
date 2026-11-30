@@ -8,12 +8,11 @@ part 'set_direct_publish_dto.g.dart';
 
 @JsonSerializable()
 class SetDirectPublishDto {
-  const SetDirectPublishDto({
-    required this.canPublishDirectly,
-  });
-  
-  factory SetDirectPublishDto.fromJson(Map<String, Object?> json) => _$SetDirectPublishDtoFromJson(json);
-  
+  const SetDirectPublishDto({required this.canPublishDirectly});
+
+  factory SetDirectPublishDto.fromJson(Map<String, Object?> json) =>
+      _$SetDirectPublishDtoFromJson(json);
+
   final bool canPublishDirectly;
 
   Map<String, Object?> toJson() => _$SetDirectPublishDtoToJson(this);

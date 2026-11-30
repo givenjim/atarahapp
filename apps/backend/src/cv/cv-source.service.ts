@@ -6,8 +6,8 @@ import { StorageService } from '../storage/storage.service';
 import { type CvSource, type VerifiedMarks } from './cv.model';
 
 /**
- * The read interface the CV uses for verified marks (P2-M7). It answers from real data only. P2-M6 replaces the
- * implementation with `VerificationBadge` by providing this token again; nothing else in the CV changes.
+ * The read interface the CV uses for verified marks (P2-M7). It answers from real data only. P2-M6 provides it from
+ * `VerificationBadge` (BadgeVerifiedMarksReader).
  */
 export const VERIFIED_MARKS_READER = Symbol('VERIFIED_MARKS_READER');
 export interface VerifiedMarksReader {
@@ -15,27 +15,35 @@ export interface VerifiedMarksReader {
 }
 
 /**
- * The reader used until the verification cases exist: a skill is verified when its source is VERIFIED and the identity
- * is verified when the creative verification status is VERIFIED. Both are empty unless an admin set them.
+ * Verified marks from the verification badges (P2-M6, DEC-152): the identity mark when the creative has an active
+ * CREATIVE_IDENTITY badge, and one skill mark per active SKILL badge. Expired and revoked badges are not active, so they
+ * never reach a CV.
  */
 @Injectable()
-export class DbVerifiedMarksReader implements VerifiedMarksReader {
+export class BadgeVerifiedMarksReader implements VerifiedMarksReader {
   constructor(private readonly prisma: PrismaService) {}
 
   async forProfile(profileId: string): Promise<VerifiedMarks> {
-    const [verification, skills] = await Promise.all([
-      this.prisma.creativeVerification.findUnique({
-        where: { profileId },
-        select: { status: true },
-      }),
-      this.prisma.creativeSkill.findMany({
-        where: { profileId, source: 'VERIFIED' },
-        select: { skillId: true },
-      }),
-    ]);
+    const now = new Date();
+    const active = { endedAt: null, OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] };
+    const profile = await this.prisma.creativeProfile.findUnique({
+      where: { id: profileId },
+      select: { userId: true },
+    });
+    if (!profile) return { identity: false, skillIds: new Set() };
+    const badges = await this.prisma.verificationBadge.findMany({
+      where: {
+        userId: profile.userId,
+        subjectType: { in: ['CREATIVE_IDENTITY', 'SKILL'] },
+        ...active,
+      },
+      select: { subjectType: true, subjectId: true },
+    });
     return {
-      identity: verification?.status === 'VERIFIED',
-      skillIds: new Set(skills.map((s) => s.skillId)),
+      identity: badges.some(
+        (b) => b.subjectType === 'CREATIVE_IDENTITY' && b.subjectId === profileId,
+      ),
+      skillIds: new Set(badges.filter((b) => b.subjectType === 'SKILL').map((b) => b.subjectId)),
     };
   }
 }

@@ -633,7 +633,10 @@ export class MarketplaceAdminService {
     }));
   }
 
-  async createCategory(actor: Actor, dto: MarketplaceCategoryFieldsDto): Promise<AdminMarketplaceCategoryDto> {
+  async createCategory(
+    actor: Actor,
+    dto: MarketplaceCategoryFieldsDto,
+  ): Promise<AdminMarketplaceCategoryDto> {
     const base = slugify(dto.name);
     let slug = base;
     for (let i = 2; await this.prisma.marketplaceCategory.count({ where: { slug } }); i++) {

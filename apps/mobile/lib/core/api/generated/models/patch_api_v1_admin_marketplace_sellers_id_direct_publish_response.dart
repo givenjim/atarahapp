@@ -14,11 +14,14 @@ class PatchApiV1AdminMarketplaceSellersIdDirectPublishResponse {
     required this.data,
     this.meta,
   });
-  
-  factory PatchApiV1AdminMarketplaceSellersIdDirectPublishResponse.fromJson(Map<String, Object?> json) => _$PatchApiV1AdminMarketplaceSellersIdDirectPublishResponseFromJson(json);
-  
+
+  factory PatchApiV1AdminMarketplaceSellersIdDirectPublishResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PatchApiV1AdminMarketplaceSellersIdDirectPublishResponseFromJson(json);
+
   final AdminSellerDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PatchApiV1AdminMarketplaceSellersIdDirectPublishResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PatchApiV1AdminMarketplaceSellersIdDirectPublishResponseToJson(this);
 }

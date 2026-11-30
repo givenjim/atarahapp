@@ -8,6 +8,7 @@ import '../../core/design_system/design_system.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/routing/routes.dart';
 import '../discover/discover_common.dart';
+import 'booking_logic.dart';
 import 'mentorship_common.dart';
 import 'mentorship_repository.dart';
 
@@ -92,31 +93,41 @@ class _HubBody extends StatelessWidget {
         ),
         if (next != null) ...[
           const SizedBox(height: 16),
-          AtDarkCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.mnNextSession,
-                  style: AtTextStyles.meta.copyWith(color: context.at.white),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  l10n.mnNextSessionWith(next.sessionName, next.mentorName),
-                  style: AtTextStyles.cardTitle.copyWith(
-                    color: context.at.white,
+          GestureDetector(
+            onTap: () => context.push(Routes.mySessions),
+            child: AtDarkCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.mnNextSession,
+                    style: AtTextStyles.meta.copyWith(color: context.at.white),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  formatSlot(context, next.startsAt),
-                  style: AtTextStyles.meta.copyWith(color: context.at.white),
-                ),
-              ],
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.mnNextSessionWith(next.sessionName, next.mentorName),
+                    style: AtTextStyles.cardTitle.copyWith(
+                      color: context.at.white,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    formatSlot(context, next.startsAt),
+                    style: AtTextStyles.meta.copyWith(color: context.at.white),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
-        const SizedBox(height: 20),
+        const SizedBox(height: 12),
+        AtListRow(
+          title: BookingStrings.myTitle,
+          subtitle: 'Upcoming sessions, past sessions and payments',
+          icon: LucideIcons.calendarCheck,
+          onTap: () => context.push(Routes.mySessions),
+        ),
+        const SizedBox(height: 8),
         AtSectionHeader(title: l10n.mnHowTitle, compact: true),
         const SizedBox(height: 8),
         _Step(

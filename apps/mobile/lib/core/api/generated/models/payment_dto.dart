@@ -34,9 +34,10 @@ class PaymentDto {
     required this.pollAfterSeconds,
     this.action,
   });
-  
-  factory PaymentDto.fromJson(Map<String, Object?> json) => _$PaymentDtoFromJson(json);
-  
+
+  factory PaymentDto.fromJson(Map<String, Object?> json) =>
+      _$PaymentDtoFromJson(json);
+
   final String id;
   final PaymentDtoStatus status;
   final PaymentDtoPurpose purpose;

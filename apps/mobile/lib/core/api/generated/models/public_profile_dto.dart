@@ -23,6 +23,7 @@ class PublicProfileDto {
     required this.displayName,
     required this.avatarUrl,
     required this.headline,
+    required this.verified,
     required this.discipline,
     required this.specialisations,
     required this.openToCommissions,
@@ -41,13 +42,17 @@ class PublicProfileDto {
     this.portfolioCount,
     this.serviceCount,
   });
-  
-  factory PublicProfileDto.fromJson(Map<String, Object?> json) => _$PublicProfileDtoFromJson(json);
-  
+
+  factory PublicProfileDto.fromJson(Map<String, Object?> json) =>
+      _$PublicProfileDtoFromJson(json);
+
   final String handle;
   final String displayName;
   final String? avatarUrl;
   final String? headline;
+
+  /// Verified Creative: an active identity badge (P2-M6).
+  final bool verified;
   final DisciplineLite? discipline;
   final List<TaxonomyItemDto> specialisations;
   final bool openToCommissions;

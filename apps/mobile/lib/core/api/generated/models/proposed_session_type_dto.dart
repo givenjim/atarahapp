@@ -15,9 +15,10 @@ class ProposedSessionTypeDto {
     this.sessionCount = 1,
     this.description,
   });
-  
-  factory ProposedSessionTypeDto.fromJson(Map<String, Object?> json) => _$ProposedSessionTypeDtoFromJson(json);
-  
+
+  factory ProposedSessionTypeDto.fromJson(Map<String, Object?> json) =>
+      _$ProposedSessionTypeDtoFromJson(json);
+
   final String name;
   final String? description;
   final num durationMinutes;

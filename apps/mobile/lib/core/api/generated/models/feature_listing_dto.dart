@@ -8,12 +8,11 @@ part 'feature_listing_dto.g.dart';
 
 @JsonSerializable()
 class FeatureListingDto {
-  const FeatureListingDto({
-    this.until,
-  });
-  
-  factory FeatureListingDto.fromJson(Map<String, Object?> json) => _$FeatureListingDtoFromJson(json);
-  
+  const FeatureListingDto({this.until});
+
+  factory FeatureListingDto.fromJson(Map<String, Object?> json) =>
+      _$FeatureListingDtoFromJson(json);
+
   /// Null un-features.
   final DateTime? until;
 

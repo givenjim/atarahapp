@@ -29,9 +29,10 @@ class ListingCardDto {
     this.fromLabel,
     this.ratingAverage,
   });
-  
-  factory ListingCardDto.fromJson(Map<String, Object?> json) => _$ListingCardDtoFromJson(json);
-  
+
+  factory ListingCardDto.fromJson(Map<String, Object?> json) =>
+      _$ListingCardDtoFromJson(json);
+
   final String id;
   final ListingType type;
   final String title;

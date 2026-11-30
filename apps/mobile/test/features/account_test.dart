@@ -293,7 +293,7 @@ void main() {
       expect(find.text('3 saved'), findsOneWidget);
       expect(find.text('5 unread'), findsOneWidget);
       expect(find.text('1 waiting'), findsOneWidget);
-      // Mentorship and Marketplace are Phase 2.
+      // Mentorship is live (P2-M4): its row opens the hub, not a placeholder.
       await t.scrollUntilVisible(
         find.text('Mentorship'),
         200,
@@ -309,7 +309,7 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.text('Mentorship'), warnIfMissed: false);
       await t.pumpAndSettle();
-      expect(h.path, startsWith('/soon/p2'));
+      expect(h.path, '/mentorship');
     });
 
     testWidgets('a resume card opens its target', (t) async {
@@ -500,14 +500,14 @@ void main() {
     });
 
     testWidgets(
-      'membership: plan, comparison, scholarship and a Soon upgrade',
+      'membership: plan, comparison, scholarship and the upgrade button (the flow is in membership_test)',
       (t) async {
-        final h = await openApp(t, at: '/settings/membership');
+        await openApp(t, at: '/settings/membership');
         expect(find.text('CURRENT PLAN'), findsOneWidget);
         expect(find.text('Book paid mentorship sessions'), findsOneWidget);
         expect(find.textContaining('may qualify for free Pro'), findsOneWidget);
-        await tapText(t, 'Upgrade to Pro · KES 1,200/month');
-        expect(h.path, startsWith('/soon/p2'));
+        expect(find.text('Upgrade to Pro · KES 1,200/month'), findsOneWidget);
+        expect(find.text('Cancel anytime. No hidden fees.'), findsOneWidget);
       },
     );
   });

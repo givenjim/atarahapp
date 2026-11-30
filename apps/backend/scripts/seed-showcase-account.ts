@@ -108,14 +108,12 @@ async function picture(
 }
 
 async function upload(token: string, bytes: Buffer): Promise<string> {
-  const ticket = (
-    await call<{ id: string; uploadUrl: string; headers: Record<string, string> }>(
-      token,
-      'POST',
-      '/media/uploads',
-      { kind: 'IMAGE', mimeType: 'image/jpeg', sizeBytes: bytes.length, visibility: 'PUBLIC' },
-    )
-  )!.data;
+  const ticket = (await call<{ id: string; uploadUrl: string; headers: Record<string, string> }>(
+    token,
+    'POST',
+    '/media/uploads',
+    { kind: 'IMAGE', mimeType: 'image/jpeg', sizeBytes: bytes.length, visibility: 'PUBLIC' },
+  ))!.data;
   const put = await fetch(ticket.uploadUrl, {
     method: 'PUT',
     headers: ticket.headers,
@@ -124,7 +122,11 @@ async function upload(token: string, bytes: Buffer): Promise<string> {
   if (!put.ok) throw new Error(`Upload failed: ${put.status} ${await put.text()}`);
   await call(token, 'POST', `/media/${ticket.id}/complete`);
   for (let i = 0; i < 45; i += 1) {
-    const m = (await call<{ status: string; rejectionReason: string | null }>(token, 'GET', `/media/${ticket.id}`))!.data;
+    const m = (await call<{ status: string; rejectionReason: string | null }>(
+      token,
+      'GET',
+      `/media/${ticket.id}`,
+    ))!.data;
     if (m.status === 'READY') return ticket.id;
     if (m.status === 'REJECTED') throw new Error(`Picture refused: ${m.rejectionReason}`);
     await new Promise((r) => setTimeout(r, 2000));
@@ -135,7 +137,9 @@ async function upload(token: string, bytes: Buffer): Promise<string> {
 // ---- steps ----------------------------------------------------------------------------------------------------
 
 async function ensureAccount(): Promise<{ token: string; id: string }> {
-  const admin = createClient(SUPABASE_URL, SECRET, { auth: { autoRefreshToken: false, persistSession: false } });
+  const admin = createClient(SUPABASE_URL, SECRET, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
   const created = await admin.auth.admin.createUser({
     email: EMAIL,
     password: PASSWORD,
@@ -166,7 +170,11 @@ async function onboard(token: string): Promise<void> {
   const state = (await call<{ completed: boolean }>(token, 'GET', '/me/onboarding'))!.data;
   if (state.completed) return log('Onboarding already finished');
 
-  const disciplines = (await call<Array<Named & { specialisations: Named[] }>>(token, 'GET', '/taxonomy/disciplines'))!.data;
+  const disciplines = (await call<Array<Named & { specialisations: Named[] }>>(
+    token,
+    'GET',
+    '/taxonomy/disciplines',
+  ))!.data;
   const film = disciplines.find((d) => d.name === 'Film / Video') ?? disciplines[0]!;
   await call(token, 'PATCH', '/me/onboarding', { step: 'DISCIPLINE', disciplineId: film.id });
   await call(token, 'PATCH', '/me/onboarding', {
@@ -174,7 +182,9 @@ async function onboard(token: string): Promise<void> {
     specialisationIds: film.specialisations.slice(0, 2).map((s) => s.id),
   });
 
-  const skills = (await call<Named[]>(token, 'GET', '/taxonomy/skills', undefined, { discipline: film.id }))!.data;
+  const skills = (await call<Named[]>(token, 'GET', '/taxonomy/skills', undefined, {
+    discipline: film.id,
+  }))!.data;
   const wanted = ['After Effects', 'Storyboarding', 'Colour', 'Blender', 'Client management'];
   const picked = wanted.flatMap((n) => skills.filter((s) => s.name === n));
   const interests = (await call<Named[]>(token, 'GET', '/taxonomy/interests'))!.data;
@@ -187,7 +197,11 @@ async function onboard(token: string): Promise<void> {
   });
 
   const countries = (await call<Named[]>(token, 'GET', '/locations/countries'))!.data;
-  const counties = (await call<Array<Named & { code: string }>>(token, 'GET', '/locations/counties'))!.data;
+  const counties = (await call<Array<Named & { code: string }>>(
+    token,
+    'GET',
+    '/locations/counties',
+  ))!.data;
   const nairobi = counties.find((c) => c.code === 'NBI') ?? counties[0]!;
   await call(token, 'PATCH', '/me/onboarding', {
     step: 'LOCATION',
@@ -196,14 +210,19 @@ async function onboard(token: string): Promise<void> {
     town: 'Kilimani',
     locationVisibility: 'MEMBERS',
   });
-  const handle = NAME.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  const handle = NAME.toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_|_$/g, '');
   await call(token, 'PATCH', '/me/onboarding', {
     step: 'BASICS',
     displayName: NAME,
     handle,
     bio: 'Nairobi filmmaker and motion designer telling East African stories through short film, music videos and titles.',
   });
-  const initials = NAME.split(/\s+/).map((p) => p[0]!.toUpperCase()).slice(0, 2).join('');
+  const initials = NAME.split(/\s+/)
+    .map((p) => p[0]!.toUpperCase())
+    .slice(0, 2)
+    .join('');
   const avatar = await upload(token, await picture(800, 800, '#5B3FD6', '#E4457E', initials));
   await call(token, 'POST', '/me/avatar', { mediaId: avatar });
   await call(token, 'POST', '/me/onboarding/complete');
@@ -227,7 +246,11 @@ async function profile(token: string): Promise<void> {
 
 async function portfolio(token: string): Promise<void> {
   const existing = (await call<Array<{ title: string }>>(token, 'GET', '/me/projects'))!.data;
-  const skills = (await call<Array<{ id: string; name: string; level: string | null }>>(token, 'GET', '/me/skills'))!.data;
+  const skills = (await call<Array<{ id: string; name: string; level: string | null }>>(
+    token,
+    'GET',
+    '/me/skills',
+  ))!.data;
   const ids = skills.map((s) => s.id);
   const levels = ['EXPERT', 'ADVANCED', 'ADVANCED', 'INTERMEDIATE', 'INTERMEDIATE'] as const;
   for (const [i, s] of skills.slice(0, 5).entries()) {
@@ -244,7 +267,8 @@ async function portfolio(token: string): Promise<void> {
       category: 'PROJECT',
       description:
         'A 22-minute documentary following three young entrepreneurs in Kibera as they turn a shared compound into a market. Shot over five months on a two-person crew and edited in Nairobi.',
-      outcome: 'Screened at three community cinema nights and won Best Short Documentary at the Nairobi Youth Film Night.',
+      outcome:
+        'Screened at three community cinema nights and won Best Short Documentary at the Nairobi Youth Film Night.',
       colours: ['#7A3FD8', '#E4457E'],
       cover: 'Kibera Rising',
       sub: 'Documentary · 22 min',
@@ -300,9 +324,16 @@ async function portfolio(token: string): Promise<void> {
 
   for (const p of projects) {
     if (existing.some((e) => e.title === p.title)) continue;
-    const draft = (await call<{ id: string }>(token, 'POST', '/me/projects', { title: p.title }))!.data;
-    const cover = await upload(token, await picture(1600, 1000, p.colours[0]!, p.colours[1]!, p.cover, p.sub));
-    const frame = await upload(token, await picture(1600, 1000, p.colours[1]!, p.colours[0]!, p.sub));
+    const draft = (await call<{ id: string }>(token, 'POST', '/me/projects', { title: p.title }))!
+      .data;
+    const cover = await upload(
+      token,
+      await picture(1600, 1000, p.colours[0]!, p.colours[1]!, p.cover, p.sub),
+    );
+    const frame = await upload(
+      token,
+      await picture(1600, 1000, p.colours[1]!, p.colours[0]!, p.sub),
+    );
     await call(token, 'PATCH', `/me/projects/${draft.id}`, {
       role: p.role,
       ...(p.client ? { client: p.client } : {}),
@@ -408,9 +439,12 @@ async function people(token: string, myId: string): Promise<void> {
     wanjiku: await signIn('wanjiku@demo.atarah.test', DEMO_PASSWORD).catch(() => null),
     kiptoo: await signIn('kiptoo@demo.atarah.test', DEMO_PASSWORD).catch(() => null),
   };
-  if (!demo.nia || !demo.amani) return log('Demo members not found: run the demo seed first. People step skipped');
+  if (!demo.nia || !demo.amani)
+    return log('Demo members not found: run the demo seed first. People step skipped');
 
-  const mine = NAME.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  const mine = NAME.toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_|_$/g, '');
   const connected = (await call<unknown[]>(token, 'GET', '/me/connections'))!.data;
   if (connected.length === 0) {
     // Melvin asks Nia and Amani, who accept; Kiptoo asks Melvin (an incoming request); Melvin asks Wanjiku (pending).
@@ -419,19 +453,37 @@ async function people(token: string, myId: string): Promise<void> {
       ['amani', 'amani_otieno'],
     ] as const) {
       const sent = (await call<{ id: string }>(token, 'POST', `/creatives/${who}/connect`))!.data;
-      await call(demo[key]!.token, 'POST', `/connections/${sent.id}/accept`, undefined, {}, [404, 409]);
+      await call(
+        demo[key]!.token,
+        'POST',
+        `/connections/${sent.id}/accept`,
+        undefined,
+        {},
+        [404, 409],
+      );
     }
-    if (demo.kiptoo) await call(demo.kiptoo.token, 'POST', `/creatives/${mine}/connect`, undefined, {}, [409]);
+    if (demo.kiptoo)
+      await call(demo.kiptoo.token, 'POST', `/creatives/${mine}/connect`, undefined, {}, [409]);
     await call(token, 'POST', '/creatives/wanjiku_njeri/connect', undefined, {}, [409, 404]);
     log('Connections: 2 connected, 1 incoming request, 1 sent');
   }
 
-  const groups = (await call<Array<{ id: string; slug: string; name: string; joined: boolean }>>(token, 'GET', '/groups'))!.data;
+  const groups = (await call<Array<{ id: string; slug: string; name: string; joined: boolean }>>(
+    token,
+    'GET',
+    '/groups',
+  ))!.data;
   for (const g of groups.filter((x) => !x.joined).slice(0, 2)) {
     await call(token, 'POST', `/groups/${g.id}/join`, undefined, {}, [409]);
   }
 
-  const mineFeed = (await call<Array<{ author: { id?: string } }>>(token, 'GET', '/community/feed', undefined, { limit: 50 }))!.data;
+  const mineFeed = (await call<Array<{ author: { id?: string } }>>(
+    token,
+    'GET',
+    '/community/feed',
+    undefined,
+    { limit: 50 },
+  ))!.data;
   if (!mineFeed.some((p) => p.author?.id === myId)) {
     const p1 = (await call<{ id: string }>(token, 'POST', '/posts', {
       type: 'UPDATE',
@@ -445,11 +497,19 @@ async function people(token: string, myId: string): Promise<void> {
     });
     await call(demo.nia!.token, 'PUT', `/posts/${p1.id}/reactions`, undefined, {}, [409]);
     await call(demo.amani!.token, 'PUT', `/posts/${p1.id}/reactions`, undefined, {}, [409]);
-    await call(demo.nia!.token, 'POST', `/posts/${p1.id}/comments`, { body: 'Cannot wait to see it. Will you screen it in Nairobi?' });
+    await call(demo.nia!.token, 'POST', `/posts/${p1.id}/comments`, {
+      body: 'Cannot wait to see it. Will you screen it in Nairobi?',
+    });
     log('Community: 2 posts with a reaction and a comment');
   }
   // React to someone else's post as the member.
-  const others = (await call<Array<{ id: string; author: { id?: string } }>>(token, 'GET', '/community/feed', undefined, { limit: 5 }))!.data;
+  const others = (await call<Array<{ id: string; author: { id?: string } }>>(
+    token,
+    'GET',
+    '/community/feed',
+    undefined,
+    { limit: 5 },
+  ))!.data;
   for (const p of others.filter((x) => x.author?.id !== myId).slice(0, 2)) {
     await call(token, 'PUT', `/posts/${p.id}/reactions`, undefined, {}, [409]);
   }
@@ -458,7 +518,13 @@ async function people(token: string, myId: string): Promise<void> {
 async function opportunities(token: string): Promise<void> {
   const mine = (await call<unknown[]>(token, 'GET', '/me/opportunities'))!.data;
   if (mine.length > 0) return log('Opportunities already tracked');
-  const all = (await call<Array<{ id: string; title: string }>>(token, 'GET', '/opportunities', undefined, { limit: 50, sort: 'deadline' }))!.data;
+  const all = (await call<Array<{ id: string; title: string }>>(
+    token,
+    'GET',
+    '/opportunities',
+    undefined,
+    { limit: 50, sort: 'deadline' },
+  ))!.data;
   const find = (needle: string) => all.find((o) => o.title.includes(needle));
   const save = async (needle: string) => {
     const o = find(needle);
@@ -469,20 +535,29 @@ async function opportunities(token: string): Promise<void> {
   await save('Short Film Development Fund');
   await save('Sound Engineer');
   const motion = find('Junior Motion Designer');
-  if (motion) await call(token, 'POST', `/opportunities/${motion.id}/track`, { status: 'IN_PROGRESS' });
+  if (motion)
+    await call(token, 'POST', `/opportunities/${motion.id}/track`, { status: 'IN_PROGRESS' });
   const intern = find('Production Assistant');
-  if (intern) await call(token, 'POST', `/opportunities/${intern.id}/track`, { status: 'APPLIED', notes: 'Sent my showreel and CV.' });
+  if (intern)
+    await call(token, 'POST', `/opportunities/${intern.id}/track`, {
+      status: 'APPLIED',
+      notes: 'Sent my showreel and CV.',
+    });
   const comp = find('Young Storytellers');
   if (comp) {
     await call(token, 'POST', `/opportunities/${comp.id}/track`, { status: 'APPLIED' });
-    await call(token, 'POST', `/opportunities/${comp.id}/track`, { status: 'COMPLETED', outcome: 'NOT_SELECTED' });
+    await call(token, 'POST', `/opportunities/${comp.id}/track`, {
+      status: 'COMPLETED',
+      outcome: 'NOT_SELECTED',
+    });
   }
   log('Opportunities: 3 saved, 1 in progress, 1 applied, 1 completed');
 }
 
 async function main(): Promise<void> {
   const health = await fetch(`${API.replace('/api/v1', '')}/health/ready`).catch(() => null);
-  if (!health?.ok) throw new Error(`The API is not ready at ${API}. Start it (and the worker) first.`);
+  if (!health?.ok)
+    throw new Error(`The API is not ready at ${API}. Start it (and the worker) first.`);
 
   const { token, id } = await ensureAccount();
   await onboard(token);

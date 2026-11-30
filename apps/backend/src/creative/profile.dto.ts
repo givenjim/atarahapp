@@ -240,6 +240,8 @@ export class PublicProfileDto {
   @ApiProperty() displayName!: string;
   @ApiProperty({ nullable: true, type: String }) avatarUrl!: string | null;
   @ApiProperty({ nullable: true, type: String }) headline!: string | null;
+  @ApiProperty({ description: 'Verified Creative: an active identity badge (P2-M6).' })
+  verified!: boolean;
   @ApiProperty({ type: DisciplineLite, nullable: true }) discipline!: DisciplineLite | null;
   @ApiProperty({ type: [TaxonomyItemDto] }) specialisations!: TaxonomyItemDto[];
   @ApiProperty() openToCommissions!: boolean;

@@ -10347,6 +10347,456 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No message yet.'**
   String get mkNoNote;
+
+  /// No description provided for @vfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Creative'**
+  String get vfTitle;
+
+  /// No description provided for @vfSkillTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify a skill'**
+  String get vfSkillTitle;
+
+  /// No description provided for @vfIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification confirms your identity and that a skill is backed by real work. It\'s a trust signal for clients, funders and mentors — not a guarantee of quality.'**
+  String get vfIntro;
+
+  /// No description provided for @vfSkillIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the work behind {skill}. A reviewer checks it and adds a verified badge to the skill.'**
+  String vfSkillIntro(String skill);
+
+  /// No description provided for @vfRequiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s required'**
+  String get vfRequiredTitle;
+
+  /// No description provided for @vfRequirementMet.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get vfRequirementMet;
+
+  /// No description provided for @vfRequirementOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Still needed'**
+  String get vfRequirementOpen;
+
+  /// No description provided for @vfNextTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get vfNextTitle;
+
+  /// No description provided for @vfNextDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Add everything required, then submit. We\'ll notify you either way.'**
+  String get vfNextDraft;
+
+  /// No description provided for @vfNextReview.
+  ///
+  /// In en, this message translates to:
+  /// **'A reviewer will look at your application within {days} working days. We\'ll notify you either way.'**
+  String vfNextReview(int days);
+
+  /// No description provided for @vfStepSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Application submitted'**
+  String get vfStepSubmitted;
+
+  /// No description provided for @vfStepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get vfStepReview;
+
+  /// No description provided for @vfStepDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision'**
+  String get vfStepDecision;
+
+  /// No description provided for @vfStepVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get vfStepVerified;
+
+  /// No description provided for @vfStepNotApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved'**
+  String get vfStepNotApproved;
+
+  /// No description provided for @vfStepRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoked'**
+  String get vfStepRevoked;
+
+  /// No description provided for @vfStepExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get vfStepExpired;
+
+  /// No description provided for @vfStatusNotSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get vfStatusNotSubmitted;
+
+  /// No description provided for @vfStatusSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get vfStatusSubmitted;
+
+  /// No description provided for @vfStatusUnderReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get vfStatusUnderReview;
+
+  /// No description provided for @vfStatusVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get vfStatusVerified;
+
+  /// No description provided for @vfStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved'**
+  String get vfStatusRejected;
+
+  /// No description provided for @vfStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get vfStatusExpired;
+
+  /// No description provided for @vfStatusRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoked'**
+  String get vfStatusRevoked;
+
+  /// No description provided for @vfStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start application'**
+  String get vfStart;
+
+  /// No description provided for @vfSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit for review'**
+  String get vfSubmit;
+
+  /// No description provided for @vfSubmitMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Send what I added'**
+  String get vfSubmitMore;
+
+  /// No description provided for @vfApplyAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply again'**
+  String get vfApplyAgain;
+
+  /// No description provided for @vfSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted. We\'ll notify you when there\'s a decision.'**
+  String get vfSubmitted;
+
+  /// No description provided for @vfMoreInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A reviewer needs more from you'**
+  String get vfMoreInfoTitle;
+
+  /// No description provided for @vfFeedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewer feedback'**
+  String get vfFeedbackTitle;
+
+  /// No description provided for @vfValidUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified until {date}'**
+  String vfValidUntil(String date);
+
+  /// No description provided for @vfProTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Creative is part of Atarah Pro'**
+  String get vfProTitle;
+
+  /// No description provided for @vfSkillProTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill verification is part of Atarah Pro'**
+  String get vfSkillProTitle;
+
+  /// No description provided for @vfProWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'A reviewer checks your identity and your work, then adds a verified tick to your profile.'**
+  String get vfProWhat;
+
+  /// No description provided for @vfProWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients, funders and mentors trust verified creatives faster.'**
+  String get vfProWhy;
+
+  /// No description provided for @vfProHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Atarah Pro, or apply for a scholarship.'**
+  String get vfProHow;
+
+  /// No description provided for @vfSeePro.
+  ///
+  /// In en, this message translates to:
+  /// **'See Atarah Pro'**
+  String get vfSeePro;
+
+  /// No description provided for @vfAddId.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your ID'**
+  String get vfAddId;
+
+  /// No description provided for @vfIdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph the front of your ID. It\'s stored privately, only a reviewer sees it, and it is deleted after the decision.'**
+  String get vfIdHint;
+
+  /// No description provided for @vfTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get vfTakePhoto;
+
+  /// No description provided for @vfChooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get vfChooseFile;
+
+  /// No description provided for @vfAddProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose projects'**
+  String get vfAddProjects;
+
+  /// No description provided for @vfProjectsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick work that shows what you did. Each project needs your role filled in.'**
+  String get vfProjectsBody;
+
+  /// No description provided for @vfProjectsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no projects yet. Add one to your portfolio first.'**
+  String get vfProjectsEmpty;
+
+  /// No description provided for @vfProjectNoRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your role to this project first'**
+  String get vfProjectNoRole;
+
+  /// No description provided for @vfProjectNoSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'This project doesn\'t list the skill'**
+  String get vfProjectNoSkill;
+
+  /// No description provided for @vfAddReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a reference'**
+  String get vfAddReference;
+
+  /// No description provided for @vfRefHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We email them one short question. They never see your private details.'**
+  String get vfRefHint;
+
+  /// No description provided for @vfRefName.
+  ///
+  /// In en, this message translates to:
+  /// **'Their name'**
+  String get vfRefName;
+
+  /// No description provided for @vfRefEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Their email'**
+  String get vfRefEmail;
+
+  /// No description provided for @vfRefRelationship.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you know them?'**
+  String get vfRefRelationship;
+
+  /// No description provided for @vfRefRelationshipHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example Client or Collaborator'**
+  String get vfRefRelationshipHint;
+
+  /// No description provided for @vfRefWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a reply'**
+  String get vfRefWaiting;
+
+  /// No description provided for @vfRefConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get vfRefConfirmed;
+
+  /// No description provided for @vfRefDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get vfRefDeclined;
+
+  /// No description provided for @vfRefExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Link expired'**
+  String get vfRefExpired;
+
+  /// No description provided for @vfRefResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a reminder'**
+  String get vfRefResend;
+
+  /// No description provided for @vfRefResent.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder sent.'**
+  String get vfRefResent;
+
+  /// No description provided for @vfAddLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a link'**
+  String get vfAddLink;
+
+  /// No description provided for @vfLinkField.
+  ///
+  /// In en, this message translates to:
+  /// **'Link starting with https://'**
+  String get vfLinkField;
+
+  /// No description provided for @vfAddCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a certificate'**
+  String get vfAddCertificate;
+
+  /// No description provided for @vfFilePrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'File, kept private'**
+  String get vfFilePrivate;
+
+  /// No description provided for @vfFileChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the file'**
+  String get vfFileChecking;
+
+  /// No description provided for @vfFileRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'This file could not be used'**
+  String get vfFileRejected;
+
+  /// No description provided for @vfFileDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted after the decision'**
+  String get vfFileDeleted;
+
+  /// No description provided for @vfUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading'**
+  String get vfUploading;
+
+  /// No description provided for @vfRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get vfRemove;
+
+  /// No description provided for @vfSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get vfSave;
+
+  /// No description provided for @vfEvidenceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your evidence'**
+  String get vfEvidenceTitle;
+
+  /// No description provided for @vfEvidenceEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing added yet.'**
+  String get vfEvidenceEmpty;
+
+  /// No description provided for @vfNeedProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your creative profile first.'**
+  String get vfNeedProfile;
+
+  /// No description provided for @vfSkillPillUnderReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get vfSkillPillUnderReview;
+
+  /// No description provided for @vfBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get vfBack;
+
+  /// No description provided for @vfGetVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Get verified'**
+  String get vfGetVerified;
 }
 
 class _AppLocalizationsDelegate

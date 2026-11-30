@@ -15,9 +15,10 @@ class SessionTypeFieldsDto {
     this.sessionCount = 1,
     this.description,
   });
-  
-  factory SessionTypeFieldsDto.fromJson(Map<String, Object?> json) => _$SessionTypeFieldsDtoFromJson(json);
-  
+
+  factory SessionTypeFieldsDto.fromJson(Map<String, Object?> json) =>
+      _$SessionTypeFieldsDtoFromJson(json);
+
   final String name;
   final String? description;
   final num durationMinutes;

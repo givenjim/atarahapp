@@ -8,14 +8,11 @@ part 'cv_preview_work_dto.g.dart';
 
 @JsonSerializable()
 class CvPreviewWorkDto {
-  const CvPreviewWorkDto({
-    required this.title,
-    this.role,
-    this.year,
-  });
-  
-  factory CvPreviewWorkDto.fromJson(Map<String, Object?> json) => _$CvPreviewWorkDtoFromJson(json);
-  
+  const CvPreviewWorkDto({required this.title, this.role, this.year});
+
+  factory CvPreviewWorkDto.fromJson(Map<String, Object?> json) =>
+      _$CvPreviewWorkDtoFromJson(json);
+
   final String title;
   final String? role;
   final num? year;

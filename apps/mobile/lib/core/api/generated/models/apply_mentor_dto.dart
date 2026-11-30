@@ -23,9 +23,10 @@ class ApplyMentorDto {
     required this.proposedSessionTypes,
     required this.acceptTerms,
   });
-  
-  factory ApplyMentorDto.fromJson(Map<String, Object?> json) => _$ApplyMentorDtoFromJson(json);
-  
+
+  factory ApplyMentorDto.fromJson(Map<String, Object?> json) =>
+      _$ApplyMentorDtoFromJson(json);
+
   final String headline;
   final num yearsExperience;
   final List<String> expertiseTags;

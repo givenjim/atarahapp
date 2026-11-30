@@ -31,9 +31,10 @@ class SellerProfileDto {
     this.bio,
     this.location,
   });
-  
-  factory SellerProfileDto.fromJson(Map<String, Object?> json) => _$SellerProfileDtoFromJson(json);
-  
+
+  factory SellerProfileDto.fromJson(Map<String, Object?> json) =>
+      _$SellerProfileDtoFromJson(json);
+
   /// The seller profile id.
   final String id;
   final String displayName;

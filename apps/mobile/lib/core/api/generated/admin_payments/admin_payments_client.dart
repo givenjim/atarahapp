@@ -21,7 +21,8 @@ part 'admin_payments_client.g.dart';
 
 @RestApi()
 abstract class AdminPaymentsClient {
-  factory AdminPaymentsClient(Dio dio, {String? baseUrl}) = _AdminPaymentsClient;
+  factory AdminPaymentsClient(Dio dio, {String? baseUrl}) =
+      _AdminPaymentsClient;
 
   /// [q] - Payment id, M-Pesa receipt or provider reference (exact), or the payer name.
   @GET('/api/v1/admin/payments')
@@ -53,7 +54,8 @@ abstract class AdminPaymentsClient {
   });
 
   @POST('/api/v1/admin/payments/{id}/refunds/{refundId}/complete')
-  Future<PostApiV1AdminPaymentsIdRefundsRefundIdCompleteResponse> completeRefund({
+  Future<PostApiV1AdminPaymentsIdRefundsRefundIdCompleteResponse>
+  completeRefund({
     @Path('id') required String id,
     @Path('refundId') required String refundId,
     @Body() required CompleteRefundDto body,

@@ -14,11 +14,14 @@ class GetApiV1MeMentorBookingRequestsResponse {
     required this.data,
     this.meta,
   });
-  
-  factory GetApiV1MeMentorBookingRequestsResponse.fromJson(Map<String, Object?> json) => _$GetApiV1MeMentorBookingRequestsResponseFromJson(json);
-  
+
+  factory GetApiV1MeMentorBookingRequestsResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$GetApiV1MeMentorBookingRequestsResponseFromJson(json);
+
   final List<BookingRequestDto> data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$GetApiV1MeMentorBookingRequestsResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$GetApiV1MeMentorBookingRequestsResponseToJson(this);
 }

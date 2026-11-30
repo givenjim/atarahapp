@@ -16,9 +16,10 @@ class UpdateSessionTypeDto {
     this.sessionCount,
     this.active,
   });
-  
-  factory UpdateSessionTypeDto.fromJson(Map<String, Object?> json) => _$UpdateSessionTypeDtoFromJson(json);
-  
+
+  factory UpdateSessionTypeDto.fromJson(Map<String, Object?> json) =>
+      _$UpdateSessionTypeDtoFromJson(json);
+
   final String? name;
   final dynamic description;
   final num? durationMinutes;

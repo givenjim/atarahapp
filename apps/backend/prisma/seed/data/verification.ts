@@ -18,7 +18,8 @@ export const VERIFICATION_REQUIREMENTS: readonly RequirementDef[] = [
     subjectType: 'CREATIVE_IDENTITY',
     key: 'GOVERNMENT_ID',
     label: 'Government ID',
-    description: 'Private. Only a reviewer sees it, and it is deleted after the decision. It is never shown on your profile.',
+    description:
+      'Private. Only a reviewer sees it, and it is deleted after the decision. It is never shown on your profile.',
     evidenceTypes: ['GOVERNMENT_ID'],
     minCount: 1,
   },
@@ -26,7 +27,8 @@ export const VERIFICATION_REQUIREMENTS: readonly RequirementDef[] = [
     subjectType: 'CREATIVE_IDENTITY',
     key: 'PROJECTS',
     label: '3 portfolio projects with your role',
-    description: 'Choose three projects from your portfolio that show what you did. Each needs your role filled in.',
+    description:
+      'Choose three projects from your portfolio that show what you did. Each needs your role filled in.',
     evidenceTypes: ['PORTFOLIO_PROJECT'],
     minCount: 3,
   },
@@ -34,7 +36,8 @@ export const VERIFICATION_REQUIREMENTS: readonly RequirementDef[] = [
     subjectType: 'CREATIVE_IDENTITY',
     key: 'REFERENCE',
     label: 'One reference from a client or collaborator',
-    description: 'We email them a short confirmation request. They are never shown your private details.',
+    description:
+      'We email them a short confirmation request. They are never shown your private details.',
     evidenceTypes: ['REFERENCE'],
     minCount: 1,
   },
@@ -42,7 +45,8 @@ export const VERIFICATION_REQUIREMENTS: readonly RequirementDef[] = [
     subjectType: 'SKILL',
     key: 'SKILL_EVIDENCE',
     label: 'Evidence of this skill',
-    description: 'A project that shows the skill, a certificate, a link to your work, or a reference. One is enough; more helps.',
+    description:
+      'A project that shows the skill, a certificate, a link to your work, or a reference. One is enough; more helps.',
     evidenceTypes: ['PORTFOLIO_PROJECT', 'DOCUMENT', 'LINK', 'REFERENCE'],
     minCount: 1,
   },

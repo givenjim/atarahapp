@@ -14,11 +14,14 @@ class PostApiV1MarketplaceEnquiriesIdMessagesResponse {
     required this.data,
     this.meta,
   });
-  
-  factory PostApiV1MarketplaceEnquiriesIdMessagesResponse.fromJson(Map<String, Object?> json) => _$PostApiV1MarketplaceEnquiriesIdMessagesResponseFromJson(json);
-  
+
+  factory PostApiV1MarketplaceEnquiriesIdMessagesResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1MarketplaceEnquiriesIdMessagesResponseFromJson(json);
+
   final EnquiryThreadDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1MarketplaceEnquiriesIdMessagesResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1MarketplaceEnquiriesIdMessagesResponseToJson(this);
 }

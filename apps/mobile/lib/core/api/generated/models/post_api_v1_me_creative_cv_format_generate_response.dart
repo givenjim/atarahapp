@@ -14,11 +14,14 @@ class PostApiV1MeCreativeCvFormatGenerateResponse {
     required this.data,
     this.meta,
   });
-  
-  factory PostApiV1MeCreativeCvFormatGenerateResponse.fromJson(Map<String, Object?> json) => _$PostApiV1MeCreativeCvFormatGenerateResponseFromJson(json);
-  
+
+  factory PostApiV1MeCreativeCvFormatGenerateResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1MeCreativeCvFormatGenerateResponseFromJson(json);
+
   final CvRenderDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1MeCreativeCvFormatGenerateResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1MeCreativeCvFormatGenerateResponseToJson(this);
 }

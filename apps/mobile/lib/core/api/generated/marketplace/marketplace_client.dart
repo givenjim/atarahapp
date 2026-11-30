@@ -158,9 +158,7 @@ abstract class MarketplaceClient {
   });
 
   @GET('/api/v1/me/listings/{id}')
-  Future<GetApiV1MeListingsIdResponse> detail({
-    @Path('id') required String id,
-  });
+  Future<GetApiV1MeListingsIdResponse> detail({@Path('id') required String id});
 
   @PATCH('/api/v1/me/listings/{id}')
   Future<PatchApiV1MeListingsIdResponse> update({
@@ -169,9 +167,7 @@ abstract class MarketplaceClient {
   });
 
   @DELETE('/api/v1/me/listings/{id}')
-  Future<void> remove({
-    @Path('id') required String id,
-  });
+  Future<void> remove({@Path('id') required String id});
 
   @POST('/api/v1/me/listings/{id}/submit')
   Future<PostApiV1MeListingsIdSubmitResponse> submit({

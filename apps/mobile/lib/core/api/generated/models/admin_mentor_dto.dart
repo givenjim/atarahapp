@@ -24,9 +24,10 @@ class AdminMentorDto {
     this.statusReason,
     this.approvedAt,
   });
-  
-  factory AdminMentorDto.fromJson(Map<String, Object?> json) => _$AdminMentorDtoFromJson(json);
-  
+
+  factory AdminMentorDto.fromJson(Map<String, Object?> json) =>
+      _$AdminMentorDtoFromJson(json);
+
   final String id;
   final ApplicantRefDto mentor;
   final MentorStatus status;

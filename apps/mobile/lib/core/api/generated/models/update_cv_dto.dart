@@ -11,14 +11,11 @@ part 'update_cv_dto.g.dart';
 
 @JsonSerializable()
 class UpdateCvDto {
-  const UpdateCvDto({
-    this.sections,
-    this.projectIds,
-    this.restricted,
-  });
-  
-  factory UpdateCvDto.fromJson(Map<String, Object?> json) => _$UpdateCvDtoFromJson(json);
-  
+  const UpdateCvDto({this.sections, this.projectIds, this.restricted});
+
+  factory UpdateCvDto.fromJson(Map<String, Object?> json) =>
+      _$UpdateCvDtoFromJson(json);
+
   final List<UpdateCvDtoSections>? sections;
 
   /// The member’s own published projects to list.

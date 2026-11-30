@@ -536,6 +536,19 @@ export class SkillEntryDto {
   @ApiProperty() name!: string;
   @ApiPropertyOptional({ enum: SKILL_LEVELS, nullable: true }) level!: string | null;
   @ApiProperty({ enum: ['SELF_DECLARED', 'LEARNING', 'VERIFIED'] }) source!: string;
+  @ApiProperty({
+    enum: [
+      'NOT_SUBMITTED',
+      'SUBMITTED',
+      'UNDER_REVIEW',
+      'VERIFIED',
+      'REJECTED',
+      'EXPIRED',
+      'REVOKED',
+    ],
+    description: 'Skill verification (P2-M6). Public views show VERIFIED or NOT_SUBMITTED only.',
+  })
+  verificationStatus!: string;
   @ApiProperty({ description: 'Published projects of yours that use this skill.' })
   projectCount!: number;
 }

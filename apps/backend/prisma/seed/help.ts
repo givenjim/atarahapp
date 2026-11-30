@@ -65,6 +65,39 @@ const FAQ: Array<[string, string]> = [
   ],
 ];
 
+/** P2-M3: what the marketplace does and does not do. Kept in step with the note under "Request booking". */
+const MARKETPLACE_BODY: Block[] = [
+  {
+    type: 'paragraph',
+    text: 'The Marketplace is where creatives list services and products and where you can find and ask for them.',
+  },
+  { type: 'heading', text: 'Requesting a booking' },
+  {
+    type: 'paragraph',
+    text: 'Choose Request booking on a listing, say what you need, and add a budget and timing if you like. The seller is told and can reply in the request thread. Only you and the seller can see that thread.',
+  },
+  {
+    type: 'callout',
+    title: 'Payment is between you and the seller',
+    text: "You'll agree details and payment directly with the seller. Atarah does not take payment, hold money or guarantee work for marketplace listings.",
+  },
+  { type: 'heading', text: 'Reviews' },
+  {
+    type: 'paragraph',
+    text: 'When the work is done, either of you can mark the request as done. After that, the person who asked can leave a rating and a review. Reviews only come from people who sent a request to that seller.',
+  },
+  { type: 'heading', text: 'Selling on Atarah' },
+  {
+    type: 'paragraph',
+    text: 'Create a listing from the Marketplace or publish one of your profile services. When you create your first listing you accept the seller terms and become a seller. New listings are checked before they go live, and sellers with a clean history may publish directly. You can pause or edit a listing at any time.',
+  },
+  { type: 'heading', text: 'Report a listing' },
+  {
+    type: 'paragraph',
+    text: 'Open a listing and choose Report this listing. Our team reviews it and can take it down.',
+  },
+];
+
 export async function seedHelp(prisma: PrismaClient): Promise<number> {
   let created = 0;
   if ((await prisma.helpArticle.count({ where: { slug: 'safety-centre' } })) === 0) {
@@ -75,6 +108,19 @@ export async function seedHelp(prisma: PrismaClient): Promise<number> {
         summary: 'Report, block and mute.',
         body: SAFETY_BODY as unknown as object,
         sortOrder: 1,
+        published: true,
+      },
+    });
+    created += 1;
+  }
+  if ((await prisma.helpArticle.count({ where: { slug: 'marketplace' } })) === 0) {
+    await prisma.helpArticle.create({
+      data: {
+        slug: 'marketplace',
+        title: 'Using the Marketplace',
+        summary: 'Requests, payment, reviews and selling.',
+        body: MARKETPLACE_BODY as unknown as object,
+        sortOrder: 2,
         published: true,
       },
     });

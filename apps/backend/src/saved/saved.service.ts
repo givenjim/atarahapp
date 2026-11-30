@@ -117,7 +117,9 @@ export class SavedService {
       case 'LISTING':
         ok =
           (await this.prisma.listing.count({
-            where: { AND: [{ id }, listingVisibleWhere(userId), { seller: { userId: { not: userId } } }] },
+            where: {
+              AND: [{ id }, listingVisibleWhere(userId), { seller: { userId: { not: userId } } }],
+            },
           })) > 0;
         break;
       case 'CREATIVE':
@@ -283,7 +285,9 @@ export class SavedService {
           category: { select: { name: true } },
           seller: {
             select: {
-              user: { select: { fullName: true, creativeProfile: { select: { displayName: true } } } },
+              user: {
+                select: { fullName: true, creativeProfile: { select: { displayName: true } } },
+              },
             },
           },
           media: { orderBy: { sortOrder: 'asc' }, take: 1, select: { mediaId: true } },

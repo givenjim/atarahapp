@@ -504,6 +504,24 @@ export class MarketplaceService {
     const cp = row.user.creativeProfile;
     const trustLines: string[] = [];
     if (row.verificationStatus === 'VERIFIED') trustLines.push('Identity verified by Atarah');
+    // Skill verification (P2-M6): one line per skill the seller holds an active badge for.
+    const skillBadges = await this.prisma.verificationBadge.findMany({
+      where: {
+        userId: row.userId,
+        subjectType: 'SKILL',
+        endedAt: null,
+        OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
+      },
+      select: { subjectId: true },
+    });
+    if (skillBadges.length > 0) {
+      const skills = await this.prisma.skill.findMany({
+        where: { id: { in: skillBadges.map((b) => b.subjectId) } },
+        select: { name: true },
+        orderBy: { name: 'asc' },
+      });
+      for (const sk of skills) trustLines.push(`Skill verified: ${sk.name}`);
+    }
     return {
       ...card,
       userId: row.userId,

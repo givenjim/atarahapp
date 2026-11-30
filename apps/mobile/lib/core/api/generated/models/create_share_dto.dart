@@ -8,12 +8,11 @@ part 'create_share_dto.g.dart';
 
 @JsonSerializable()
 class CreateShareDto {
-  const CreateShareDto({
-    this.expiresInDays,
-  });
-  
-  factory CreateShareDto.fromJson(Map<String, Object?> json) => _$CreateShareDtoFromJson(json);
-  
+  const CreateShareDto({this.expiresInDays});
+
+  factory CreateShareDto.fromJson(Map<String, Object?> json) =>
+      _$CreateShareDtoFromJson(json);
+
   /// The link stops working after this many days. Omit for no expiry.
   final num? expiresInDays;
 

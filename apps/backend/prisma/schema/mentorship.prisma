@@ -138,3 +138,89 @@ model MentorApplication {
   @@index([userId, createdAt])
   @@map("mentor_applications")
 }
+
+// ---- Booking, payment and sessions (P2-M5) ---------------------------------------------------------------------
+
+enum NoShowParty {
+  MENTEE
+  MENTOR
+}
+
+/// One booked session. `userId` columns are real foreign keys in the migration without Prisma relations to `users`.
+/// Two database exclusion constraints stop two active (PENDING_PAYMENT or CONFIRMED) bookings from overlapping on the
+/// same mentor, or on the same mentee. Money is minor units; the price, fee and names are snapshots.
+model MentorshipBooking {
+  id              String        @id @default(uuid()) @db.Uuid
+  menteeId        String        @db.Uuid
+  mentorId        String        @db.Uuid
+  mentorUserId    String        @db.Uuid
+  sessionTypeId   String        @db.Uuid
+  sessionName     String
+  durationMinutes Int
+  startsAt        DateTime
+  endsAt          DateTime
+  objective       String?
+  status          BookingStatus @default(PENDING_PAYMENT)
+  /// Set while PENDING_PAYMENT; after it passes the hold job (or the next booking attempt) releases the slot.
+  holdExpiresAt   DateTime?
+  priceMinor      Int
+  feeMinor        Int           @default(0)
+  totalMinor      Int
+  currency        String        @default("KES") @db.Char(3)
+  /// Mentee's IANA zone, for labels in messages.
+  menteeTimeZone  String        @default("Africa/Nairobi")
+  idempotencyKey  String
+  paymentId       String?       @db.Uuid
+  meetingLink     String?
+  confirmedAt     DateTime?
+  /// When the current time slot was set (confirmation or the last reschedule); reminders only cover later windows.
+  scheduledAt     DateTime?
+  acceptedAt      DateTime?
+  completedAt     DateTime?
+  cancelledAt     DateTime?
+  cancelledById   String?       @db.Uuid
+  cancelReason    String?
+  refundPercent   Int?
+  refundMinor     Int?
+  noShowParty     NoShowParty?
+  rescheduleCount Int           @default(0)
+  reminder24SentAt DateTime?
+  reminder1SentAt  DateTime?
+  version         Int           @default(0)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  feedback MentorshipFeedback?
+
+  @@unique([menteeId, idempotencyKey])
+  @@index([menteeId, startsAt])
+  @@index([mentorId, startsAt])
+  @@index([status, startsAt])
+  @@index([status, holdExpiresAt])
+  @@map("mentorship_bookings")
+}
+
+enum FeedbackVisibility {
+  VISIBLE
+  HIDDEN
+}
+
+model MentorshipFeedback {
+  id            String             @id @default(uuid()) @db.Uuid
+  bookingId     String             @unique @db.Uuid
+  menteeId      String             @db.Uuid
+  mentorId      String             @db.Uuid
+  rating        Int
+  comment       String?
+  visibility    FeedbackVisibility @default(VISIBLE)
+  moderatedById String?            @db.Uuid
+  moderatedAt   DateTime?
+  moderationNote String?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  booking MentorshipBooking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([mentorId, visibility, createdAt])
+  @@map("mentorship_feedback")
+}

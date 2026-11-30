@@ -99,6 +99,9 @@ SkillEntryDto skillEntry(
   name: name,
   level: level == null ? null : SkillEntryDtoLevel.fromJson(level),
   source: SkillEntryDtoSource.fromJson(source),
+  verificationStatus: source == 'VERIFIED'
+      ? SkillEntryDtoVerificationStatus.verified
+      : SkillEntryDtoVerificationStatus.notSubmitted,
   projectCount: projects,
 );
 

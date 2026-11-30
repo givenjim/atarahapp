@@ -14,11 +14,14 @@ class PatchApiV1AdminMentorsIdFeaturedResponse {
     required this.data,
     this.meta,
   });
-  
-  factory PatchApiV1AdminMentorsIdFeaturedResponse.fromJson(Map<String, Object?> json) => _$PatchApiV1AdminMentorsIdFeaturedResponseFromJson(json);
-  
+
+  factory PatchApiV1AdminMentorsIdFeaturedResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PatchApiV1AdminMentorsIdFeaturedResponseFromJson(json);
+
   final AdminMentorDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PatchApiV1AdminMentorsIdFeaturedResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PatchApiV1AdminMentorsIdFeaturedResponseToJson(this);
 }

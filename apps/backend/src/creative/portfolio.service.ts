@@ -670,6 +670,7 @@ export class PortfolioService {
       skill: { id: string; slug: string; name: string };
     },
     projectCount: number,
+    verificationStatus: string,
   ) {
     return {
       id: row.skill.id,
@@ -677,11 +678,12 @@ export class PortfolioService {
       name: row.skill.name,
       level: row.level,
       source: row.source,
+      verificationStatus,
       projectCount,
     };
   }
 
-  private async skillRows(profileId: string, onlyPublished: boolean) {
+  private async skillRows(profileId: string, onlyPublished: boolean, owner = false) {
     const rows = await this.prisma.creativeSkill.findMany({
       where: { profileId },
       include: { skill: true },
@@ -700,13 +702,33 @@ export class PortfolioService {
       _count: { skillId: true },
     });
     const by = new Map(counts.map((c) => [c.skillId, c._count.skillId]));
+    // The skill pill (P2-M6): VERIFIED from the source; the owner also sees a pending or declined application.
+    const status = new Map<string, string>();
+    if (owner && rows.length > 0) {
+      const cases = await this.prisma.verificationCase.findMany({
+        where: {
+          subjectType: 'SKILL',
+          subjectId: { in: rows.map((r) => r.skillId) },
+          applicant: { creativeProfile: { id: profileId } },
+        },
+        orderBy: { createdAt: 'desc' },
+        select: { subjectId: true, status: true },
+      });
+      for (const c of cases) if (!status.has(c.subjectId)) status.set(c.subjectId, c.status);
+    }
     return rows
-      .map((r) => this.skillEntry(r, by.get(r.skillId) ?? 0))
+      .map((r) =>
+        this.skillEntry(
+          r,
+          by.get(r.skillId) ?? 0,
+          r.source === 'VERIFIED' ? 'VERIFIED' : (status.get(r.skillId) ?? 'NOT_SUBMITTED'),
+        ),
+      )
       .sort((a, b) => a.name.localeCompare(b.name));
   }
 
   async mySkills(userId: string) {
-    return this.skillRows(await this.profileIdOf(userId), true);
+    return this.skillRows(await this.profileIdOf(userId), true, true);
   }
 
   async setSkill(
@@ -736,7 +758,7 @@ export class PortfolioService {
       });
     }
     await this.refresh(profileId);
-    return (await this.skillRows(profileId, true)).find((s) => s.id === skillId)!;
+    return (await this.skillRows(profileId, true, true)).find((s) => s.id === skillId)!;
   }
 
   async removeSkill(userId: string, skillId: string): Promise<void> {

@@ -25,9 +25,10 @@ class AdminSessionTypeDto {
     this.description,
     this.staffNote,
   });
-  
-  factory AdminSessionTypeDto.fromJson(Map<String, Object?> json) => _$AdminSessionTypeDtoFromJson(json);
-  
+
+  factory AdminSessionTypeDto.fromJson(Map<String, Object?> json) =>
+      _$AdminSessionTypeDtoFromJson(json);
+
   final String id;
   final String name;
   final String? description;

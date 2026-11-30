@@ -59,7 +59,9 @@ export function ApplicationActions({ id, name }: { id: string; name: string }) {
           mode &&
           attempt(
             () =>
-              approving ? approveApplicationAction(id, reason) : rejectApplicationAction(id, reason),
+              approving
+                ? approveApplicationAction(id, reason)
+                : rejectApplicationAction(id, reason),
             () => {
               close();
               router.refresh();

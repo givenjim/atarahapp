@@ -48,7 +48,12 @@ export class VerificationBadgeService {
   }
 
   /** Approval: one active badge, the subject marked VERIFIED. Any earlier active badge for the subject is superseded. */
-  async grant(tx: TxClient, c: BadgeCase, expiresAt: Date | null, now = new Date()): Promise<string> {
+  async grant(
+    tx: TxClient,
+    c: BadgeCase,
+    expiresAt: Date | null,
+    now = new Date(),
+  ): Promise<string> {
     await tx.verificationBadge.updateMany({
       where: {
         userId: c.applicantId,
@@ -98,14 +103,23 @@ export class VerificationBadgeService {
         await tx.creativeVerification.upsert({
           where: { profileId: c.subjectId },
           create: { profileId: c.subjectId, status, verifiedAt: verifiedAt ?? null },
-          update: { status, ...(status === 'VERIFIED' ? { verifiedAt: verifiedAt ?? new Date() } : {}) },
+          update: {
+            status,
+            ...(status === 'VERIFIED' ? { verifiedAt: verifiedAt ?? new Date() } : {}),
+          },
         });
         return;
       case 'SELLER':
-        await tx.sellerProfile.updateMany({ where: { id: c.subjectId }, data: { verificationStatus: status } });
+        await tx.sellerProfile.updateMany({
+          where: { id: c.subjectId },
+          data: { verificationStatus: status },
+        });
         return;
       case 'MENTOR':
-        await tx.mentorProfile.updateMany({ where: { id: c.subjectId }, data: { verificationStatus: status } });
+        await tx.mentorProfile.updateMany({
+          where: { id: c.subjectId },
+          data: { verificationStatus: status },
+        });
         return;
       case 'OPPORTUNITY_PROVIDER':
         await tx.opportunityProvider.updateMany({
@@ -132,7 +146,8 @@ export class VerificationBadgeService {
             await tx.creativeSkill.update({ where, data: { source: 'VERIFIED' } });
           }
         } else if ((status === 'EXPIRED' || status === 'REVOKED') && row.source === 'VERIFIED') {
-          const previous = (c.subjectMeta as { previousSource?: SkillSource } | null)?.previousSource;
+          const previous = (c.subjectMeta as { previousSource?: SkillSource } | null)
+            ?.previousSource;
           await tx.creativeSkill.update({
             where,
             data: { source: previous && previous !== 'VERIFIED' ? previous : 'SELF_DECLARED' },

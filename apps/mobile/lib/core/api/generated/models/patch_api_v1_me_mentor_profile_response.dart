@@ -10,15 +10,15 @@ part 'patch_api_v1_me_mentor_profile_response.g.dart';
 
 @JsonSerializable()
 class PatchApiV1MeMentorProfileResponse {
-  const PatchApiV1MeMentorProfileResponse({
-    required this.data,
-    this.meta,
-  });
-  
-  factory PatchApiV1MeMentorProfileResponse.fromJson(Map<String, Object?> json) => _$PatchApiV1MeMentorProfileResponseFromJson(json);
-  
+  const PatchApiV1MeMentorProfileResponse({required this.data, this.meta});
+
+  factory PatchApiV1MeMentorProfileResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PatchApiV1MeMentorProfileResponseFromJson(json);
+
   final MyMentorDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PatchApiV1MeMentorProfileResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PatchApiV1MeMentorProfileResponseToJson(this);
 }

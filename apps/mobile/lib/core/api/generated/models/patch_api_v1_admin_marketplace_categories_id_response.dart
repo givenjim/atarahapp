@@ -14,11 +14,14 @@ class PatchApiV1AdminMarketplaceCategoriesIdResponse {
     required this.data,
     this.meta,
   });
-  
-  factory PatchApiV1AdminMarketplaceCategoriesIdResponse.fromJson(Map<String, Object?> json) => _$PatchApiV1AdminMarketplaceCategoriesIdResponseFromJson(json);
-  
+
+  factory PatchApiV1AdminMarketplaceCategoriesIdResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PatchApiV1AdminMarketplaceCategoriesIdResponseFromJson(json);
+
   final AdminMarketplaceCategoryDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PatchApiV1AdminMarketplaceCategoriesIdResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PatchApiV1AdminMarketplaceCategoriesIdResponseToJson(this);
 }

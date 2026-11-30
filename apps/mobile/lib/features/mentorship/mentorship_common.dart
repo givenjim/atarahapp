@@ -9,6 +9,7 @@ import '../../core/l10n/app_localizations.dart';
 import '../../core/networking/failures.dart';
 import '../../core/routing/routes.dart';
 import '../discover/discover_common.dart';
+import '../membership/pro_premium_gate.dart';
 
 /// "KES 1,500": a price in minor units (cents) for display. Whole amounts drop the decimals.
 String formatMoney(num minor, String currency) {
@@ -156,24 +157,19 @@ class MentorCard extends StatelessWidget {
   }
 }
 
-/// The lock screen for booking: the shared gate with mentorship wording. The price comes from the membership
-/// settings once those are readable (P2-M2); until then the button just says "See Pro". "See Pro" opens the
-/// membership screen, which exists; the dedicated premium route replaces it when P2-M2 ships.
+/// The lock screen for booking: the shared Pro gate (`st_premium`) with mentorship wording. The price comes from the
+/// server's plan setting and "See Pro" / "Check scholarship eligibility" open the membership and scholarship screens.
 class MentorshipPremiumGate extends StatelessWidget {
-  const MentorshipPremiumGate({super.key, this.priceLabel = ''});
-
-  final String priceLabel;
+  const MentorshipPremiumGate({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return AtPremiumGate(
+    return ProPremiumGate(
       feature: l10n.mnGateFeature,
       whatItDoes: l10n.mnGateWhat,
       whyItMatters: l10n.mnGateWhy,
       howToGet: l10n.mnGateHow,
-      priceLabel: priceLabel,
-      onSeePro: () => context.push(Routes.membership),
     );
   }
 }

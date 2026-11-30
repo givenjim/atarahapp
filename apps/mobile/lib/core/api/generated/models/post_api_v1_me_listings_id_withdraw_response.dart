@@ -10,15 +10,15 @@ part 'post_api_v1_me_listings_id_withdraw_response.g.dart';
 
 @JsonSerializable()
 class PostApiV1MeListingsIdWithdrawResponse {
-  const PostApiV1MeListingsIdWithdrawResponse({
-    required this.data,
-    this.meta,
-  });
-  
-  factory PostApiV1MeListingsIdWithdrawResponse.fromJson(Map<String, Object?> json) => _$PostApiV1MeListingsIdWithdrawResponseFromJson(json);
-  
+  const PostApiV1MeListingsIdWithdrawResponse({required this.data, this.meta});
+
+  factory PostApiV1MeListingsIdWithdrawResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1MeListingsIdWithdrawResponseFromJson(json);
+
   final MyListingDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1MeListingsIdWithdrawResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1MeListingsIdWithdrawResponseToJson(this);
 }

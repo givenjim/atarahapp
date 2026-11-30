@@ -10,15 +10,15 @@ part 'post_api_v1_admin_mentors_id_remove_response.g.dart';
 
 @JsonSerializable()
 class PostApiV1AdminMentorsIdRemoveResponse {
-  const PostApiV1AdminMentorsIdRemoveResponse({
-    required this.data,
-    this.meta,
-  });
-  
-  factory PostApiV1AdminMentorsIdRemoveResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminMentorsIdRemoveResponseFromJson(json);
-  
+  const PostApiV1AdminMentorsIdRemoveResponse({required this.data, this.meta});
+
+  factory PostApiV1AdminMentorsIdRemoveResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1AdminMentorsIdRemoveResponseFromJson(json);
+
   final AdminMentorDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1AdminMentorsIdRemoveResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1AdminMentorsIdRemoveResponseToJson(this);
 }

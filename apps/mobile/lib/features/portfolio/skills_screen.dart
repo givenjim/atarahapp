@@ -99,17 +99,33 @@ class SkillsScreen extends ConsumerWidget {
                                 ),
                               ),
                             ),
-                            AtTag(
-                              label: switch (s.source) {
-                                SkillEntryDtoSource.verified =>
-                                  l10n.skSourceVerified,
-                                SkillEntryDtoSource.learning =>
-                                  l10n.skSourceLearning,
-                                _ => l10n.skSourceSelf,
+                            Builder(
+                              builder: (_) {
+                                final pending =
+                                    s.source != SkillEntryDtoSource.verified &&
+                                    (s.verificationStatus ==
+                                            SkillEntryDtoVerificationStatus
+                                                .submitted ||
+                                        s.verificationStatus ==
+                                            SkillEntryDtoVerificationStatus
+                                                .underReview);
+                                return AtTag(
+                                  label: pending
+                                      ? l10n.vfSkillPillUnderReview
+                                      : switch (s.source) {
+                                          SkillEntryDtoSource.verified =>
+                                            l10n.skSourceVerified,
+                                          SkillEntryDtoSource.learning =>
+                                            l10n.skSourceLearning,
+                                          _ => l10n.skSourceSelf,
+                                        },
+                                  tone: s.source == SkillEntryDtoSource.verified
+                                      ? AtTone.success
+                                      : pending
+                                      ? AtTone.warning
+                                      : AtTone.neutral,
+                                );
                               },
-                              tone: s.source == SkillEntryDtoSource.verified
-                                  ? AtTone.success
-                                  : AtTone.neutral,
                             ),
                           ],
                         ),
@@ -148,7 +164,12 @@ class SkillsScreen extends ConsumerWidget {
                             _Action(
                               label: l10n.skVerify,
                               icon: LucideIcons.badgeCheck,
-                              onTap: () => _soon(context, 'p2', l10n.skVerify),
+                              onTap: () => context.push(
+                                Routes.skillVerificationPath(
+                                  s.id,
+                                  name: s.name,
+                                ),
+                              ),
                             ),
                             _Action(
                               label: l10n.skChangeLevel,

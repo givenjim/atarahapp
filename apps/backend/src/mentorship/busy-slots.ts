@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { type BusyInterval } from './availability';
+import { type MentorBookingDto } from './booking.dto';
 
 /**
  * What the availability service needs to know about bookings, without knowing the booking table (P2-M5 owns it).
@@ -13,14 +14,7 @@ export interface MentorBusySlotsProvider {
 }
 
 /** A booking-request row as the mentor tools list shows it (P2-M5 fills it). */
-export interface BookingRequestSummary {
-  id: string;
-  menteeName: string;
-  sessionName: string;
-  startsAt: string;
-  endsAt: string;
-  status: string;
-}
+export type BookingRequestSummary = MentorBookingDto;
 
 export interface MentorBookingRequestsProvider {
   list(

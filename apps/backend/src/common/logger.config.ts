@@ -24,6 +24,17 @@ export const LOG_REDACT_PATHS = [
   '*.secret',
 ];
 
+/**
+ * Some URLs carry a secret in the path: the M-Pesa callback token, a referee's one-time link and a public CV share
+ * token (P2-M8). The request log keeps the route and drops the secret, so a log reader cannot replay any of them.
+ */
+export function redactUrlSecrets(url: string): string {
+  return url
+    .replace(/(\/webhooks\/payments\/[^/]+\/)[^/]+/, '$1[redacted]')
+    .replace(/(\/verification\/references\/)[^/]+/, '$1[redacted]')
+    .replace(/^\/([^/]+)\/cv\/[^/]+/, '/$1/cv/[redacted]');
+}
+
 export function buildLoggerParams(config: AppConfigService): Params {
   const quiet = config.environment === 'test';
   return {
@@ -41,7 +52,7 @@ export function buildLoggerParams(config: AppConfigService): Params {
         req: (req: { id: string; method: string; url?: string }) => ({
           id: req.id,
           method: req.method,
-          url: req.url?.split('?')[0],
+          url: req.url ? redactUrlSecrets(req.url.split('?')[0] ?? '') : undefined,
         }),
         res: (res: { statusCode: number }) => ({ statusCode: res.statusCode }),
       },

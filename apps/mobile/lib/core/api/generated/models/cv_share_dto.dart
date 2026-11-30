@@ -18,9 +18,10 @@ class CvShareDto {
     this.expiresAt,
     this.revokedAt,
   });
-  
-  factory CvShareDto.fromJson(Map<String, Object?> json) => _$CvShareDtoFromJson(json);
-  
+
+  factory CvShareDto.fromJson(Map<String, Object?> json) =>
+      _$CvShareDtoFromJson(json);
+
   final String id;
 
   /// Last characters of the token, to tell links apart. The full link is shown only once.

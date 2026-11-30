@@ -31,9 +31,10 @@ class EnquiryDto {
     this.preferredTiming,
     this.closedAt,
   });
-  
-  factory EnquiryDto.fromJson(Map<String, Object?> json) => _$EnquiryDtoFromJson(json);
-  
+
+  factory EnquiryDto.fromJson(Map<String, Object?> json) =>
+      _$EnquiryDtoFromJson(json);
+
   final String id;
   final String listingId;
   final String listingTitle;

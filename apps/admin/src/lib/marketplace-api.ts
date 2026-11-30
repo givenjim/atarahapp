@@ -5,7 +5,7 @@ import { api } from './api';
 export type AdminListing = Schemas['AdminListingDto'];
 export type AdminSeller = Schemas['AdminSellerDto'];
 export type AdminListingReport = Schemas['AdminListingReportDto'];
-export type AdminCategory = Schemas['AdminCategoryDto'];
+export type AdminCategory = Schemas['AdminMarketplaceCategoryDto'];
 export type AdminReview = Schemas['AdminReviewDto'];
 
 export type Result<T> = { data?: T; error?: unknown; response: Response };
@@ -71,9 +71,7 @@ export const setDirectPublish = async (id: string, canPublishDirectly: boolean) 
 // ---- reports ----
 
 export const listReports = async (query: PageQuery & { status?: string }) =>
-  (await client().GET(`${P}/reports`, { params: { query } })) as Result<
-    List<AdminListingReport>
-  >;
+  (await client().GET(`${P}/reports`, { params: { query } })) as Result<List<AdminListingReport>>;
 
 export const resolveReport = async (
   id: string,

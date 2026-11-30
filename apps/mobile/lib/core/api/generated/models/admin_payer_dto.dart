@@ -8,13 +8,11 @@ part 'admin_payer_dto.g.dart';
 
 @JsonSerializable()
 class AdminPayerDto {
-  const AdminPayerDto({
-    required this.id,
-    required this.fullName,
-  });
-  
-  factory AdminPayerDto.fromJson(Map<String, Object?> json) => _$AdminPayerDtoFromJson(json);
-  
+  const AdminPayerDto({required this.id, required this.fullName});
+
+  factory AdminPayerDto.fromJson(Map<String, Object?> json) =>
+      _$AdminPayerDtoFromJson(json);
+
   final String id;
   final String fullName;
 

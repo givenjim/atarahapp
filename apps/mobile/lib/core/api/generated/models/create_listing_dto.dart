@@ -30,9 +30,10 @@ class CreateListingDto {
     required this.acceptTerms,
     required this.termsVersion,
   });
-  
-  factory CreateListingDto.fromJson(Map<String, Object?> json) => _$CreateListingDtoFromJson(json);
-  
+
+  factory CreateListingDto.fromJson(Map<String, Object?> json) =>
+      _$CreateListingDtoFromJson(json);
+
   final ListingType? type;
   final String? title;
   final String? categoryId;

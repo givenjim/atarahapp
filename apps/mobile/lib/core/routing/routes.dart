@@ -16,6 +16,12 @@ abstract final class Routes {
   static const portfolio = '/portfolio';
   static const projectEdit = '/portfolio/:id/edit';
   static const skills = '/skills';
+
+  /// Verified Creative (P2-M6) and the verification of one skill.
+  static const verification = '/verification';
+  static const skillVerification = '/verification/skill/:skillId';
+  static String skillVerificationPath(String skillId, {String? name}) =>
+      '/verification/skill/$skillId${name == null ? '' : '?name=${Uri.encodeQueryComponent(name)}'}';
   static const experience = '/experience';
   static const achievements = '/achievements';
   static const services = '/services';
@@ -70,6 +76,18 @@ abstract final class Routes {
   static const mentorProfileEdit = '/mentorship/tools/profile';
   static const mentorRequests = '/mentorship/tools/requests';
 
+  /// Booking (P2-M5): `book`, the held order's summary, the confirmation, and My mentorship.
+  static const mentorBook = '/mentors/:id/book';
+  static String mentorBookPath(String id, String sessionTypeId) =>
+      '/mentors/${Uri.encodeComponent(id)}/book?session=${Uri.encodeQueryComponent(sessionTypeId)}';
+  static const bookingSummary = '/mentorship/bookings/:id';
+  static String bookingPath(String id) =>
+      '/mentorship/bookings/${Uri.encodeComponent(id)}';
+  static const bookingDone = '/mentorship/bookings/:id/done';
+  static String bookingDonePath(String id) =>
+      '/mentorship/bookings/${Uri.encodeComponent(id)}/done';
+  static const mySessions = '/mentorship/sessions';
+
   /// One mentor's profile.
   static String mentorPath(String id) => '/mentors/${Uri.encodeComponent(id)}';
 
@@ -108,6 +126,7 @@ abstract final class Routes {
   static const legalList = '/settings/legal';
   static const legalDocument = '/settings/legal/:type';
   static const membership = '/settings/membership';
+  static const scholarship = '/settings/membership/scholarship';
   static const deleteAccount = '/settings/delete';
 
   /// A deactivated account in its 30-day grace period is offered "Restore account" here instead of Home.

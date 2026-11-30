@@ -93,7 +93,8 @@ export default async function SessionTypesPage({ searchParams }: { searchParams:
                 {
                   key: 'price',
                   header: 'Price',
-                  render: (t) => `${formatMoney(t.priceMinor, t.currency)} · ${t.durationMinutes} min`,
+                  render: (t) =>
+                    `${formatMoney(t.priceMinor, t.currency)} · ${t.durationMinutes} min`,
                 },
                 {
                   key: 'state',

@@ -13,9 +13,10 @@ class MyListingsStatsDto {
     required this.newInterest,
     required this.views30d,
   });
-  
-  factory MyListingsStatsDto.fromJson(Map<String, Object?> json) => _$MyListingsStatsDtoFromJson(json);
-  
+
+  factory MyListingsStatsDto.fromJson(Map<String, Object?> json) =>
+      _$MyListingsStatsDtoFromJson(json);
+
   final num live;
   final num newInterest;
   final num views30d;

@@ -91,6 +91,19 @@ describe('Creative CV / EPK and sharing (integration)', () => {
         { profileId: profile.id, skillId: skills[1]!.id, source: 'SELF_DECLARED' },
       ],
     });
+    // Verified marks come from active verification badges (P2-M6), so the verified skill needs a real case and badge.
+    const vcase = await prisma.verificationCase.create({
+      data: {
+        applicantId: user.id,
+        subjectType: 'SKILL',
+        subjectId: skills[0]!.id,
+        status: 'VERIFIED',
+        decidedAt: new Date(),
+      },
+    });
+    await prisma.verificationBadge.create({
+      data: { userId: user.id, subjectType: 'SKILL', subjectId: skills[0]!.id, caseId: vcase.id },
+    });
     return {
       id: user.id,
       token,

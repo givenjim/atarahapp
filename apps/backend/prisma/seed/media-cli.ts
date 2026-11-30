@@ -13,7 +13,8 @@ import { seedDemoMedia } from './demo-media';
  */
 async function main(): Promise<void> {
   const env = process.env.ATARAH_ENV ?? 'dev';
-  if (env !== 'dev') throw new Error(`Refusing to add placeholder pictures when ATARAH_ENV=${env}.`);
+  if (env !== 'dev')
+    throw new Error(`Refusing to add placeholder pictures when ATARAH_ENV=${env}.`);
   const prisma = new PrismaClient({ datasourceUrl: process.env.ATARAH_DATABASE_URL });
   try {
     const result = await seedDemoMedia(prisma, seedSupabaseClient(), {

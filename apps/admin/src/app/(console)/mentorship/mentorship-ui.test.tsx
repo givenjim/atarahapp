@@ -1,12 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import {
-  formatMoney,
-  mentorshipMessage,
-  reasonProblem,
-  statusTone,
-} from '@/lib/mentorship';
+import { formatMoney, mentorshipMessage, reasonProblem, statusTone } from '@/lib/mentorship';
 import { ApplicationActions, MentorActions, SessionTypeToggle } from './mentorship-actions-ui';
 
 const nav = vi.hoisted(() => ({ refresh: vi.fn(), push: vi.fn(), back: vi.fn() }));

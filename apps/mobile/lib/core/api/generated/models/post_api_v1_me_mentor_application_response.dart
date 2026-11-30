@@ -10,15 +10,15 @@ part 'post_api_v1_me_mentor_application_response.g.dart';
 
 @JsonSerializable()
 class PostApiV1MeMentorApplicationResponse {
-  const PostApiV1MeMentorApplicationResponse({
-    required this.data,
-    this.meta,
-  });
-  
-  factory PostApiV1MeMentorApplicationResponse.fromJson(Map<String, Object?> json) => _$PostApiV1MeMentorApplicationResponseFromJson(json);
-  
+  const PostApiV1MeMentorApplicationResponse({required this.data, this.meta});
+
+  factory PostApiV1MeMentorApplicationResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1MeMentorApplicationResponseFromJson(json);
+
   final MentorApplicationDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1MeMentorApplicationResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1MeMentorApplicationResponseToJson(this);
 }

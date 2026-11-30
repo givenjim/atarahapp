@@ -54,14 +54,93 @@ model Membership {
   cancelledAt      DateTime?
   grantedById      String?          @db.Uuid
   note             String?
+  /// Set when the renewal (or scholarship ending) reminder went out for the current period; cleared on renewal.
+  renewalReminderSentAt DateTime?
   version          Int              @default(0)
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
 
   user User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   plan MembershipPlan @relation(fields: [planId], references: [id], onDelete: Restrict)
+  events MembershipEvent[]
 
   @@index([userId, status])
   @@index([status, currentPeriodEnd])
   @@map("memberships")
+}
+
+// ---- P2-M2: history and scholarships ----------------------------------------------------------
+
+enum MembershipEventType {
+  STARTED
+  RENEWED
+  REMINDER_SENT
+  PAST_DUE
+  EXPIRED
+  CANCELLED
+  RESUMED
+  GRANTED
+  REVOKED
+  EXTENDED
+  REFUNDED
+}
+
+enum ScholarshipStatus {
+  SUBMITTED
+  APPROVED
+  REJECTED
+  WITHDRAWN
+}
+
+enum ScholarshipCategory {
+  STUDENT
+  PROGRAMME_PARTICIPANT
+  OTHER
+}
+
+/// Append-only history of one member's membership. `paymentId` is unique so a repeated payment event applies once.
+model MembershipEvent {
+  id           String              @id @default(uuid()) @db.Uuid
+  membershipId String              @db.Uuid
+  userId       String              @db.Uuid
+  type         MembershipEventType
+  fromStatus   MembershipStatus?
+  toStatus     MembershipStatus?
+  periodEnd    DateTime?
+  actorId      String?             @db.Uuid
+  paymentId    String?             @unique @db.Uuid
+  reason       String?
+  createdAt    DateTime            @default(now())
+
+  membership Membership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+  user       User       @relation("MembershipEventUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([membershipId, createdAt])
+  @@index([userId, createdAt])
+  @@map("membership_events")
+}
+
+/// A request for free Pro. One open (SUBMITTED) application per member (partial unique index in the migration).
+model ScholarshipApplication {
+  id             String              @id @default(uuid()) @db.Uuid
+  applicantId    String              @db.Uuid
+  category       ScholarshipCategory
+  institution    String
+  statement      String
+  /// A private upload in the evidence bucket (optional).
+  evidenceMediaId String?            @db.Uuid
+  status         ScholarshipStatus   @default(SUBMITTED)
+  reviewerId     String?             @db.Uuid
+  decisionNote   String?
+  grantedMonths  Int?
+  membershipId   String?             @db.Uuid
+  decidedAt      DateTime?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  applicant User @relation("ScholarshipApplicant", fields: [applicantId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([applicantId, createdAt])
+  @@map("scholarship_applications")
 }

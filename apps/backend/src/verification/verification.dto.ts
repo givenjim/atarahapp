@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  IsBoolean,
   IsDateString,
   IsEmail,
   IsEnum,
@@ -49,11 +50,13 @@ export class EvidenceItemDto {
   @ApiPropertyOptional({ nullable: true, type: String, format: 'uuid' }) projectId!: string | null;
   @ApiPropertyOptional({ nullable: true, type: String }) projectTitle!: string | null;
   @ApiPropertyOptional({ nullable: true, type: String }) url!: string | null;
-  @ApiPropertyOptional({ nullable: true, type: String, format: 'uuid' }) referenceId!: string | null;
+  @ApiPropertyOptional({ nullable: true, type: String, format: 'uuid' }) referenceId!:
+    string | null;
   @ApiProperty({
     nullable: true,
     type: String,
-    description: 'For uploaded files: PENDING_UPLOAD, UPLOADED, PROCESSING, READY, REJECTED. Never a download address.',
+    description:
+      'For uploaded files: PENDING_UPLOAD, UPLOADED, PROCESSING, READY, REJECTED. Never a download address.',
   })
   fileStatus!: string | null;
   @ApiProperty({ description: 'The file was deleted under the retention rule.' }) purged!: boolean;
@@ -77,24 +80,43 @@ export class TimelineStepDto {
 }
 
 export class CaseViewDto {
-  @ApiPropertyOptional({ nullable: true, type: String, format: 'uuid', description: 'Null until a draft is started.' })
+  @ApiPropertyOptional({
+    nullable: true,
+    type: String,
+    format: 'uuid',
+    description: 'Null until a draft is started.',
+  })
   id!: string | null;
   @ApiProperty(SUBJECT) subjectType!: VerificationSubjectType;
   @ApiProperty({ format: 'uuid' }) subjectId!: string;
   @ApiProperty(STATUS) status!: VerificationStatus;
-  @ApiProperty({ description: 'The member holds the Pro entitlement needed to submit.' }) entitled!: boolean;
+  @ApiProperty({ description: 'The member holds the Pro entitlement needed to submit.' })
+  entitled!: boolean;
   @ApiProperty({ description: 'The member may start a new application now.' }) canStart!: boolean;
   @ApiProperty({ description: 'Evidence can be added or removed now.' }) canEdit!: boolean;
-  @ApiProperty({ description: 'Every requirement is met and the case can be submitted.' }) canSubmit!: boolean;
-  @ApiProperty({ description: 'A reviewer asked for more information; add it and submit again.' }) needsInfo!: boolean;
+  @ApiProperty({ description: 'Every requirement is met and the case can be submitted.' })
+  canSubmit!: boolean;
+  @ApiProperty({ description: 'A reviewer asked for more information; add it and submit again.' })
+  needsInfo!: boolean;
   @ApiPropertyOptional({ nullable: true, type: String }) moreInfoNote!: string | null;
-  @ApiPropertyOptional({ nullable: true, type: String, description: 'Feedback from the reviewer after a rejection or revocation.' })
+  @ApiPropertyOptional({
+    nullable: true,
+    type: String,
+    description: 'Feedback from the reviewer after a rejection or revocation.',
+  })
   feedback!: string | null;
-  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' }) submittedAt!: Date | null;
-  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' }) decidedAt!: Date | null;
-  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' }) expiresAt!: Date | null;
-  @ApiProperty({ description: 'The reviewer service level, in working days, from platform settings.' }) slaWorkingDays!: number;
-  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' }) slaDueAt!: Date | null;
+  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' })
+  submittedAt!: Date | null;
+  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' })
+  decidedAt!: Date | null;
+  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' })
+  expiresAt!: Date | null;
+  @ApiProperty({
+    description: 'The reviewer service level, in working days, from platform settings.',
+  })
+  slaWorkingDays!: number;
+  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' })
+  slaDueAt!: Date | null;
   @ApiProperty({ type: [RequirementStateDto] }) requirements!: RequirementStateDto[];
   @ApiProperty({ type: [EvidenceItemDto] }) evidence!: EvidenceItemDto[];
   @ApiProperty({ type: [ReferenceItemDto] }) references!: ReferenceItemDto[];
@@ -103,8 +125,10 @@ export class CaseViewDto {
 
 export class VerificationOverviewDto {
   @ApiProperty({ type: CaseViewDto }) creative!: CaseViewDto;
-  @ApiProperty({ description: 'The member holds the Pro entitlement for Verified Creative.' }) creativeEntitled!: boolean;
-  @ApiProperty({ description: 'The member holds the Pro entitlement for skill verification.' }) skillEntitled!: boolean;
+  @ApiProperty({ description: 'The member holds the Pro entitlement for Verified Creative.' })
+  creativeEntitled!: boolean;
+  @ApiProperty({ description: 'The member holds the Pro entitlement for skill verification.' })
+  skillEntitled!: boolean;
   @ApiProperty({ type: Number }) slaWorkingDays!: number;
 }
 
@@ -127,16 +151,25 @@ export class UploadEvidenceFileDto {
 }
 
 export class AddEvidenceDto {
-  @ApiProperty({ enum: ['GOVERNMENT_ID', 'PORTFOLIO_PROJECT', 'DOCUMENT', 'LINK'], description: 'References have their own route.' })
+  @ApiProperty({
+    enum: ['GOVERNMENT_ID', 'PORTFOLIO_PROJECT', 'DOCUMENT', 'LINK'],
+    description: 'References have their own route.',
+  })
   @IsIn(['GOVERNMENT_ID', 'PORTFOLIO_PROJECT', 'DOCUMENT', 'LINK'])
   type!: 'GOVERNMENT_ID' | 'PORTFOLIO_PROJECT' | 'DOCUMENT' | 'LINK';
 
-  @ApiPropertyOptional({ format: 'uuid', description: 'GOVERNMENT_ID and DOCUMENT: the id from the evidence upload.' })
+  @ApiPropertyOptional({
+    format: 'uuid',
+    description: 'GOVERNMENT_ID and DOCUMENT: the id from the evidence upload.',
+  })
   @IsOptional()
   @IsUUID()
   mediaAssetId?: string;
 
-  @ApiPropertyOptional({ format: 'uuid', description: 'PORTFOLIO_PROJECT: one of your own projects.' })
+  @ApiPropertyOptional({
+    format: 'uuid',
+    description: 'PORTFOLIO_PROJECT: one of your own projects.',
+  })
   @IsOptional()
   @IsUUID()
   projectId?: string;
@@ -184,15 +217,26 @@ export class ReferenceRequestDto {
   @ApiProperty({ description: 'The applicant, by display name only.' }) applicantName!: string;
   @ApiProperty() relationship!: string;
   @ApiProperty({ enum: ['VERIFIED_CREATIVE', 'SKILL'] }) about!: string;
-  @ApiPropertyOptional({ nullable: true, type: String, description: 'The skill, when the request is about one.' }) skillName!: string | null;
+  @ApiPropertyOptional({
+    nullable: true,
+    type: String,
+    description: 'The skill, when the request is about one.',
+  })
+  skillName!: string | null;
   @ApiProperty(REF_STATUS) status!: VerificationReferenceStatus;
 }
 
 export class RespondReferenceDto {
-  @ApiProperty({ description: 'True when the referee confirms they know the applicant in the stated relationship.' })
+  @ApiProperty({
+    description:
+      'True when the referee confirms they know the applicant in the stated relationship.',
+  })
+  @IsBoolean()
   confirm!: boolean;
 
-  @ApiPropertyOptional({ description: 'A sentence or two about the work. Seen by the reviewer only.' })
+  @ApiPropertyOptional({
+    description: 'A sentence or two about the work. Seen by the reviewer only.',
+  })
   @IsOptional()
   @IsString()
   @MaxLength(1000)
@@ -202,8 +246,14 @@ export class RespondReferenceDto {
 // ---- reviewer workspace ----
 
 export class AdminCaseQueryDto extends PageQueryDto {
-  @ApiPropertyOptional(SUBJECT) @IsOptional() @IsEnum(VerificationSubjectType) type?: VerificationSubjectType;
-  @ApiPropertyOptional(STATUS) @IsOptional() @IsEnum(VerificationStatus) status?: VerificationStatus;
+  @ApiPropertyOptional(SUBJECT)
+  @IsOptional()
+  @IsEnum(VerificationSubjectType)
+  type?: VerificationSubjectType;
+  @ApiPropertyOptional(STATUS)
+  @IsOptional()
+  @IsEnum(VerificationStatus)
+  status?: VerificationStatus;
   @ApiPropertyOptional({ enum: ['any', 'mine', 'unassigned'], default: 'any' })
   @IsOptional()
   @IsIn(['any', 'mine', 'unassigned'])
@@ -221,15 +271,19 @@ export class AdminCaseRowDto {
   @ApiProperty() applicantName!: string;
   @ApiPropertyOptional({ nullable: true, type: String }) applicantHandle!: string | null;
   @ApiPropertyOptional({ nullable: true, type: String }) subjectLabel!: string | null;
-  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' }) submittedAt!: Date | null;
+  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' })
+  submittedAt!: Date | null;
   @ApiProperty({ description: 'Hours since submission (0 for a draft).' }) ageHours!: number;
-  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' }) slaDueAt!: Date | null;
+  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' })
+  slaDueAt!: Date | null;
   @ApiProperty() overdue!: boolean;
   @ApiPropertyOptional({ nullable: true, type: String, format: 'uuid' }) reviewerId!: string | null;
   @ApiPropertyOptional({ nullable: true, type: String }) reviewerName!: string | null;
-  @ApiProperty({ description: 'The caller is the applicant, so cannot review this case.' }) isOwnCase!: boolean;
+  @ApiProperty({ description: 'The caller is the applicant, so cannot review this case.' })
+  isOwnCase!: boolean;
   @ApiProperty({ description: 'The caller is the assigned reviewer.' }) assignedToMe!: boolean;
-  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' }) expiresAt!: Date | null;
+  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' })
+  expiresAt!: Date | null;
 }
 
 export class AdminCaseCountDto {
@@ -237,13 +291,47 @@ export class AdminCaseCountDto {
   @ApiProperty() waiting!: number;
   @ApiProperty() underReview!: number;
   @ApiProperty() overdue!: number;
-  @ApiPropertyOptional({ nullable: true, type: Number, description: 'Age in hours of the oldest waiting case.' }) oldestHours!: number | null;
+  @ApiPropertyOptional({
+    nullable: true,
+    type: Number,
+    description: 'Age in hours of the oldest waiting case.',
+  })
+  oldestHours!: number | null;
 }
 
 export class AdminSummaryDto {
   @ApiProperty() slaWorkingDays!: number;
   @ApiProperty({ type: [AdminCaseCountDto] }) byType!: AdminCaseCountDto[];
-  @ApiProperty({ description: 'Verified badges that expire within 30 days.' }) expiringSoon!: number;
+  @ApiProperty({ description: 'Verified badges that expire within 30 days.' })
+  expiringSoon!: number;
+}
+
+export class AdminSlaTypeDto {
+  @ApiProperty(SUBJECT) subjectType!: VerificationSubjectType;
+  @ApiProperty({ description: 'Open cases (submitted or under review).' }) open!: number;
+  @ApiProperty() overdue!: number;
+  @ApiProperty({ description: 'Open cases submitted less than 24 hours ago.' })
+  ageUnder24h!: number;
+  @ApiProperty({ description: 'Open cases 1 to 3 days old.' }) age1to3d!: number;
+  @ApiProperty({ description: 'Open cases more than 3 days old.' }) ageOver3d!: number;
+  @ApiProperty({ description: 'Approved in the last 30 days.' }) approved30d!: number;
+  @ApiProperty({ description: 'Rejected in the last 30 days.' }) rejected30d!: number;
+  @ApiProperty({ description: 'Decided (approved or rejected) in the last 7 days.' })
+  decided7d!: number;
+  @ApiPropertyOptional({
+    nullable: true,
+    type: Number,
+    description: 'Median hours from submission to decision, last 30 days.',
+  })
+  medianHoursToDecision30d!: number | null;
+}
+
+export class AdminSlaDto {
+  @ApiProperty() slaWorkingDays!: number;
+  @ApiProperty({ type: [AdminSlaTypeDto] }) byType!: AdminSlaTypeDto[];
+  @ApiProperty({ description: 'Open and overdue across all types.' }) totalOpen!: number;
+  @ApiProperty() totalOverdue!: number;
+  @ApiProperty() totalDecided30d!: number;
 }
 
 export class AdminEvidenceDto {
@@ -254,10 +342,12 @@ export class AdminEvidenceDto {
   @ApiPropertyOptional({ nullable: true, type: String, format: 'uuid' }) projectId!: string | null;
   @ApiPropertyOptional({ nullable: true, type: String }) projectTitle!: string | null;
   @ApiPropertyOptional({ nullable: true, type: String }) projectRole!: string | null;
-  @ApiProperty({ description: 'The evidence is a stored file the assigned reviewer can open.' }) isFile!: boolean;
+  @ApiProperty({ description: 'The evidence is a stored file the assigned reviewer can open.' })
+  isFile!: boolean;
   @ApiPropertyOptional({ nullable: true, type: String }) mimeType!: string | null;
   @ApiProperty() purged!: boolean;
-  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' }) purgeAfter!: Date | null;
+  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' })
+  purgeAfter!: Date | null;
 }
 
 export class AdminReferenceDto {
@@ -267,7 +357,8 @@ export class AdminReferenceDto {
   @ApiProperty() relationship!: string;
   @ApiProperty(REF_STATUS) status!: VerificationReferenceStatus;
   @ApiPropertyOptional({ nullable: true, type: String }) comment!: string | null;
-  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' }) respondedAt!: Date | null;
+  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' })
+  respondedAt!: Date | null;
 }
 
 export class AdminEventDto {
@@ -281,7 +372,8 @@ export class AdminPriorCaseDto {
   @ApiProperty({ format: 'uuid' }) id!: string;
   @ApiProperty(SUBJECT) subjectType!: VerificationSubjectType;
   @ApiProperty(STATUS) status!: VerificationStatus;
-  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' }) decidedAt!: Date | null;
+  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' })
+  decidedAt!: Date | null;
   @ApiPropertyOptional({ nullable: true, type: String }) feedback!: string | null;
 }
 
@@ -294,17 +386,25 @@ export class AdminCaseDetailDto extends AdminCaseRowDto {
   @ApiPropertyOptional({ nullable: true, type: String }) decisionNotes!: string | null;
   @ApiPropertyOptional({ nullable: true, type: String }) feedback!: string | null;
   @ApiPropertyOptional({ nullable: true, type: String }) moreInfoNote!: string | null;
-  @ApiProperty({ description: 'The caller may open files: they are the assigned reviewer and not the applicant.' }) canViewEvidence!: boolean;
-  @ApiProperty({ description: 'The caller may approve, reject or ask for more information.' }) canDecide!: boolean;
+  @ApiProperty({
+    description: 'The caller may open files: they are the assigned reviewer and not the applicant.',
+  })
+  canViewEvidence!: boolean;
+  @ApiProperty({ description: 'The caller may approve, reject or ask for more information.' })
+  canDecide!: boolean;
   @ApiPropertyOptional({ nullable: true, type: String }) applicantMemberSince!: string | null;
   @ApiPropertyOptional({ nullable: true, type: String }) applicantHeadline!: string | null;
-  @ApiProperty({ description: 'Whether a confirmed reference exists (needed to approve a Verified Creative).' }) hasConfirmedReference!: boolean;
+  @ApiProperty({
+    description: 'Whether a confirmed reference exists (needed to approve a Verified Creative).',
+  })
+  hasConfirmedReference!: boolean;
 }
 
 export class EvidenceAccessDto {
   @ApiProperty({ description: 'Signed address that stops working after expiresAt.' }) url!: string;
   @ApiProperty({ type: String, format: 'date-time' }) expiresAt!: Date;
-  @ApiProperty({ description: 'Overlay this on the evidence. Images also have it burned in.' }) watermark!: string;
+  @ApiProperty({ description: 'Overlay this on the evidence. Images also have it burned in.' })
+  watermark!: string;
   @ApiProperty() mimeType!: string;
 }
 
@@ -315,7 +415,11 @@ export class ApproveCaseDto {
   @MaxLength(2000)
   notes?: string;
 
-  @ApiPropertyOptional({ type: String, format: 'date-time', description: 'When the badge expires. Default: the platform setting; at most 24 months.' })
+  @ApiPropertyOptional({
+    type: String,
+    format: 'date-time',
+    description: 'When the badge expires. Default: the platform setting; at most 24 months.',
+  })
   @IsOptional()
   @IsDateString()
   expiresAt?: string;
@@ -356,6 +460,8 @@ export class BadgeDto {
   @ApiProperty(SUBJECT) subjectType!: VerificationSubjectType;
   @ApiProperty({ format: 'uuid' }) subjectId!: string;
   @ApiProperty({ type: String, format: 'date-time' }) grantedAt!: Date;
-  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' }) expiresAt!: Date | null;
-  @ApiPropertyOptional({ enum: VerificationBadgeEndReason, nullable: true }) endReason!: VerificationBadgeEndReason | null;
+  @ApiPropertyOptional({ nullable: true, type: String, format: 'date-time' })
+  expiresAt!: Date | null;
+  @ApiPropertyOptional({ enum: VerificationBadgeEndReason, nullable: true })
+  endReason!: VerificationBadgeEndReason | null;
 }

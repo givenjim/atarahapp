@@ -281,7 +281,9 @@ export class OpportunitiesService {
       const stamps: Prisma.OpportunityTrackingUncheckedUpdateInput = {
         status: dto.status,
         ...(notes !== undefined ? { notes } : {}),
-        ...((existing?.savedAt ?? null) === null && dto.status !== 'COMPLETED' ? { savedAt: now } : {}),
+        ...((existing?.savedAt ?? null) === null && dto.status !== 'COMPLETED'
+          ? { savedAt: now }
+          : {}),
         ...(dto.status === 'APPLIED' ? { appliedAt: now } : {}),
         ...(dto.status === 'COMPLETED'
           ? { completedAt: now, outcome: dto.outcome ?? 'UNKNOWN' }

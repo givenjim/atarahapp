@@ -4,15 +4,13 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-import 'admin_case_action_dto.dart';
-import 'admin_case_content_dto.dart';
-import 'admin_case_report_dto.dart';
-import 'admin_person_ref_dto.dart';
-import 'moderation_action.dart';
-import 'moderation_priority.dart';
-import 'report_reason.dart';
-import 'report_status.dart';
-import 'report_target_type.dart';
+import 'admin_event_dto.dart';
+import 'admin_evidence_dto.dart';
+import 'admin_prior_case_dto.dart';
+import 'admin_reference_dto.dart';
+import 'requirement_state_dto.dart';
+import 'verification_status.dart';
+import 'verification_subject_type.dart';
 
 part 'admin_case_detail_dto.g.dart';
 
@@ -20,53 +18,78 @@ part 'admin_case_detail_dto.g.dart';
 class AdminCaseDetailDto {
   const AdminCaseDetailDto({
     required this.id,
-    required this.targetType,
-    required this.targetId,
+    required this.subjectType,
     required this.status,
-    required this.priority,
-    required this.reportCount,
-    required this.topReason,
-    required this.assignee,
-    required this.author,
-    required this.preview,
+    required this.applicantName,
     required this.ageHours,
-    required this.createdAt,
-    required this.resolvedAt,
-    required this.content,
-    required this.reports,
-    required this.history,
-    required this.allowedActions,
+    required this.overdue,
+    required this.isOwnCase,
+    required this.assignedToMe,
+    required this.requirements,
+    required this.evidence,
+    required this.references,
+    required this.events,
+    required this.previousDecisions,
+    required this.canViewEvidence,
+    required this.canDecide,
+    required this.hasConfirmedReference,
+    this.applicantHandle,
+    this.subjectLabel,
+    this.submittedAt,
+    this.slaDueAt,
+    this.reviewerId,
+    this.reviewerName,
+    this.expiresAt,
+    this.decisionNotes,
+    this.feedback,
+    this.moreInfoNote,
+    this.applicantMemberSince,
+    this.applicantHeadline,
   });
-  
-  factory AdminCaseDetailDto.fromJson(Map<String, Object?> json) => _$AdminCaseDetailDtoFromJson(json);
-  
+
+  factory AdminCaseDetailDto.fromJson(Map<String, Object?> json) =>
+      _$AdminCaseDetailDtoFromJson(json);
+
   final String id;
-  final ReportTargetType targetType;
-  final String targetId;
-  final ReportStatus status;
-  final ModerationPriority priority;
-  final num reportCount;
-  final ReportReason topReason;
-  final AdminPersonRefDto? assignee;
+  final VerificationSubjectType subjectType;
+  final VerificationStatus status;
+  final String applicantName;
+  final String? applicantHandle;
+  final String? subjectLabel;
+  final DateTime? submittedAt;
 
-  /// Whose content or account is reported.
-  final AdminPersonRefDto? author;
-
-  /// A short excerpt of what was reported.
-  final String? preview;
-
-  /// Hours since the first report.
+  /// Hours since submission (0 for a draft).
   final num ageHours;
-  final DateTime createdAt;
-  final DateTime? resolvedAt;
-  final AdminCaseContentDto content;
-  final List<AdminCaseReportDto> reports;
+  final DateTime? slaDueAt;
+  final bool overdue;
+  final String? reviewerId;
+  final String? reviewerName;
 
-  /// Oldest first. Append-only.
-  final List<AdminCaseActionDto> history;
+  /// The caller is the applicant, so cannot review this case.
+  final bool isOwnCase;
 
-  /// The decisions that make sense for this kind of target.
-  final List<ModerationAction> allowedActions;
+  /// The caller is the assigned reviewer.
+  final bool assignedToMe;
+  final DateTime? expiresAt;
+  final List<RequirementStateDto> requirements;
+  final List<AdminEvidenceDto> evidence;
+  final List<AdminReferenceDto> references;
+  final List<AdminEventDto> events;
+  final List<AdminPriorCaseDto> previousDecisions;
+  final String? decisionNotes;
+  final String? feedback;
+  final String? moreInfoNote;
+
+  /// The caller may open files: they are the assigned reviewer and not the applicant.
+  final bool canViewEvidence;
+
+  /// The caller may approve, reject or ask for more information.
+  final bool canDecide;
+  final String? applicantMemberSince;
+  final String? applicantHeadline;
+
+  /// Whether a confirmed reference exists (needed to approve a Verified Creative).
+  final bool hasConfirmedReference;
 
   Map<String, Object?> toJson() => _$AdminCaseDetailDtoToJson(this);
 }

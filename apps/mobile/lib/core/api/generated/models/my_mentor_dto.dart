@@ -35,9 +35,10 @@ class MyMentorDto {
     this.statusReason,
     this.videoCallLink,
   });
-  
-  factory MyMentorDto.fromJson(Map<String, Object?> json) => _$MyMentorDtoFromJson(json);
-  
+
+  factory MyMentorDto.fromJson(Map<String, Object?> json) =>
+      _$MyMentorDtoFromJson(json);
+
   final String id;
   final MentorStatus status;
   final String? statusReason;

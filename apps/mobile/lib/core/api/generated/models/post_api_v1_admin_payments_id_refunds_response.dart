@@ -14,11 +14,14 @@ class PostApiV1AdminPaymentsIdRefundsResponse {
     required this.data,
     this.meta,
   });
-  
-  factory PostApiV1AdminPaymentsIdRefundsResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminPaymentsIdRefundsResponseFromJson(json);
-  
+
+  factory PostApiV1AdminPaymentsIdRefundsResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1AdminPaymentsIdRefundsResponseFromJson(json);
+
   final AdminPaymentDetailDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1AdminPaymentsIdRefundsResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1AdminPaymentsIdRefundsResponseToJson(this);
 }

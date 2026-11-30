@@ -584,7 +584,7 @@ class _EditorState extends ConsumerState<_Editor> {
         ),
         const SizedBox(height: 8),
         cats.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const AtSkeleton(height: 56, radius: 14),
           error: (e, _) => loadFailure(
             e,
             () => ref.invalidate(marketplaceCategoriesProvider),
@@ -769,7 +769,7 @@ class _EditorState extends ConsumerState<_Editor> {
         ),
         const SizedBox(height: 8),
         projects.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const AtSkeleton(height: 56, radius: 14),
           error: (e, _) =>
               loadFailure(e, () => ref.invalidate(myProjectsProvider), l10n),
           data: (all) {

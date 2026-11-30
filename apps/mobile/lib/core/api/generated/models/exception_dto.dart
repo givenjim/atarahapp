@@ -8,14 +8,11 @@ part 'exception_dto.g.dart';
 
 @JsonSerializable()
 class ExceptionDto {
-  const ExceptionDto({
-    required this.id,
-    required this.date,
-    this.reason,
-  });
-  
-  factory ExceptionDto.fromJson(Map<String, Object?> json) => _$ExceptionDtoFromJson(json);
-  
+  const ExceptionDto({required this.id, required this.date, this.reason});
+
+  factory ExceptionDto.fromJson(Map<String, Object?> json) =>
+      _$ExceptionDtoFromJson(json);
+
   final String id;
   final String date;
   final String? reason;

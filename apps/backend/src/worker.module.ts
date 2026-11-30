@@ -9,16 +9,20 @@ import { AppConfigService } from './config/app-config.service';
 import { AppConfigModule } from './config/config.module';
 import { CommunityCoreModule } from './community-core/community-core.module';
 import { CvJobsModule } from './cv/cv-jobs.module';
+import { VerificationJobsModule } from './verification/verification-jobs.module';
+import { VerificationProcessor } from './verification/verification.processor';
 import { CommunityJobsModule } from './community/jobs/community-jobs.module';
 import { CommunityProcessor } from './community/jobs/community.processor';
 import { OpportunityJobsModule } from './opportunities/jobs/opportunity-jobs.module';
 import { LearningJobsModule } from './learning/jobs/learning-jobs.module';
 import { MediaModule } from './media/media.module';
 import { MediaProcessor } from './media/media.processor';
+import { MembershipWorkerModule } from './membership/membership-worker.module';
 import { MessagingModule } from './messaging/messaging.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { NotificationsProcessor } from './notifications/notifications.processor';
 import { PlatformModule } from './feature-flags/platform.module';
+import { MentorshipWorkerModule } from './mentorship/mentorship-worker.module';
 import { PaymentsWorkerModule } from './payments/payments-worker.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { QueuesModule } from './queues/queues.module';
@@ -52,8 +56,18 @@ import { SupabaseModule } from './supabase/supabase.module';
     AccountJobsModule,
     AnalyticsJobsModule,
     PaymentsWorkerModule,
+    MembershipWorkerModule,
+    MentorshipWorkerModule,
     CvJobsModule,
+    VerificationJobsModule,
   ],
-  providers: [SystemProcessor, MediaProcessor, NotificationsProcessor, CommunityProcessor, AnalyticsProcessor],
+  providers: [
+    SystemProcessor,
+    MediaProcessor,
+    NotificationsProcessor,
+    CommunityProcessor,
+    AnalyticsProcessor,
+    VerificationProcessor,
+  ],
 })
 export class WorkerModule {}

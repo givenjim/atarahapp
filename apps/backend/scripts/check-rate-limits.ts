@@ -47,6 +47,12 @@ const SENSITIVE: RegExp[] = [
   /^POST \/payments/,
   /^POST \/admin\/payments\//,
   /^POST \/webhooks\//,
+  // Phase 2 (P2-M8): money, entitlement and booking routes, plus public token routes.
+  /^POST \/admin\/(mentorship\/bookings|memberships|scholarships|finance)\//,
+  /^PUT \/admin\/membership-plan\//,
+  /^POST \/mentorship\/bookings\/[^/]+\/(cancel|reschedule)/,
+  /^POST \/verification\/references\//,
+  /^POST \/mentorship\/bookings$/,
   /^POST \/learning\//,
   /^PUT \/learning\//,
   /^GET \/(search|creatives)(\/|$)/,

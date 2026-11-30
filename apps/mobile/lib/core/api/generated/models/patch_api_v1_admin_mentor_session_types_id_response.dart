@@ -14,11 +14,14 @@ class PatchApiV1AdminMentorSessionTypesIdResponse {
     required this.data,
     this.meta,
   });
-  
-  factory PatchApiV1AdminMentorSessionTypesIdResponse.fromJson(Map<String, Object?> json) => _$PatchApiV1AdminMentorSessionTypesIdResponseFromJson(json);
-  
+
+  factory PatchApiV1AdminMentorSessionTypesIdResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PatchApiV1AdminMentorSessionTypesIdResponseFromJson(json);
+
   final AdminSessionTypeDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PatchApiV1AdminMentorSessionTypesIdResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PatchApiV1AdminMentorSessionTypesIdResponseToJson(this);
 }

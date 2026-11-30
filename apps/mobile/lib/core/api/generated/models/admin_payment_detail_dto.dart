@@ -48,9 +48,10 @@ class AdminPaymentDetailDto {
     required this.refunds,
     required this.ledger,
   });
-  
-  factory AdminPaymentDetailDto.fromJson(Map<String, Object?> json) => _$AdminPaymentDetailDtoFromJson(json);
-  
+
+  factory AdminPaymentDetailDto.fromJson(Map<String, Object?> json) =>
+      _$AdminPaymentDetailDtoFromJson(json);
+
   final String id;
   final DateTime createdAt;
   final AdminPaymentDetailDtoStatus status;

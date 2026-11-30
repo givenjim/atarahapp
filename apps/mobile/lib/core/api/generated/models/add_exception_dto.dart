@@ -8,13 +8,11 @@ part 'add_exception_dto.g.dart';
 
 @JsonSerializable()
 class AddExceptionDto {
-  const AddExceptionDto({
-    required this.date,
-    this.reason,
-  });
-  
-  factory AddExceptionDto.fromJson(Map<String, Object?> json) => _$AddExceptionDtoFromJson(json);
-  
+  const AddExceptionDto({required this.date, this.reason});
+
+  factory AddExceptionDto.fromJson(Map<String, Object?> json) =>
+      _$AddExceptionDtoFromJson(json);
+
   /// A local calendar date.
   final String date;
   final String? reason;

@@ -16,9 +16,10 @@ class CvConfigDto {
     required this.projectIds,
     required this.restricted,
   });
-  
-  factory CvConfigDto.fromJson(Map<String, Object?> json) => _$CvConfigDtoFromJson(json);
-  
+
+  factory CvConfigDto.fromJson(Map<String, Object?> json) =>
+      _$CvConfigDtoFromJson(json);
+
   final List<CvConfigDtoSections> sections;
   final List<String> projectIds;
   final List<CvConfigDtoRestricted> restricted;

@@ -18,9 +18,10 @@ class SlotsDto {
     required this.viewerTimeZone,
     required this.slots,
   });
-  
-  factory SlotsDto.fromJson(Map<String, Object?> json) => _$SlotsDtoFromJson(json);
-  
+
+  factory SlotsDto.fromJson(Map<String, Object?> json) =>
+      _$SlotsDtoFromJson(json);
+
   final String mentorId;
   final String sessionTypeId;
   final num durationMinutes;

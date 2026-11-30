@@ -9,57 +9,81 @@ part of 'admin_case_detail_dto.dart';
 AdminCaseDetailDto _$AdminCaseDetailDtoFromJson(Map<String, dynamic> json) =>
     AdminCaseDetailDto(
       id: json['id'] as String,
-      targetType: ReportTargetType.fromJson(json['targetType'] as String),
-      targetId: json['targetId'] as String,
-      status: ReportStatus.fromJson(json['status'] as String),
-      priority: ModerationPriority.fromJson(json['priority'] as String),
-      reportCount: json['reportCount'] as num,
-      topReason: ReportReason.fromJson(json['topReason'] as String),
-      assignee: json['assignee'] == null
-          ? null
-          : AdminPersonRefDto.fromJson(
-              json['assignee'] as Map<String, dynamic>,
-            ),
-      author: json['author'] == null
-          ? null
-          : AdminPersonRefDto.fromJson(json['author'] as Map<String, dynamic>),
-      preview: json['preview'] as String?,
-      ageHours: json['ageHours'] as num,
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      resolvedAt: json['resolvedAt'] == null
-          ? null
-          : DateTime.parse(json['resolvedAt'] as String),
-      content: AdminCaseContentDto.fromJson(
-        json['content'] as Map<String, dynamic>,
+      subjectType: VerificationSubjectType.fromJson(
+        json['subjectType'] as String,
       ),
-      reports: (json['reports'] as List<dynamic>)
-          .map((e) => AdminCaseReportDto.fromJson(e as Map<String, dynamic>))
+      status: VerificationStatus.fromJson(json['status'] as String),
+      applicantName: json['applicantName'] as String,
+      ageHours: json['ageHours'] as num,
+      overdue: json['overdue'] as bool,
+      isOwnCase: json['isOwnCase'] as bool,
+      assignedToMe: json['assignedToMe'] as bool,
+      requirements: (json['requirements'] as List<dynamic>)
+          .map((e) => RequirementStateDto.fromJson(e as Map<String, dynamic>))
           .toList(),
-      history: (json['history'] as List<dynamic>)
-          .map((e) => AdminCaseActionDto.fromJson(e as Map<String, dynamic>))
+      evidence: (json['evidence'] as List<dynamic>)
+          .map((e) => AdminEvidenceDto.fromJson(e as Map<String, dynamic>))
           .toList(),
-      allowedActions: (json['allowedActions'] as List<dynamic>)
-          .map((e) => ModerationAction.fromJson(e as String))
+      references: (json['references'] as List<dynamic>)
+          .map((e) => AdminReferenceDto.fromJson(e as Map<String, dynamic>))
           .toList(),
+      events: (json['events'] as List<dynamic>)
+          .map((e) => AdminEventDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      previousDecisions: (json['previousDecisions'] as List<dynamic>)
+          .map((e) => AdminPriorCaseDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      canViewEvidence: json['canViewEvidence'] as bool,
+      canDecide: json['canDecide'] as bool,
+      hasConfirmedReference: json['hasConfirmedReference'] as bool,
+      applicantHandle: json['applicantHandle'] as String?,
+      subjectLabel: json['subjectLabel'] as String?,
+      submittedAt: json['submittedAt'] == null
+          ? null
+          : DateTime.parse(json['submittedAt'] as String),
+      slaDueAt: json['slaDueAt'] == null
+          ? null
+          : DateTime.parse(json['slaDueAt'] as String),
+      reviewerId: json['reviewerId'] as String?,
+      reviewerName: json['reviewerName'] as String?,
+      expiresAt: json['expiresAt'] == null
+          ? null
+          : DateTime.parse(json['expiresAt'] as String),
+      decisionNotes: json['decisionNotes'] as String?,
+      feedback: json['feedback'] as String?,
+      moreInfoNote: json['moreInfoNote'] as String?,
+      applicantMemberSince: json['applicantMemberSince'] as String?,
+      applicantHeadline: json['applicantHeadline'] as String?,
     );
 
 Map<String, dynamic> _$AdminCaseDetailDtoToJson(AdminCaseDetailDto instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'targetType': instance.targetType,
-      'targetId': instance.targetId,
+      'subjectType': instance.subjectType,
       'status': instance.status,
-      'priority': instance.priority,
-      'reportCount': instance.reportCount,
-      'topReason': instance.topReason,
-      'assignee': instance.assignee,
-      'author': instance.author,
-      'preview': instance.preview,
+      'applicantName': instance.applicantName,
+      'applicantHandle': instance.applicantHandle,
+      'subjectLabel': instance.subjectLabel,
+      'submittedAt': instance.submittedAt?.toIso8601String(),
       'ageHours': instance.ageHours,
-      'createdAt': instance.createdAt.toIso8601String(),
-      'resolvedAt': instance.resolvedAt?.toIso8601String(),
-      'content': instance.content,
-      'reports': instance.reports,
-      'history': instance.history,
-      'allowedActions': instance.allowedActions,
+      'slaDueAt': instance.slaDueAt?.toIso8601String(),
+      'overdue': instance.overdue,
+      'reviewerId': instance.reviewerId,
+      'reviewerName': instance.reviewerName,
+      'isOwnCase': instance.isOwnCase,
+      'assignedToMe': instance.assignedToMe,
+      'expiresAt': instance.expiresAt?.toIso8601String(),
+      'requirements': instance.requirements,
+      'evidence': instance.evidence,
+      'references': instance.references,
+      'events': instance.events,
+      'previousDecisions': instance.previousDecisions,
+      'decisionNotes': instance.decisionNotes,
+      'feedback': instance.feedback,
+      'moreInfoNote': instance.moreInfoNote,
+      'canViewEvidence': instance.canViewEvidence,
+      'canDecide': instance.canDecide,
+      'applicantMemberSince': instance.applicantMemberSince,
+      'applicantHeadline': instance.applicantHeadline,
+      'hasConfirmedReference': instance.hasConfirmedReference,
     };

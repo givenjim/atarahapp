@@ -10,13 +10,11 @@ part 'patch_api_v1_me_listings_id_response.g.dart';
 
 @JsonSerializable()
 class PatchApiV1MeListingsIdResponse {
-  const PatchApiV1MeListingsIdResponse({
-    required this.data,
-    this.meta,
-  });
-  
-  factory PatchApiV1MeListingsIdResponse.fromJson(Map<String, Object?> json) => _$PatchApiV1MeListingsIdResponseFromJson(json);
-  
+  const PatchApiV1MeListingsIdResponse({required this.data, this.meta});
+
+  factory PatchApiV1MeListingsIdResponse.fromJson(Map<String, Object?> json) =>
+      _$PatchApiV1MeListingsIdResponseFromJson(json);
+
   final MyListingDto data;
   final dynamic meta;
 

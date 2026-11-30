@@ -10,13 +10,11 @@ part 'get_api_v1_me_listings_response.g.dart';
 
 @JsonSerializable()
 class GetApiV1MeListingsResponse {
-  const GetApiV1MeListingsResponse({
-    required this.data,
-    this.meta,
-  });
-  
-  factory GetApiV1MeListingsResponse.fromJson(Map<String, Object?> json) => _$GetApiV1MeListingsResponseFromJson(json);
-  
+  const GetApiV1MeListingsResponse({required this.data, this.meta});
+
+  factory GetApiV1MeListingsResponse.fromJson(Map<String, Object?> json) =>
+      _$GetApiV1MeListingsResponseFromJson(json);
+
   final MyListingsDto data;
   final dynamic meta;
 

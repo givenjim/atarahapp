@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { AdminModule } from '../admin/admin.module';
+import { AnalyticsModule } from '../analytics/analytics.module';
 import { MediaModule } from '../media/media.module';
 import { EnquiriesService } from './enquiries.service';
 import { MarketplaceAdminController } from './marketplace-admin.controller';
@@ -17,7 +18,7 @@ import { SellerListingsService } from './seller-listings.service';
  * payment directly.
  */
 @Module({
-  imports: [AdminModule, MediaModule],
+  imports: [AdminModule, MediaModule, AnalyticsModule],
   controllers: [MarketplaceController, MyMarketplaceController, MarketplaceAdminController],
   providers: [
     MarketplaceViewsService,

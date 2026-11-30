@@ -19,9 +19,10 @@ class MarketplaceHomeDto {
     required this.popularSellers,
     required this.recent,
   });
-  
-  factory MarketplaceHomeDto.fromJson(Map<String, Object?> json) => _$MarketplaceHomeDtoFromJson(json);
-  
+
+  factory MarketplaceHomeDto.fromJson(Map<String, Object?> json) =>
+      _$MarketplaceHomeDtoFromJson(json);
+
   /// The member holds the seller role (shows "My listings").
   final bool isSeller;
   final List<CategoryDto> categories;

@@ -75,7 +75,8 @@ const COURSES: CourseSeed[] = [
   {
     title: 'Build a Portfolio That Gets You Hired',
     category: 'portfolio-building',
-    summary: 'Choose, present and write up your best work so a client understands it in thirty seconds.',
+    summary:
+      'Choose, present and write up your best work so a client understands it in thirty seconds.',
     level: 'BEGINNER',
     featured: true,
     provider: 'Atarah Studio',
@@ -88,7 +89,8 @@ const COURSES: CourseSeed[] = [
       'Show results, not just pictures',
       'Keep your portfolio fresh with a ten-minute monthly habit',
     ],
-    forWho: 'Creatives with a few finished projects who are not sure what to show or how to explain it.',
+    forWho:
+      'Creatives with a few finished projects who are not sure what to show or how to explain it.',
     daysAgo: 14,
     lessons: [
       {
@@ -96,22 +98,38 @@ const COURSES: CourseSeed[] = [
         minutes: 6,
         body: [
           h('A portfolio answers one question'),
-          p('A client opens your portfolio with one question in mind: can this person do what I need? Everything you show should help them answer yes quickly.'),
-          p('That means a portfolio is not an archive of everything you have ever made. It is a short, chosen selection that says: this is the work I want more of.'),
-          tip('Rule of thumb', 'Three strong projects beat twelve mixed ones. If you hesitate over a piece, leave it out.'),
+          p(
+            'A client opens your portfolio with one question in mind: can this person do what I need? Everything you show should help them answer yes quickly.',
+          ),
+          p(
+            'That means a portfolio is not an archive of everything you have ever made. It is a short, chosen selection that says: this is the work I want more of.',
+          ),
+          tip(
+            'Rule of thumb',
+            'Three strong projects beat twelve mixed ones. If you hesitate over a piece, leave it out.',
+          ),
         ],
-        practice: 'List every project you could show. Circle the three that look most like the work you want next.',
+        practice:
+          'List every project you could show. Circle the three that look most like the work you want next.',
       },
       {
         title: 'Choosing your three projects',
         minutes: 8,
         body: [
           h('Choose for the client, not for yourself'),
-          p('We are often proudest of the work that was hardest to make. Clients care about the work that is closest to their own problem.'),
-          p('For each project ask: would someone hiring for my ideal job understand why I made this and what I did? If the answer is unclear, the project needs a better description, or it does not belong yet.'),
-          tip('Mix it up', 'Show range inside one direction: for example a poster, a book cover and a motion piece for the same style of client.'),
+          p(
+            'We are often proudest of the work that was hardest to make. Clients care about the work that is closest to their own problem.',
+          ),
+          p(
+            'For each project ask: would someone hiring for my ideal job understand why I made this and what I did? If the answer is unclear, the project needs a better description, or it does not belong yet.',
+          ),
+          tip(
+            'Mix it up',
+            'Show range inside one direction: for example a poster, a book cover and a motion piece for the same style of client.',
+          ),
         ],
-        practice: 'Pick your three projects and add each to your Atarah portfolio with a cover image.',
+        practice:
+          'Pick your three projects and add each to your Atarah portfolio with a cover image.',
         practiceSkill: 'Colour',
       },
       {
@@ -119,19 +137,32 @@ const COURSES: CourseSeed[] = [
         minutes: 9,
         body: [
           h('Four short lines for every project'),
-          p('The brief: what was the problem? Your role: what exactly did you do? The process: one or two decisions that shaped the result. The outcome: what changed because of it.'),
-          p('Use numbers where you honestly have them: views, sales, people reached, days saved. Where you do not, say what the client or audience did with the work.'),
-          { type: 'quote', text: 'If you cannot explain it in four lines, you do not understand it well enough to sell it yet.', attribution: 'A working art director' },
+          p(
+            'The brief: what was the problem? Your role: what exactly did you do? The process: one or two decisions that shaped the result. The outcome: what changed because of it.',
+          ),
+          p(
+            'Use numbers where you honestly have them: views, sales, people reached, days saved. Where you do not, say what the client or audience did with the work.',
+          ),
+          {
+            type: 'quote',
+            text: 'If you cannot explain it in four lines, you do not understand it well enough to sell it yet.',
+            attribution: 'A working art director',
+          },
         ],
-        practice: 'Write your four lines for your strongest project and paste them into its description.',
+        practice:
+          'Write your four lines for your strongest project and paste them into its description.',
       },
       {
         title: 'Showing results',
         minutes: 7,
         body: [
           h('Evidence beats adjectives'),
-          p('Words like creative, passionate and innovative say nothing a client can check. A screenshot of a published piece, a quote from a happy client or a before-and-after does.'),
-          p('Ask past clients for one sentence you can quote. Most say yes if you make it easy: send them a draft they can edit.'),
+          p(
+            'Words like creative, passionate and innovative say nothing a client can check. A screenshot of a published piece, a quote from a happy client or a before-and-after does.',
+          ),
+          p(
+            'Ask past clients for one sentence you can quote. Most say yes if you make it easy: send them a draft they can edit.',
+          ),
         ],
         practice: 'Ask one past client for a one-sentence reference and add it to the project.',
       },
@@ -140,8 +171,13 @@ const COURSES: CourseSeed[] = [
         minutes: 5,
         body: [
           h('Ten minutes a month'),
-          p('Set a monthly reminder. Add anything new, retire the weakest piece, and re-read your descriptions. A portfolio that changes tells clients you are working.'),
-          tip('Next step', 'When you finish this course your certificate is added to your Passport. Share your portfolio link with one person this week.'),
+          p(
+            'Set a monthly reminder. Add anything new, retire the weakest piece, and re-read your descriptions. A portfolio that changes tells clients you are working.',
+          ),
+          tip(
+            'Next step',
+            'When you finish this course your certificate is added to your Passport. Share your portfolio link with one person this week.',
+          ),
         ],
       },
     ],
@@ -168,8 +204,13 @@ const COURSES: CourseSeed[] = [
         minutes: 8,
         body: [
           h('Start with what you need'),
-          p('Add up what you need to earn in a month: living costs, tax, software, equipment replacement, unpaid time. Divide by the days you can realistically bill, usually fewer than twelve a month.'),
-          tip('Be honest about billable days', 'Admin, chasing payments and finding clients are real work you are not paid for directly. Plan for them.'),
+          p(
+            'Add up what you need to earn in a month: living costs, tax, software, equipment replacement, unpaid time. Divide by the days you can realistically bill, usually fewer than twelve a month.',
+          ),
+          tip(
+            'Be honest about billable days',
+            'Admin, chasing payments and finding clients are real work you are not paid for directly. Plan for them.',
+          ),
         ],
         practice: 'Write down your monthly number and the number of billable days. Divide them.',
       },
@@ -178,7 +219,9 @@ const COURSES: CourseSeed[] = [
         minutes: 7,
         body: [
           h('By day, by project, by value'),
-          p('A day rate suits work with unclear scope. A project fee suits work you can define. A value-based price suits work that makes the client money, such as a campaign or a product launch.'),
+          p(
+            'A day rate suits work with unclear scope. A project fee suits work you can define. A value-based price suits work that makes the client money, such as a campaign or a product launch.',
+          ),
         ],
       },
       {
@@ -186,8 +229,12 @@ const COURSES: CourseSeed[] = [
         minutes: 6,
         body: [
           h('Say it, then stop talking'),
-          p('State your price clearly and then be quiet. Explaining or apologising signals that the number is negotiable.'),
-          p('If a client says it is too much, ask what budget they had in mind. You can reduce the scope; try not to reduce the rate.'),
+          p(
+            'State your price clearly and then be quiet. Explaining or apologising signals that the number is negotiable.',
+          ),
+          p(
+            'If a client says it is too much, ask what budget they had in mind. You can reduce the scope; try not to reduce the rate.',
+          ),
         ],
         practice: 'Practise saying your day rate out loud, once, without a follow-up sentence.',
       },
@@ -196,8 +243,13 @@ const COURSES: CourseSeed[] = [
         minutes: 8,
         body: [
           h('Protect yourself in writing'),
-          p('Ask for a deposit before you start, usually thirty to fifty percent, and write down what is included, how many rounds of changes you offer and when the final payment is due.'),
-          tip('A short email counts', 'You do not need a long contract. A clear email that the client replies to with yes is a record you can point to.'),
+          p(
+            'Ask for a deposit before you start, usually thirty to fifty percent, and write down what is included, how many rounds of changes you offer and when the final payment is due.',
+          ),
+          tip(
+            'A short email counts',
+            'You do not need a long contract. A clear email that the client replies to with yes is a record you can point to.',
+          ),
         ],
       },
     ],
@@ -223,7 +275,9 @@ const COURSES: CourseSeed[] = [
         minutes: 7,
         body: [
           h('Eligibility first'),
-          p('Check who can apply, what the money can be spent on and the deadline before you write a word. Many strong proposals fail on a rule the applicant missed.'),
+          p(
+            'Check who can apply, what the money can be spent on and the deadline before you write a word. Many strong proposals fail on a rule the applicant missed.',
+          ),
         ],
       },
       {
@@ -231,7 +285,9 @@ const COURSES: CourseSeed[] = [
         minutes: 9,
         body: [
           h('Say what, why now, and how'),
-          p('A one-page plan has four parts: what you will make, why it matters now, how you will do it and what it will cost. Write this before the application form and copy from it.'),
+          p(
+            'A one-page plan has four parts: what you will make, why it matters now, how you will do it and what it will cost. Write this before the application form and copy from it.',
+          ),
         ],
         practice: 'Draft your one-page plan for a project you would like funded.',
       },
@@ -240,7 +296,9 @@ const COURSES: CourseSeed[] = [
         minutes: 8,
         body: [
           h('Round numbers look invented'),
-          p('List real costs with real quantities: three days of studio hire at a named rate, not a round amount. Include your own time as a line, and keep a small contingency.'),
+          p(
+            'List real costs with real quantities: three days of studio hire at a named rate, not a round amount. Include your own time as a line, and keep a small contingency.',
+          ),
         ],
       },
     ],
@@ -259,7 +317,11 @@ const ITEMS: ItemSeed[] = [
     delivery: 'EXTERNAL_LINK',
     provider: 'Creative Economy Kenya (demo)',
     url: 'https://example.org/',
-    learn: ['Send a professional quote', 'Invoice with the right details', 'Agree scope in writing'],
+    learn: [
+      'Send a professional quote',
+      'Invoice with the right details',
+      'Agree scope in writing',
+    ],
     forWho: 'New freelancers.',
     featured: true,
     daysAgo: 6,
@@ -268,7 +330,8 @@ const ITEMS: ItemSeed[] = [
     title: 'Branding for One-Person Studios',
     type: 'WEBINAR',
     category: 'branding',
-    summary: 'A recorded session on building a simple, consistent brand when you are the whole team.',
+    summary:
+      'A recorded session on building a simple, consistent brand when you are the whole team.',
     level: 'BEGINNER',
     minutes: 55,
     source: 'EXTERNAL',
@@ -281,7 +344,8 @@ const ITEMS: ItemSeed[] = [
     title: 'Know Your Rights: Copyright Basics',
     type: 'ARTICLE',
     category: 'legal-awareness',
-    summary: 'Who owns your work, what a licence is and the three clauses to look for before you sign.',
+    summary:
+      'Who owns your work, what a licence is and the three clauses to look for before you sign.',
     level: 'BEGINNER',
     minutes: 10,
     source: 'PARTNER',
@@ -294,7 +358,8 @@ const ITEMS: ItemSeed[] = [
     title: 'Sound Design for Short Films',
     type: 'MASTERCLASS',
     category: 'production',
-    summary: 'A masterclass on building a soundscape from location recordings. (Draft: needs a real embed.)',
+    summary:
+      'A masterclass on building a soundscape from location recordings. (Draft: needs a real embed.)',
     level: 'ADVANCED',
     minutes: 40,
     source: 'PARTNER',
@@ -308,7 +373,8 @@ const ITEMS: ItemSeed[] = [
     title: 'Colour Grading Quick Start',
     type: 'TUTORIAL',
     category: 'visual-arts',
-    summary: 'A short walkthrough of a first grade: balance, contrast and a simple look. (Draft: needs a real embed.)',
+    summary:
+      'A short walkthrough of a first grade: balance, contrast and a simple look. (Draft: needs a real embed.)',
     level: 'BEGINNER',
     minutes: 18,
     source: 'ATARAH',
@@ -328,7 +394,12 @@ export async function seedDemoLearning(prisma: PrismaClient): Promise<void> {
   const skills = new Map((await prisma.skill.findMany()).map((s) => [s.name, s.id]));
   const day = 86_400_000;
   const now = Date.now();
-  const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  const slug = (t: string) =>
+    t
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 60);
 
   for (const c of COURSES) {
     const categoryId = cats.get(c.category);
@@ -357,7 +428,12 @@ export async function seedDemoLearning(prisma: PrismaClient): Promise<void> {
       },
     });
     await prisma.course.create({
-      data: { contentId: content.id, lessonCount: c.lessons.length, totalMinutes: total, sequential: true },
+      data: {
+        contentId: content.id,
+        lessonCount: c.lessons.length,
+        totalMinutes: total,
+        sequential: true,
+      },
     });
     for (const [i, l] of c.lessons.entries()) {
       await prisma.lesson.create({
@@ -372,7 +448,9 @@ export async function seedDemoLearning(prisma: PrismaClient): Promise<void> {
         },
       });
     }
-    const dIds = (c.disciplines ?? []).flatMap((n) => (disciplines.has(n) ? [disciplines.get(n)!] : []));
+    const dIds = (c.disciplines ?? []).flatMap((n) =>
+      disciplines.has(n) ? [disciplines.get(n)!] : [],
+    );
     if (dIds.length > 0) {
       await prisma.learningContentDiscipline.createMany({
         data: dIds.map((disciplineId) => ({ contentId: content.id, disciplineId })),
@@ -414,7 +492,9 @@ export async function seedDemoLearning(prisma: PrismaClient): Promise<void> {
         isDemo: true,
       },
     });
-    const dIds = (i.disciplines ?? []).flatMap((n) => (disciplines.has(n) ? [disciplines.get(n)!] : []));
+    const dIds = (i.disciplines ?? []).flatMap((n) =>
+      disciplines.has(n) ? [disciplines.get(n)!] : [],
+    );
     if (dIds.length > 0) {
       await prisma.learningContentDiscipline.createMany({
         data: dIds.map((disciplineId) => ({ contentId: content.id, disciplineId })),

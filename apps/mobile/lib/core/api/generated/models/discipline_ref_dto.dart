@@ -8,13 +8,11 @@ part 'discipline_ref_dto.g.dart';
 
 @JsonSerializable()
 class DisciplineRefDto {
-  const DisciplineRefDto({
-    required this.id,
-    required this.name,
-  });
-  
-  factory DisciplineRefDto.fromJson(Map<String, Object?> json) => _$DisciplineRefDtoFromJson(json);
-  
+  const DisciplineRefDto({required this.id, required this.name});
+
+  factory DisciplineRefDto.fromJson(Map<String, Object?> json) =>
+      _$DisciplineRefDtoFromJson(json);
+
   final String id;
   final String name;
 

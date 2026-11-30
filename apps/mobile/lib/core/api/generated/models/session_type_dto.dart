@@ -22,9 +22,10 @@ class SessionTypeDto {
     required this.disabledByStaff,
     this.description,
   });
-  
-  factory SessionTypeDto.fromJson(Map<String, Object?> json) => _$SessionTypeDtoFromJson(json);
-  
+
+  factory SessionTypeDto.fromJson(Map<String, Object?> json) =>
+      _$SessionTypeDtoFromJson(json);
+
   final String id;
   final String name;
   final String? description;

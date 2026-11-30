@@ -34,9 +34,10 @@ class AdminSellerDto {
     this.ratingAverage,
     this.suspendedReason,
   });
-  
-  factory AdminSellerDto.fromJson(Map<String, Object?> json) => _$AdminSellerDtoFromJson(json);
-  
+
+  factory AdminSellerDto.fromJson(Map<String, Object?> json) =>
+      _$AdminSellerDtoFromJson(json);
+
   /// The seller profile id.
   final String id;
   final String displayName;

@@ -8,12 +8,11 @@ part 'feature_mentor_dto.g.dart';
 
 @JsonSerializable()
 class FeatureMentorDto {
-  const FeatureMentorDto({
-    required this.featured,
-  });
-  
-  factory FeatureMentorDto.fromJson(Map<String, Object?> json) => _$FeatureMentorDtoFromJson(json);
-  
+  const FeatureMentorDto({required this.featured});
+
+  factory FeatureMentorDto.fromJson(Map<String, Object?> json) =>
+      _$FeatureMentorDtoFromJson(json);
+
   final bool featured;
 
   Map<String, Object?> toJson() => _$FeatureMentorDtoToJson(this);

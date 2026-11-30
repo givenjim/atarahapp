@@ -205,27 +205,9 @@ export class PaymentsService {
       }
     }
 
-    // One open payment per purchase: a second prompt on top of a live one would double-charge.
-    if (input.referenceId) {
-      const open = await this.prisma.payment.findFirst({
-        where: {
-          payerId: input.payerId,
-          purpose: input.purpose,
-          referenceId: input.referenceId,
-          status: { in: ['INITIATED', 'PENDING'] },
-          expiresAt: { gt: new Date() },
-        },
-        select: { id: true },
-      });
-      if (open) {
-        throw ApiException.conflict(
-          'A payment for this is already waiting for your confirmation.',
-          {
-            paymentId: open.id,
-          },
-        );
-      }
-    }
+    // One open payment per purchase: a second prompt on top of a live one would double-charge. Checked here for a quick
+    // answer and again under a lock inside the transaction below (two requests with different keys can race).
+    if (input.referenceId) await this.assertNoOpenPayment(this.prisma, input);
 
     const platformFeeMinor = input.payeeId ? (input.platformFeeMinor ?? 0) : input.amountMinor;
     if (platformFeeMinor < 0 || platformFeeMinor > input.amountMinor) {
@@ -234,6 +216,12 @@ export class PaymentsService {
     let payment: Payment;
     try {
       payment = await this.prisma.$transaction(async (tx) => {
+        if (input.referenceId) {
+          // Serialises concurrent starts for the same purchase (released when the transaction ends).
+          const lockKey = `pay:${input.payerId}:${input.purpose}:${input.referenceId}`;
+          await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${lockKey}, 0))`;
+          await this.assertNoOpenPayment(tx, input);
+        }
         const row = await tx.payment.create({
           data: {
             purpose: input.purpose,
@@ -305,6 +293,27 @@ export class PaymentsService {
       });
       throw new ApiException(ErrorCode.PAYMENT_ERROR, failureMessage(code), 502, {
         paymentId: payment.id,
+      });
+    }
+  }
+
+  private async assertNoOpenPayment(
+    db: TxClient | PrismaService,
+    input: Pick<InitiatePaymentInput, 'payerId' | 'purpose' | 'referenceId'>,
+  ): Promise<void> {
+    const open = await db.payment.findFirst({
+      where: {
+        payerId: input.payerId,
+        purpose: input.purpose,
+        referenceId: input.referenceId,
+        status: { in: ['INITIATED', 'PENDING'] },
+        expiresAt: { gt: new Date() },
+      },
+      select: { id: true },
+    });
+    if (open) {
+      throw ApiException.conflict('A payment for this is already waiting for your confirmation.', {
+        paymentId: open.id,
       });
     }
   }

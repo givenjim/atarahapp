@@ -14,11 +14,14 @@ class PostApiV1AdminMarketplaceSellersIdReinstateResponse {
     required this.data,
     this.meta,
   });
-  
-  factory PostApiV1AdminMarketplaceSellersIdReinstateResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminMarketplaceSellersIdReinstateResponseFromJson(json);
-  
+
+  factory PostApiV1AdminMarketplaceSellersIdReinstateResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1AdminMarketplaceSellersIdReinstateResponseFromJson(json);
+
   final AdminSellerDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1AdminMarketplaceSellersIdReinstateResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1AdminMarketplaceSellersIdReinstateResponseToJson(this);
 }

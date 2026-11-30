@@ -285,7 +285,6 @@ The brand guard (`pnpm check:brand`) fails on the retired working name anywhere 
 - **Audits:** `scripts/check-api-coverage.ts`, `scripts/check-rate-limits.ts` (in `apps/backend`), `scripts/check-auth-config.mjs`, `scripts/check-rls.mjs`: commands in TESTING.md.
 - **Parallel work:** `apps/backend/scripts/with-lock.sh int|gen <command>` serialises integration test runs (they reset the one local database) and API client generation across people or agents working at once.
 
-
 ## 13. Payments sandbox (P2-M1)
 
 M-Pesa is off until it is configured and switched on. To run a real sandbox payment (needs Safaricom Daraja sandbox credentials from https://developer.safaricom.co.ke; none are in the repository, so this walkthrough has **not been run**):
@@ -297,3 +296,10 @@ M-Pesa is off until it is configured and switched on. To run a real sandbox paym
 5. Look at the result in the console under Payments: the event history shows the prompt, the callback, the status query that confirmed it, and the ledger row.
 
 Tests never call Safaricom: the integration suite (`test/payments.int-spec.ts`) runs the real Daraja adapter against a mocked Safaricom. `ATARAH_MPESA_ENV=production` is refused unless `ATARAH_ENV=production`.
+
+## 14. Phase 2 journeys and gate checks (P2-M8)
+
+- **Backend journeys (run):** `apps/backend/test/phase2-journeys.int-spec.ts` runs the six Phase 2 journeys at HTTP level with a fake Daraja server and time travel (`MembershipClock`, booking times), and asserts after each that the ledger reconciles (`FinanceService.integrity()`). `test/finance.int-spec.ts` covers finance permissions, exports, the failed queue and reconciliation.
+- **Mobile journeys (NOT RUN):** `apps/mobile/integration_test/journey_phase2_test.dart` opens each Phase 2 screen from the real router; it needs an emulator.
+- **Gate commands:** `node scripts/check-rls.mjs`, `cd apps/backend && npx ts-node --transpile-only scripts/check-rate-limits.ts`, `... scripts/check-api-coverage.ts --final`, `node scripts/check-colors.mjs`, `node scripts/check-brand.mjs`, `npx prettier --check . --ignore-path .prettierignore`.
+- **Running behind a proxy:** set `ATARAH_TRUST_PROXY` to the number of proxies in front of the API (1 on Render), otherwise rate limits share one bucket.

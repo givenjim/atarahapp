@@ -1,3 +1,4 @@
+import { QUEUE_NAMES } from '../src/queues/queues.constants';
 import { type INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { AnalyticsJobsModule } from '../src/analytics/analytics-jobs.module';
@@ -376,14 +377,7 @@ describe('Analytics and admin operations (integration)', () => {
       const admin = await staff('PLATFORM_ADMIN');
       const mod = await staff('MODERATOR');
       const counts = (await as(admin.token).get('/admin/jobs').expect(200)).body.data;
-      expect(counts.map((c: { queue: string }) => c.queue).sort()).toEqual([
-        'analytics',
-        'maintenance',
-        'media',
-        'notifications',
-        'payments',
-        'system',
-      ]);
+      expect(counts.map((c: { queue: string }) => c.queue).sort()).toEqual([...QUEUE_NAMES].sort());
       expect(counts[0]).toEqual(
         expect.objectContaining({ waiting: expect.any(Number), failed: expect.any(Number) }),
       );

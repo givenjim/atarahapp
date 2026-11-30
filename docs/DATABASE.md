@@ -146,19 +146,18 @@ Migrations `20261102110000_analytics_events` and `20261102120000_phase1_hardenin
 
 **Data lifecycle (what is kept, for how long, and what removes it)**
 
-| Data                                   | Rule                                                                                                                                                                                                                             |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Posts, comments, projects, media       | Soft delete (`deletedAt`); every read path filters it. A member's own post can be deleted by them; moderators hide or remove (status), never edit.                                                                                |
-| Moderation actions, audit log          | Append-only (database trigger rejects UPDATE and DELETE). Kept; the audit trail keeps only non-personal identifiers after an account purge.                                                                                       |
-| Notifications                          | Deleted after 180 days (daily job).                                                                                                                                                                                              |
-| Analytics events                       | 400 days, dropped a whole month at a time; the daily roll-up stays.                                                                                                                                                              |
-| External link checks                   | 90 days (weekly link-health job trims them).                                                                                                                                                                                      |
-| Opportunity trackings, learning progress | Removed with the member or the listing (cascade).                                                                                                                                                                                |
-| Account deletion                       | Immediately: account `DEACTIVATED`, profile hidden, sessions revoked. Within 30 days the member can restore it. After 30 days the daily purge job removes personal data, media and private records and the Supabase Auth user; community posts and comments remain as "Deleted member". |
-| Sessions                               | Supabase Auth owns them; revoked on suspension, password change and deletion.                                                                                                                                                    |
+| Data                                     | Rule                                                                                                                                                                                                                                                                                    |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Posts, comments, projects, media         | Soft delete (`deletedAt`); every read path filters it. A member's own post can be deleted by them; moderators hide or remove (status), never edit.                                                                                                                                      |
+| Moderation actions, audit log            | Append-only (database trigger rejects UPDATE and DELETE). Kept; the audit trail keeps only non-personal identifiers after an account purge.                                                                                                                                             |
+| Notifications                            | Deleted after 180 days (daily job).                                                                                                                                                                                                                                                     |
+| Analytics events                         | 400 days, dropped a whole month at a time; the daily roll-up stays.                                                                                                                                                                                                                     |
+| External link checks                     | 90 days (weekly link-health job trims them).                                                                                                                                                                                                                                            |
+| Opportunity trackings, learning progress | Removed with the member or the listing (cascade).                                                                                                                                                                                                                                       |
+| Account deletion                         | Immediately: account `DEACTIVATED`, profile hidden, sessions revoked. Within 30 days the member can restore it. After 30 days the daily purge job removes personal data, media and private records and the Supabase Auth user; community posts and comments remain as "Deleted member". |
+| Sessions                                 | Supabase Auth owns them; revoked on suspension, password change and deletion.                                                                                                                                                                                                           |
 
 Backups: `scripts/db-backup.sh` and `scripts/db-restore.sh` (local `pg_dump` and `pg_restore` of the public and auth schemas through the Supabase Postgres container; uploaded files live in Storage and are not in the dump). `scripts/db-backup-test.sh` proves a dump restores into a scratch database with identical row counts. Production backups use Supabase point-in-time recovery (P3-M8).
-
 
 ## Payments (P2-M1)
 
@@ -171,3 +170,7 @@ Migration `20261120010000_payments_foundation`: enums `PaymentProviderKey`, `Pay
 - `payouts`: table only (payouts are not automated in Phase 2).
 
 Account deletion re-points `payments.payerId` to the "Deleted member" placeholder so financial records survive (DEC-104).
+
+## P2-M8 (no new tables)
+
+P2-M8 adds no tables and no migration. It adds three permissions to the seed (`finance.view`, `finance.export`, `finance.reconcile`; run `pnpm db:seed` on an existing database) and ten Phase 2 events to the analytics catalogue (stored in the existing `analytics_events` partitions and rolled up into `analytics_daily_counts`). The reconciliation report is computed per request and is not stored. Migrations were applied to an empty local database in timestamp order (`20261102120000` onward through `20261120010000` to `20261120070000`) and `check-rls` passed on that database.

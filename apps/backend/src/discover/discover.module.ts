@@ -12,7 +12,14 @@ import { SearchService } from './search.service';
 
 /** Home, finding creatives, and search. */
 @Module({
-  imports: [MediaModule, CreativeModule, ContentModule, OpportunitiesModule, MarketplaceModule, LearningModule],
+  imports: [
+    MediaModule,
+    CreativeModule,
+    ContentModule,
+    OpportunitiesModule,
+    MarketplaceModule,
+    LearningModule,
+  ],
   controllers: [DiscoverController],
   providers: [HomeService, CreativesDiscoveryService, SearchService],
   exports: [CreativesDiscoveryService],

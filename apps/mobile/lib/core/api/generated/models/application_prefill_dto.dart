@@ -20,9 +20,10 @@ class ApplicationPrefillDto {
     required this.timeZone,
     required this.profileReady,
   });
-  
-  factory ApplicationPrefillDto.fromJson(Map<String, Object?> json) => _$ApplicationPrefillDtoFromJson(json);
-  
+
+  factory ApplicationPrefillDto.fromJson(Map<String, Object?> json) =>
+      _$ApplicationPrefillDtoFromJson(json);
+
   final String headline;
   final num yearsExperience;
   final List<String> expertiseTags;

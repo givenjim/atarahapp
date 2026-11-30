@@ -306,7 +306,7 @@ void main() {
         }
 
         await check('Marketplace', '/marketplace');
-        await check('Mentorship', '/soon/p2');
+        await check('Mentorship', '/mentorship');
         await check('Creative economy', '/soon/p3');
         await check('Skill Labs', '/learning');
         await check('Articles', '/articles');

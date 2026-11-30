@@ -10,13 +10,11 @@ part 'post_api_v1_payments_response.g.dart';
 
 @JsonSerializable()
 class PostApiV1PaymentsResponse {
-  const PostApiV1PaymentsResponse({
-    required this.data,
-    this.meta,
-  });
-  
-  factory PostApiV1PaymentsResponse.fromJson(Map<String, Object?> json) => _$PostApiV1PaymentsResponseFromJson(json);
-  
+  const PostApiV1PaymentsResponse({required this.data, this.meta});
+
+  factory PostApiV1PaymentsResponse.fromJson(Map<String, Object?> json) =>
+      _$PostApiV1PaymentsResponseFromJson(json);
+
   final PaymentDto data;
   final dynamic meta;
 

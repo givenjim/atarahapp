@@ -14,11 +14,14 @@ class GetApiV1AdminMentorSessionTypesResponse {
     required this.data,
     this.meta,
   });
-  
-  factory GetApiV1AdminMentorSessionTypesResponse.fromJson(Map<String, Object?> json) => _$GetApiV1AdminMentorSessionTypesResponseFromJson(json);
-  
+
+  factory GetApiV1AdminMentorSessionTypesResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$GetApiV1AdminMentorSessionTypesResponseFromJson(json);
+
   final List<AdminSessionTypeDto> data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$GetApiV1AdminMentorSessionTypesResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$GetApiV1AdminMentorSessionTypesResponseToJson(this);
 }

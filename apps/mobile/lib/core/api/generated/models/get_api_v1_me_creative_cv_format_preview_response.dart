@@ -14,11 +14,14 @@ class GetApiV1MeCreativeCvFormatPreviewResponse {
     required this.data,
     this.meta,
   });
-  
-  factory GetApiV1MeCreativeCvFormatPreviewResponse.fromJson(Map<String, Object?> json) => _$GetApiV1MeCreativeCvFormatPreviewResponseFromJson(json);
-  
+
+  factory GetApiV1MeCreativeCvFormatPreviewResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$GetApiV1MeCreativeCvFormatPreviewResponseFromJson(json);
+
   final CvPreviewDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$GetApiV1MeCreativeCvFormatPreviewResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$GetApiV1MeCreativeCvFormatPreviewResponseToJson(this);
 }

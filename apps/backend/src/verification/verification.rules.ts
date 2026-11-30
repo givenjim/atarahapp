@@ -11,7 +11,11 @@ import {
  */
 
 /** Statuses a member can still change evidence in. */
-export const OPEN_STATUSES: readonly VerificationStatus[] = ['NOT_SUBMITTED', 'SUBMITTED', 'UNDER_REVIEW'];
+export const OPEN_STATUSES: readonly VerificationStatus[] = [
+  'NOT_SUBMITTED',
+  'SUBMITTED',
+  'UNDER_REVIEW',
+];
 /** Statuses that count as in front of a reviewer. */
 export const REVIEW_STATUSES: readonly VerificationStatus[] = ['SUBMITTED', 'UNDER_REVIEW'];
 /** Case types a member can apply for today. The others are decided by staff through the same case model. */
@@ -29,7 +33,9 @@ export type CaseAction =
   | 'EXPIRE';
 
 /** The allowed moves of the state machine: action, from status, to status. */
-export const TRANSITIONS: Readonly<Record<CaseAction, { from: readonly VerificationStatus[]; to: VerificationStatus }>> = {
+export const TRANSITIONS: Readonly<
+  Record<CaseAction, { from: readonly VerificationStatus[]; to: VerificationStatus }>
+> = {
   SUBMIT: { from: ['NOT_SUBMITTED'], to: 'SUBMITTED' },
   // A reviewer asked for more; the applicant answers and the case goes back in front of the same reviewer.
   RESUBMIT: { from: ['UNDER_REVIEW'], to: 'UNDER_REVIEW' },
@@ -108,7 +114,8 @@ export function newReferenceToken(): { token: string; hash: string } {
   const token = randomBytes(32).toString('base64url');
   return { token, hash: hashToken(token) };
 }
-export const hashToken = (token: string): string => createHash('sha256').update(token).digest('hex');
+export const hashToken = (token: string): string =>
+  createHash('sha256').update(token).digest('hex');
 
 /** `ab***@gmail.com`: enough for the applicant to recognise their referee, not enough to harvest. */
 export function maskEmail(email: string): string {

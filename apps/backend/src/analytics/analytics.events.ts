@@ -9,6 +9,13 @@ import { z } from 'zod';
 const id = z.uuid();
 const oppType = z.enum(Object.values(OpportunityType) as [string, ...string[]]);
 const cvFormat = z.enum(['CV', 'BIO', 'EPK', 'DECK']);
+const verificationType = z.enum([
+  'CREATIVE_IDENTITY',
+  'SKILL',
+  'SELLER',
+  'OPPORTUNITY_PROVIDER',
+  'MENTOR',
+]);
 
 export const EVENT_SCHEMAS = {
   registration: z.object({ method: z.enum(['email', 'phone', 'unknown']) }).strict(),
@@ -49,6 +56,23 @@ export const EVENT_SCHEMAS = {
   cv_downloaded: z.object({ format: cvFormat }).strict(),
   cv_shared: z.object({ format: cvFormat }).strict(),
   cv_viewed: z.object({ format: cvFormat }).strict(),
+  // Phase 2 economy and trust (P2-M8): enums and coarse buckets only; no amounts, names, references or free text.
+  /** A Pro membership began. `source` PAID is a conversion. */
+  pro_started: z
+    .object({ source: z.enum(['PAID', 'SCHOLARSHIP', 'ADMIN_GRANT', 'PARTNER']) })
+    .strict(),
+  pro_renewed: z.object({}).strict(),
+  /** Pro ended: it ran out, was refunded or was revoked by staff. */
+  pro_churned: z.object({ reason: z.enum(['expired', 'refunded', 'revoked']) }).strict(),
+  scholarship_granted: z.object({}).strict(),
+  booking_created: z.object({}).strict(),
+  booking_completed: z.object({}).strict(),
+  booking_cancelled: z.object({ by: z.enum(['mentee', 'mentor', 'staff', 'system']) }).strict(),
+  listing_enquiry_created: z.object({}).strict(),
+  verification_submitted: z.object({ type: verificationType }).strict(),
+  verification_decided: z
+    .object({ type: verificationType, outcome: z.enum(['approved', 'rejected']) })
+    .strict(),
 } as const;
 
 export type AnalyticsEventName = keyof typeof EVENT_SCHEMAS;

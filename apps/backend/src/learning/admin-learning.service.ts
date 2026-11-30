@@ -232,7 +232,10 @@ export class AdminLearningService {
     );
     const videos = new Map(
       (videoIds.length
-        ? await this.prisma.mediaAsset.findMany({ where: { id: { in: videoIds } }, select: { id: true, status: true } })
+        ? await this.prisma.mediaAsset.findMany({
+            where: { id: { in: videoIds } },
+            select: { id: true, status: true },
+          })
         : []
       ).map((v) => [v.id, v.status]),
     );

@@ -51,9 +51,10 @@ class ListingDto {
     this.rejectionReason,
     this.openEnquiryId,
   });
-  
-  factory ListingDto.fromJson(Map<String, Object?> json) => _$ListingDtoFromJson(json);
-  
+
+  factory ListingDto.fromJson(Map<String, Object?> json) =>
+      _$ListingDtoFromJson(json);
+
   final String id;
   final ListingType type;
   final String title;

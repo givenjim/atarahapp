@@ -8,13 +8,11 @@ part 'refund_payment_dto.g.dart';
 
 @JsonSerializable()
 class RefundPaymentDto {
-  const RefundPaymentDto({
-    required this.reason,
-    this.amountMinor,
-  });
-  
-  factory RefundPaymentDto.fromJson(Map<String, Object?> json) => _$RefundPaymentDtoFromJson(json);
-  
+  const RefundPaymentDto({required this.reason, this.amountMinor});
+
+  factory RefundPaymentDto.fromJson(Map<String, Object?> json) =>
+      _$RefundPaymentDtoFromJson(json);
+
   /// Minor units. Omit to refund everything still refundable.
   final num? amountMinor;
 

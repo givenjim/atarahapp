@@ -8,6 +8,7 @@ import '../../core/design_system/design_system.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/networking/failures.dart';
 import '../../core/routing/routes.dart';
+import '../membership/pro_premium_gate.dart';
 import '../onboarding/onboarding_providers.dart' show avatarImageProvider;
 import 'learning_providers.dart';
 
@@ -292,23 +293,19 @@ Future<void> toggleLabSave(
   }
 }
 
-/// The lock screen for premium content: the shared gate, with Skill Labs wording. The price comes from the
-/// membership settings once those are readable; until then the button just says "See Pro".
+/// The lock screen for premium content: the shared Pro gate (`st_premium`) with Skill Labs wording. The price comes from
+/// the server's plan setting and the buttons open the membership and scholarship screens.
 class LabPremiumGate extends StatelessWidget {
-  const LabPremiumGate({super.key, this.priceLabel = ''});
-
-  final String priceLabel;
+  const LabPremiumGate({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return AtPremiumGate(
+    return ProPremiumGate(
       feature: l10n.lnPremiumFeature,
       whatItDoes: l10n.lnPremiumWhat,
       whyItMatters: l10n.lnPremiumWhy,
       howToGet: l10n.lnPremiumHow,
-      priceLabel: priceLabel,
-      onSeePro: () => context.push(Routes.soonPath('p2', name: 'Atarah Pro')),
     );
   }
 }

@@ -14,11 +14,14 @@ class PostApiV1AdminMentorApplicationsIdRejectResponse {
     required this.data,
     this.meta,
   });
-  
-  factory PostApiV1AdminMentorApplicationsIdRejectResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminMentorApplicationsIdRejectResponseFromJson(json);
-  
+
+  factory PostApiV1AdminMentorApplicationsIdRejectResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1AdminMentorApplicationsIdRejectResponseFromJson(json);
+
   final AdminApplicationDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1AdminMentorApplicationsIdRejectResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1AdminMentorApplicationsIdRejectResponseToJson(this);
 }

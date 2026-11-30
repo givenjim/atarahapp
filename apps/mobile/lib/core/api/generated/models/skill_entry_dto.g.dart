@@ -12,6 +12,9 @@ SkillEntryDto _$SkillEntryDtoFromJson(Map<String, dynamic> json) =>
       slug: json['slug'] as String,
       name: json['name'] as String,
       source: SkillEntryDtoSource.fromJson(json['source'] as String),
+      verificationStatus: SkillEntryDtoVerificationStatus.fromJson(
+        json['verificationStatus'] as String,
+      ),
       projectCount: json['projectCount'] as num,
       level: json['level'] == null
           ? null
@@ -25,5 +28,6 @@ Map<String, dynamic> _$SkillEntryDtoToJson(SkillEntryDto instance) =>
       'name': instance.name,
       'level': instance.level,
       'source': instance.source,
+      'verificationStatus': instance.verificationStatus,
       'projectCount': instance.projectCount,
     };

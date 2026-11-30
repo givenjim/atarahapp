@@ -214,14 +214,52 @@ export class ProfileService {
       skills: p.skills.length,
       verifiedSkills: p.skills.filter((s) => s.source === 'VERIFIED').length,
       // Courses from Skill Labs (P1-M10): enrolled counts every enrolment, completed those with a certificate.
-      completedCourses: await this.prisma.enrolment.count({ where: { userId: p.userId, completedAt: { not: null } } }),
+      completedCourses: await this.prisma.enrolment.count({
+        where: { userId: p.userId, completedAt: { not: null } },
+      }),
       enrolledCourses: await this.prisma.enrolment.count({ where: { userId: p.userId } }),
       acceptedConnections: await this.connections.countAccepted(p.userId),
       services: await this.prisma.profileService.count({ where: { profileId: p.id } }),
       experiences: facts.experienceCount,
       achievements: await this.prisma.achievement.count({ where: { profileId: p.id } }),
-      verifiedIdentity: false, // verification arrives in P2-M6
+      verifiedIdentity: (await this.activeBadges(p.userId, p.id)).identity,
     };
+  }
+
+  /** Active verification badges (P2-M6): the identity badge and the skills this creative is verified in. */
+  async activeBadges(userId: string, profileId: string) {
+    const now = new Date();
+    const badges = await this.prisma.verificationBadge.findMany({
+      where: {
+        userId,
+        subjectType: { in: ['CREATIVE_IDENTITY', 'SKILL'] },
+        endedAt: null,
+        OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
+      },
+      select: { subjectType: true, subjectId: true },
+    });
+    return {
+      identity: badges.some(
+        (b) => b.subjectType === 'CREATIVE_IDENTITY' && b.subjectId === profileId,
+      ),
+      skillIds: badges.filter((b) => b.subjectType === 'SKILL').map((b) => b.subjectId),
+    };
+  }
+
+  /** The trust pills of the Passport, written only from real badges. */
+  private async trustPills(userId: string, profileId: string): Promise<string[]> {
+    const { identity, skillIds } = await this.activeBadges(userId, profileId);
+    const skills = skillIds.length
+      ? await this.prisma.skill.findMany({
+          where: { id: { in: skillIds } },
+          select: { name: true },
+          orderBy: { name: 'asc' },
+        })
+      : [];
+    return [
+      ...(identity ? ['Identity verified'] : []),
+      ...skills.map((s) => `Skill verified: ${s.name}`),
+    ];
   }
 
   async growth(userId: string) {
@@ -249,7 +287,7 @@ export class ProfileService {
         null,
       location: this.locationOf(p),
       memberSince: p.user.createdAt,
-      trust: [] as string[], // trust pills appear only when real verification exists (P2-M6)
+      trust: await this.trustPills(p.userId, p.id),
       growth: computeGrowth(await this.growthFacts(p)),
       completion,
       sections: this.sectionList(p),
@@ -328,6 +366,7 @@ export class ProfileService {
       displayName: p.displayName,
       avatarUrl: await this.media.imageUrl(p.avatarMediaId, 600),
       headline: p.headline,
+      verified: (await this.activeBadges(p.userId, p.id)).identity,
       discipline: p.primaryDiscipline,
       specialisations: p.specialisations.map((s) => item(s.specialisation)).sort(byName),
       openToCommissions: p.openToCommissions,

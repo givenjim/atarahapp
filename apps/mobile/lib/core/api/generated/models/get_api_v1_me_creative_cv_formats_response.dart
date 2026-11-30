@@ -10,15 +10,15 @@ part 'get_api_v1_me_creative_cv_formats_response.g.dart';
 
 @JsonSerializable()
 class GetApiV1MeCreativeCvFormatsResponse {
-  const GetApiV1MeCreativeCvFormatsResponse({
-    required this.data,
-    this.meta,
-  });
-  
-  factory GetApiV1MeCreativeCvFormatsResponse.fromJson(Map<String, Object?> json) => _$GetApiV1MeCreativeCvFormatsResponseFromJson(json);
-  
+  const GetApiV1MeCreativeCvFormatsResponse({required this.data, this.meta});
+
+  factory GetApiV1MeCreativeCvFormatsResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$GetApiV1MeCreativeCvFormatsResponseFromJson(json);
+
   final List<CvFormatInfoDto> data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$GetApiV1MeCreativeCvFormatsResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$GetApiV1MeCreativeCvFormatsResponseToJson(this);
 }

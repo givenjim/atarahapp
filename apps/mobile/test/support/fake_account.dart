@@ -353,6 +353,19 @@ class FakeAccountRepository implements AccountRepository {
     status: null,
     currentPeriodEnd: null,
     proPriceLabel: 'KES 1,200/month',
+    priceMinor: 120000,
+    currency: 'KES',
+    canUpgrade: true,
+    canRenew: false,
+    canCancel: false,
+    canResume: false,
+    willRenew: false,
+    inGrace: false,
+    scholarship: ScholarshipStateDto(
+      status: ScholarshipStateDtoStatus.none,
+      canApply: true,
+      criteria: 'Free Pro for a limited time may be offered to students.',
+    ),
     comparison: [
       PlanRowDto(
         label: 'Creative Passport and portfolio',

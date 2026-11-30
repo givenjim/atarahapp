@@ -3,12 +3,7 @@ import { DataTable, Pagination } from '@/components/ui/data-table';
 import { errorOf } from '@/lib/api';
 import { can, currentAdmin } from '@/lib/admin';
 import { listApplications } from '@/lib/mentorship-api';
-import {
-  APPLICATION_STATUSES,
-  formatMoney,
-  statusTone,
-  titleCase,
-} from '@/lib/mentorship';
+import { APPLICATION_STATUSES, formatMoney, statusTone, titleCase } from '@/lib/mentorship';
 import { ApplicationActions } from './mentorship-actions-ui';
 
 export const metadata = { title: 'Mentor applications' };

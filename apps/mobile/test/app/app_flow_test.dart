@@ -311,7 +311,9 @@ void main() {
         addTearDown(t.view.resetPhysicalSize);
         addTearDown(t.view.resetDevicePixelRatio);
         await t.pumpWidget(app(repo));
-        router().go('/soon/p2?name=Booking'); // arrives before the session check completed
+        router().go(
+          '/soon/p2?name=Booking',
+        ); // arrives before the session check completed
         await t.pumpAndSettle();
         expect(router().state.uri.path, '/soon/p2');
         expect(find.text('Soon · P2'), findsOneWidget);

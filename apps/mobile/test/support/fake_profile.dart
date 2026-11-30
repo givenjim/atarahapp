@@ -162,6 +162,7 @@ PublicProfileDto publicProfile({
   displayName: name,
   avatarUrl: null,
   headline: 'Photographer',
+  verified: false,
   discipline: const DisciplineLite(
     id: 'd-2',
     name: 'Photography',

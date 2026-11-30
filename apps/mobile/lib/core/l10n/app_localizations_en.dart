@@ -5763,4 +5763,244 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mkNoNote => 'No message yet.';
+
+  @override
+  String get vfTitle => 'Verified Creative';
+
+  @override
+  String get vfSkillTitle => 'Verify a skill';
+
+  @override
+  String get vfIntro =>
+      'Verification confirms your identity and that a skill is backed by real work. It\'s a trust signal for clients, funders and mentors — not a guarantee of quality.';
+
+  @override
+  String vfSkillIntro(String skill) {
+    return 'Show the work behind $skill. A reviewer checks it and adds a verified badge to the skill.';
+  }
+
+  @override
+  String get vfRequiredTitle => 'What\'s required';
+
+  @override
+  String get vfRequirementMet => 'Done';
+
+  @override
+  String get vfRequirementOpen => 'Still needed';
+
+  @override
+  String get vfNextTitle => 'Next';
+
+  @override
+  String get vfNextDraft =>
+      'Add everything required, then submit. We\'ll notify you either way.';
+
+  @override
+  String vfNextReview(int days) {
+    return 'A reviewer will look at your application within $days working days. We\'ll notify you either way.';
+  }
+
+  @override
+  String get vfStepSubmitted => 'Application submitted';
+
+  @override
+  String get vfStepReview => 'Under review';
+
+  @override
+  String get vfStepDecision => 'Decision';
+
+  @override
+  String get vfStepVerified => 'Verified';
+
+  @override
+  String get vfStepNotApproved => 'Not approved';
+
+  @override
+  String get vfStepRevoked => 'Revoked';
+
+  @override
+  String get vfStepExpired => 'Expired';
+
+  @override
+  String get vfStatusNotSubmitted => 'Not started';
+
+  @override
+  String get vfStatusSubmitted => 'Submitted';
+
+  @override
+  String get vfStatusUnderReview => 'Under review';
+
+  @override
+  String get vfStatusVerified => 'Verified';
+
+  @override
+  String get vfStatusRejected => 'Not approved';
+
+  @override
+  String get vfStatusExpired => 'Expired';
+
+  @override
+  String get vfStatusRevoked => 'Revoked';
+
+  @override
+  String get vfStart => 'Start application';
+
+  @override
+  String get vfSubmit => 'Submit for review';
+
+  @override
+  String get vfSubmitMore => 'Send what I added';
+
+  @override
+  String get vfApplyAgain => 'Apply again';
+
+  @override
+  String get vfSubmitted =>
+      'Submitted. We\'ll notify you when there\'s a decision.';
+
+  @override
+  String get vfMoreInfoTitle => 'A reviewer needs more from you';
+
+  @override
+  String get vfFeedbackTitle => 'Reviewer feedback';
+
+  @override
+  String vfValidUntil(String date) {
+    return 'Verified until $date';
+  }
+
+  @override
+  String get vfProTitle => 'Verified Creative is part of Atarah Pro';
+
+  @override
+  String get vfSkillProTitle => 'Skill verification is part of Atarah Pro';
+
+  @override
+  String get vfProWhat =>
+      'A reviewer checks your identity and your work, then adds a verified tick to your profile.';
+
+  @override
+  String get vfProWhy =>
+      'Clients, funders and mentors trust verified creatives faster.';
+
+  @override
+  String get vfProHow => 'Upgrade to Atarah Pro, or apply for a scholarship.';
+
+  @override
+  String get vfSeePro => 'See Atarah Pro';
+
+  @override
+  String get vfAddId => 'Add your ID';
+
+  @override
+  String get vfIdHint =>
+      'Photograph the front of your ID. It\'s stored privately, only a reviewer sees it, and it is deleted after the decision.';
+
+  @override
+  String get vfTakePhoto => 'Take a photo';
+
+  @override
+  String get vfChooseFile => 'Choose a file';
+
+  @override
+  String get vfAddProjects => 'Choose projects';
+
+  @override
+  String get vfProjectsBody =>
+      'Pick work that shows what you did. Each project needs your role filled in.';
+
+  @override
+  String get vfProjectsEmpty =>
+      'You have no projects yet. Add one to your portfolio first.';
+
+  @override
+  String get vfProjectNoRole => 'Add your role to this project first';
+
+  @override
+  String get vfProjectNoSkill => 'This project doesn\'t list the skill';
+
+  @override
+  String get vfAddReference => 'Add a reference';
+
+  @override
+  String get vfRefHint =>
+      'We email them one short question. They never see your private details.';
+
+  @override
+  String get vfRefName => 'Their name';
+
+  @override
+  String get vfRefEmail => 'Their email';
+
+  @override
+  String get vfRefRelationship => 'How do you know them?';
+
+  @override
+  String get vfRefRelationshipHint => 'For example Client or Collaborator';
+
+  @override
+  String get vfRefWaiting => 'Waiting for a reply';
+
+  @override
+  String get vfRefConfirmed => 'Confirmed';
+
+  @override
+  String get vfRefDeclined => 'Declined';
+
+  @override
+  String get vfRefExpired => 'Link expired';
+
+  @override
+  String get vfRefResend => 'Send a reminder';
+
+  @override
+  String get vfRefResent => 'Reminder sent.';
+
+  @override
+  String get vfAddLink => 'Add a link';
+
+  @override
+  String get vfLinkField => 'Link starting with https://';
+
+  @override
+  String get vfAddCertificate => 'Add a certificate';
+
+  @override
+  String get vfFilePrivate => 'File, kept private';
+
+  @override
+  String get vfFileChecking => 'Checking the file';
+
+  @override
+  String get vfFileRejected => 'This file could not be used';
+
+  @override
+  String get vfFileDeleted => 'Deleted after the decision';
+
+  @override
+  String get vfUploading => 'Uploading';
+
+  @override
+  String get vfRemove => 'Remove';
+
+  @override
+  String get vfSave => 'Add';
+
+  @override
+  String get vfEvidenceTitle => 'Your evidence';
+
+  @override
+  String get vfEvidenceEmpty => 'Nothing added yet.';
+
+  @override
+  String get vfNeedProfile => 'Create your creative profile first.';
+
+  @override
+  String get vfSkillPillUnderReview => 'Under review';
+
+  @override
+  String get vfBack => 'Back';
+
+  @override
+  String get vfGetVerified => 'Get verified';
 }

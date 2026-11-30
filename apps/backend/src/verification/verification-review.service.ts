@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Prisma, type VerificationStatus, type VerificationSubjectType } from '@prisma/client';
 import sharp from 'sharp';
+import { AnalyticsService } from '../analytics/analytics.service';
 import { AuditService } from '../audit/audit.service';
 import { ApiException } from '../common/api.exception';
 import { pageMeta, toSkipTake } from '../common/pagination';
@@ -13,6 +14,7 @@ import {
   type AdminCaseDetailDto,
   type AdminCaseQueryDto,
   type AdminCaseRowDto,
+  type AdminSlaDto,
   type AdminSummaryDto,
   type EvidenceAccessDto,
 } from './verification.dto';
@@ -79,6 +81,7 @@ export class VerificationReviewService {
     private readonly storage: StorageService,
     private readonly settings: PlatformSettingsService,
     private readonly notifications: NotificationsService,
+    private readonly analytics: AnalyticsService,
   ) {}
 
   // ---- queue ------------------------------------------------------------------------------------------------------
@@ -136,6 +139,64 @@ export class VerificationReviewService {
     return { slaWorkingDays: await this.sla(), byType, expiringSoon };
   }
 
+  /**
+   * SLA tracking for the centre (P2-M8): per subject type, open cases by age and overdue, plus decisions made in the
+   * last 7 and 30 days and the median time from submission to decision. Counts only, no applicant data.
+   */
+  async slaReport(now = new Date()): Promise<AdminSlaDto> {
+    const open = await this.prisma.verificationCase.findMany({
+      where: { status: { in: [...REVIEW_STATUSES] } },
+      select: { subjectType: true, submittedAt: true, slaDueAt: true },
+    });
+    const since30 = new Date(now.getTime() - 30 * 24 * HOUR_MS);
+    const decisions = await this.prisma.$queryRaw<
+      Array<{
+        subjectType: VerificationSubjectType;
+        action: string;
+        decidedAt: Date;
+        hours: number | null;
+      }>
+    >(Prisma.sql`
+      SELECT c."subjectType", e."action", e."createdAt" AS "decidedAt",
+             EXTRACT(EPOCH FROM (e."createdAt" - c."submittedAt")) / 3600.0 AS hours
+      FROM verification_case_events e JOIN verification_cases c ON c.id = e."caseId"
+      WHERE e."action" IN ('APPROVED', 'REJECTED') AND e."createdAt" >= ${since30}`);
+    const median = (xs: number[]): number | null => {
+      if (xs.length === 0) return null;
+      const s = [...xs].sort((a, b) => a - b);
+      const mid = Math.floor(s.length / 2);
+      return Math.round((s.length % 2 ? s[mid]! : (s[mid - 1]! + s[mid]!) / 2) * 10) / 10;
+    };
+    const since7 = now.getTime() - 7 * 24 * HOUR_MS;
+    const byType = SUBJECT_ORDER.map((subjectType) => {
+      const mine = open.filter((c) => c.subjectType === subjectType);
+      const age = (c: { submittedAt: Date | null }) =>
+        c.submittedAt ? (now.getTime() - c.submittedAt.getTime()) / HOUR_MS : 0;
+      const done = decisions.filter((d) => d.subjectType === subjectType);
+      return {
+        subjectType,
+        open: mine.length,
+        overdue: mine.filter((c) => c.slaDueAt && c.slaDueAt < now).length,
+        ageUnder24h: mine.filter((c) => age(c) < 24).length,
+        age1to3d: mine.filter((c) => age(c) >= 24 && age(c) < 72).length,
+        ageOver3d: mine.filter((c) => age(c) >= 72).length,
+        approved30d: done.filter((d) => d.action === 'APPROVED').length,
+        rejected30d: done.filter((d) => d.action === 'REJECTED').length,
+        decided7d: done.filter((d) => new Date(d.decidedAt).getTime() >= since7).length,
+        medianHoursToDecision30d: median(
+          done.flatMap((d) => (d.hours === null ? [] : [Number(d.hours)])),
+        ),
+      };
+    });
+    return {
+      slaWorkingDays: await this.sla(),
+      byType,
+      totalOpen: byType.reduce((a, t) => a + t.open, 0),
+      totalOverdue: byType.reduce((a, t) => a + t.overdue, 0),
+      totalDecided30d: byType.reduce((a, t) => a + t.approved30d + t.rejected30d, 0),
+    };
+  }
+
   async detail(actor: Actor, caseId: string): Promise<AdminCaseDetailDto> {
     const c = await this.load(caseId);
     const now = new Date();
@@ -145,7 +206,10 @@ export class VerificationReviewService {
         where: { subjectType: c.subjectType, isActive: true },
         orderBy: { sortOrder: 'asc' },
       }),
-      this.prisma.verificationCaseEvent.findMany({ where: { caseId }, orderBy: { createdAt: 'asc' } }),
+      this.prisma.verificationCaseEvent.findMany({
+        where: { caseId },
+        orderBy: { createdAt: 'asc' },
+      }),
       this.prisma.verificationCase.findMany({
         where: {
           applicantId: c.applicantId,
@@ -167,12 +231,18 @@ export class VerificationReviewService {
     ]);
     const actorIds = [...new Set(events.flatMap((e) => (e.actorId ? [e.actorId] : [])))];
     const actors = actorIds.length
-      ? await this.prisma.user.findMany({ where: { id: { in: actorIds } }, select: { id: true, fullName: true } })
+      ? await this.prisma.user.findMany({
+          where: { id: { in: actorIds } },
+          select: { id: true, fullName: true },
+        })
       : [];
     const name = new Map(actors.map((a) => [a.id, a.fullName]));
     const project = new Map(projects.map((p) => [p.id, p]));
     const mime = new Map(assets.map((a) => [a.id, a.mimeType]));
-    const states = evaluateRequirements(requirements, c.evidence.map((e) => e.type));
+    const states = evaluateRequirements(
+      requirements,
+      c.evidence.map((e) => e.type),
+    );
     const own = c.applicantId === actor.userId;
     const assigned = c.reviewerId === actor.userId;
     const hasConfirmed = c.references.some((r) => r.status === 'CONFIRMED');
@@ -241,7 +311,9 @@ export class VerificationReviewService {
       });
       // Two reviewers pressing Claim at once: only one wins.
       if (won.count !== 1) throw ApiException.conflict('Another reviewer just took this case.');
-      await tx.verificationCaseEvent.create({ data: { caseId, action: 'CLAIMED', actorId: actor.userId } });
+      await tx.verificationCaseEvent.create({
+        data: { caseId, action: 'CLAIMED', actorId: actor.userId },
+      });
       await this.badges.mirrorStatus(tx, c, 'UNDER_REVIEW');
       await this.auditAction(actor, 'verification.claim', c, { status: 'UNDER_REVIEW' }, tx);
     });
@@ -253,7 +325,8 @@ export class VerificationReviewService {
     if (c.reviewerId !== actor.userId) {
       throw ApiException.forbidden('This case is assigned to someone else.');
     }
-    if (!canDo('RELEASE', c.status)) throw ApiException.invalidState('This case cannot be released now.');
+    if (!canDo('RELEASE', c.status))
+      throw ApiException.invalidState('This case cannot be released now.');
     await this.prisma.transaction(async (tx) => {
       await tx.verificationCase.update({
         where: { id: caseId },
@@ -266,7 +339,9 @@ export class VerificationReviewService {
           version: { increment: 1 },
         },
       });
-      await tx.verificationCaseEvent.create({ data: { caseId, action: 'RELEASED', actorId: actor.userId } });
+      await tx.verificationCaseEvent.create({
+        data: { caseId, action: 'RELEASED', actorId: actor.userId },
+      });
       await this.badges.mirrorStatus(tx, c, 'SUBMITTED');
       await this.auditAction(actor, 'verification.release', c, { status: 'SUBMITTED' }, tx);
     });
@@ -280,7 +355,11 @@ export class VerificationReviewService {
    * A short-lived address for one stored file. Refused unless the caller is the assigned reviewer and not the applicant,
    * and the case is still under review. Images are re-encoded with the reviewer's watermark burned in.
    */
-  async evidenceAccess(actor: Actor, caseId: string, evidenceId: string): Promise<EvidenceAccessDto> {
+  async evidenceAccess(
+    actor: Actor,
+    caseId: string,
+    evidenceId: string,
+  ): Promise<EvidenceAccessDto> {
     const c = await this.load(caseId);
     this.refuseOwn(actor, c);
     if (c.reviewerId !== actor.userId || c.status !== 'UNDER_REVIEW') {
@@ -288,7 +367,8 @@ export class VerificationReviewService {
     }
     const e = c.evidence.find((x) => x.id === evidenceId);
     if (!e || !e.mediaAssetId) throw ApiException.notFound('We could not find that file.');
-    if (e.purgedAt) throw ApiException.invalidState('This file was deleted under the retention rule.');
+    if (e.purgedAt)
+      throw ApiException.invalidState('This file was deleted under the retention rule.');
     const asset = await this.prisma.mediaAsset.findFirst({
       where: { id: e.mediaAssetId, bucket: 'EVIDENCE', deletedAt: null, status: 'READY' },
     });
@@ -300,7 +380,12 @@ export class VerificationReviewService {
     let mimeType = asset.mimeType;
     if (asset.kind === 'IMAGE') {
       key = this.viewKey(c.id, actor.userId, e.id);
-      await this.storage.write('evidence', key, await this.stamp(await this.storage.read('evidence', asset.objectKey), watermark), 'image/jpeg');
+      await this.storage.write(
+        'evidence',
+        key,
+        await this.stamp(await this.storage.read('evidence', asset.objectKey), watermark),
+        'image/jpeg',
+      );
       mimeType = 'image/jpeg';
     }
     const url = await this.storage.signedDownloadUrl('evidence', key, EVIDENCE_URL_TTL_SECONDS);
@@ -340,59 +425,122 @@ export class VerificationReviewService {
     if (!reviewerId) return;
     for (const e of c.evidence) {
       if (!e.mediaAssetId) continue;
-      await this.storage.remove('evidence', this.viewKey(c.id, reviewerId, e.id)).catch(() => undefined);
+      await this.storage
+        .remove('evidence', this.viewKey(c.id, reviewerId, e.id))
+        .catch(() => undefined);
     }
   }
 
   // ---- decisions --------------------------------------------------------------------------------------------------
 
-  async approve(actor: Actor, caseId: string, notes?: string, expiresAt?: string): Promise<AdminCaseDetailDto> {
+  async approve(
+    actor: Actor,
+    caseId: string,
+    notes?: string,
+    expiresAt?: string,
+  ): Promise<AdminCaseDetailDto> {
     const c = await this.decidable(actor, caseId, 'APPROVE');
     const requirements = await this.prisma.verificationRequirement.findMany({
       where: { subjectType: c.subjectType, isActive: true },
     });
-    const states = evaluateRequirements(requirements, c.evidence.map((e) => e.type));
+    const states = evaluateRequirements(
+      requirements,
+      c.evidence.map((e) => e.type),
+    );
     if (states.some((s) => !s.met)) {
       throw ApiException.invalidState('Not everything required is attached yet.');
     }
-    if (c.subjectType === 'CREATIVE_IDENTITY' && !c.references.some((r) => r.status === 'CONFIRMED')) {
-      throw ApiException.invalidState('No reference has confirmed yet. Approve once a referee has responded.');
+    if (
+      c.subjectType === 'CREATIVE_IDENTITY' &&
+      !c.references.some((r) => r.status === 'CONFIRMED')
+    ) {
+      throw ApiException.invalidState(
+        'No reference has confirmed yet. Approve once a referee has responded.',
+      );
     }
     const now = new Date();
     const months = await this.settings.get<number>('verification.badge_valid_months', 12);
     let expiry = addMonths(now, months);
     if (expiresAt) {
       const asked = new Date(expiresAt);
-      if (Number.isNaN(asked.getTime()) || asked <= now || asked > addMonths(now, MAX_BADGE_MONTHS)) {
-        throw ApiException.validation(`Choose an expiry date within the next ${MAX_BADGE_MONTHS} months.`, {
-          field: 'expiresAt',
-        });
+      if (
+        Number.isNaN(asked.getTime()) ||
+        asked <= now ||
+        asked > addMonths(now, MAX_BADGE_MONTHS)
+      ) {
+        throw ApiException.validation(
+          `Choose an expiry date within the next ${MAX_BADGE_MONTHS} months.`,
+          {
+            field: 'expiresAt',
+          },
+        );
       }
       expiry = asked;
     }
     const retention = await this.settings.get<number>('verification.id_retention_days', 90);
 
     await this.prisma.transaction(async (tx) => {
-      await this.finish(tx, c, 'APPROVE', actor, { decisionNotes: notes?.trim() || null, expiresAt: expiry }, now, retention);
+      await this.finish(
+        tx,
+        c,
+        'APPROVE',
+        actor,
+        { decisionNotes: notes?.trim() || null, expiresAt: expiry },
+        now,
+        retention,
+      );
       await this.badges.grant(tx, c, expiry, now);
-      await this.auditAction(actor, 'verification.approve', c, { status: 'VERIFIED', expiresAt: expiry }, tx);
+      await this.auditAction(
+        actor,
+        'verification.approve',
+        c,
+        { status: 'VERIFIED', expiresAt: expiry },
+        tx,
+      );
     });
+    this.analytics.track(
+      'verification_decided',
+      { type: c.subjectType, outcome: 'approved' },
+      c.applicantId,
+    );
     await this.removeViewCopies(c, c.reviewerId);
     await this.tell(c, 'verification.approved', this.approvedText(c.subjectType));
     return this.detail(actor, caseId);
   }
 
-  async reject(actor: Actor, caseId: string, feedback: string, notes?: string): Promise<AdminCaseDetailDto> {
+  async reject(
+    actor: Actor,
+    caseId: string,
+    feedback: string,
+    notes?: string,
+  ): Promise<AdminCaseDetailDto> {
     const c = await this.decidable(actor, caseId, 'REJECT');
     const now = new Date();
     const retention = await this.settings.get<number>('verification.id_retention_days', 90);
     await this.prisma.transaction(async (tx) => {
-      await this.finish(tx, c, 'REJECT', actor, { feedback: feedback.trim(), decisionNotes: notes?.trim() || null }, now, retention);
+      await this.finish(
+        tx,
+        c,
+        'REJECT',
+        actor,
+        { feedback: feedback.trim(), decisionNotes: notes?.trim() || null },
+        now,
+        retention,
+      );
       await this.badges.mirrorStatus(tx, c, 'REJECTED');
       await this.auditAction(actor, 'verification.reject', c, { status: 'REJECTED' }, tx);
     });
+    this.analytics.track(
+      'verification_decided',
+      { type: c.subjectType, outcome: 'rejected' },
+      c.applicantId,
+    );
     await this.removeViewCopies(c, c.reviewerId);
-    await this.tell(c, 'verification.rejected', `We could not verify you this time. ${feedback.trim()}`);
+    await this.tell(
+      c,
+      'verification.rejected',
+      `We could not verify you this time. ${feedback.trim()}`,
+    );
     return this.detail(actor, caseId);
   }
 
@@ -405,12 +553,21 @@ export class VerificationReviewService {
         data: { moreInfoNote: message.trim(), moreInfoRequestedAt: now, version: { increment: 1 } },
       });
       await tx.verificationCaseEvent.create({
-        data: { caseId, action: 'MORE_INFO_REQUESTED', actorId: actor.userId, note: message.trim() },
+        data: {
+          caseId,
+          action: 'MORE_INFO_REQUESTED',
+          actorId: actor.userId,
+          note: message.trim(),
+        },
       });
       await this.auditAction(actor, 'verification.request_info', c, { status: 'UNDER_REVIEW' }, tx);
     });
     await this.removeViewCopies(c, c.reviewerId);
-    await this.tell(c, 'verification.more_info', `A reviewer needs a little more from you: ${message.trim()}`);
+    await this.tell(
+      c,
+      'verification.more_info',
+      `A reviewer needs a little more from you: ${message.trim()}`,
+    );
     return this.detail(actor, caseId);
   }
 
@@ -418,14 +575,16 @@ export class VerificationReviewService {
   async revoke(actor: Actor, caseId: string, reason: string): Promise<AdminCaseDetailDto> {
     const c = await this.load(caseId);
     this.refuseOwn(actor, c);
-    if (!canDo('REVOKE', c.status)) throw ApiException.invalidState('Only a verified case can be revoked.');
+    if (!canDo('REVOKE', c.status))
+      throw ApiException.invalidState('Only a verified case can be revoked.');
     const now = new Date();
     await this.prisma.transaction(async (tx) => {
       const won = await tx.verificationCase.updateMany({
         where: { id: caseId, status: 'VERIFIED' },
         data: { status: nextStatus('REVOKE'), feedback: reason.trim(), version: { increment: 1 } },
       });
-      if (won.count !== 1) throw ApiException.conflict('This case just changed. Refresh and try again.');
+      if (won.count !== 1)
+        throw ApiException.conflict('This case just changed. Refresh and try again.');
       await tx.verificationCaseEvent.create({
         data: { caseId, action: 'REVOKED', actorId: actor.userId, note: reason.trim() },
       });
@@ -448,10 +607,16 @@ export class VerificationReviewService {
     retentionDays: number,
   ): Promise<void> {
     const won = await tx.verificationCase.updateMany({
-      where: { id: c.id, status: 'UNDER_REVIEW', reviewerId: actor.userId, moreInfoRequestedAt: null },
+      where: {
+        id: c.id,
+        status: 'UNDER_REVIEW',
+        reviewerId: actor.userId,
+        moreInfoRequestedAt: null,
+      },
       data: { ...data, status: nextStatus(action), decidedAt: now, version: { increment: 1 } },
     });
-    if (won.count !== 1) throw ApiException.conflict('This case just changed. Refresh and try again.');
+    if (won.count !== 1)
+      throw ApiException.conflict('This case just changed. Refresh and try again.');
     await tx.verificationCaseEvent.create({
       data: {
         caseId: c.id,
@@ -491,7 +656,10 @@ export class VerificationReviewService {
   }
 
   private async load(caseId: string): Promise<CaseRow> {
-    const c = await this.prisma.verificationCase.findUnique({ where: { id: caseId }, include: CASE_INCLUDE });
+    const c = await this.prisma.verificationCase.findUnique({
+      where: { id: caseId },
+      include: CASE_INCLUDE,
+    });
     if (!c) throw ApiException.notFound('We could not find that case.');
     return c;
   }
@@ -500,10 +668,15 @@ export class VerificationReviewService {
     return this.settings.get<number>('verification.sla_working_days', 5);
   }
 
-  private async subjectLabels(rows: Array<{ subjectType: VerificationSubjectType; subjectId: string }>) {
+  private async subjectLabels(
+    rows: Array<{ subjectType: VerificationSubjectType; subjectId: string }>,
+  ) {
     const skillIds = rows.filter((r) => r.subjectType === 'SKILL').map((r) => r.subjectId);
     const skills = skillIds.length
-      ? await this.prisma.skill.findMany({ where: { id: { in: skillIds } }, select: { id: true, name: true } })
+      ? await this.prisma.skill.findMany({
+          where: { id: { in: skillIds } },
+          select: { id: true, name: true },
+        })
       : [];
     return new Map(skills.map((s) => [s.id, s.name]));
   }
@@ -519,7 +692,9 @@ export class VerificationReviewService {
       applicantHandle: profile?.handle ?? null,
       subjectLabel: c.subjectType === 'SKILL' ? (labels.get(c.subjectId) ?? null) : null,
       submittedAt: c.submittedAt,
-      ageHours: c.submittedAt ? Math.max(0, Math.floor((now.getTime() - c.submittedAt.getTime()) / HOUR_MS)) : 0,
+      ageHours: c.submittedAt
+        ? Math.max(0, Math.floor((now.getTime() - c.submittedAt.getTime()) / HOUR_MS))
+        : 0,
       slaDueAt: c.slaDueAt,
       overdue: open && c.slaDueAt !== null && c.slaDueAt < now,
       reviewerId: c.reviewerId,

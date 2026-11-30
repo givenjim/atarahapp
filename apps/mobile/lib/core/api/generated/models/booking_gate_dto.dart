@@ -13,9 +13,10 @@ class BookingGateDto {
     required this.requiresPro,
     required this.isSelf,
   });
-  
-  factory BookingGateDto.fromJson(Map<String, Object?> json) => _$BookingGateDtoFromJson(json);
-  
+
+  factory BookingGateDto.fromJson(Map<String, Object?> json) =>
+      _$BookingGateDtoFromJson(json);
+
   /// The caller may book now (holds MENTORSHIP_BOOKING and is not this mentor).
   final bool allowed;
 

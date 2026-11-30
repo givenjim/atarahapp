@@ -665,3 +665,42 @@ tr.archived td {
   font-size: 0.875rem;
   font-weight: 500;
 }
+
+/* ---- stat tiles (verification summary, finance) ---- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  text-decoration: none;
+  color: var(--at-color-body);
+}
+.stat strong {
+  font-size: 1.5rem;
+  color: var(--at-color-ink);
+}
+.banner {
+  padding: 14px 16px;
+  border-radius: var(--at-radius-tile);
+  border: 1px solid var(--at-color-card-border);
+  margin-bottom: 16px;
+}
+.banner.ok {
+  background: var(--at-color-primary-tint);
+}
+.banner.bad {
+  border-color: var(--at-color-danger, #b3261e);
+}
+.banner h2 {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+}
+.banner p {
+  margin: 0;
+}

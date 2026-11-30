@@ -36,6 +36,8 @@ model User {
   roles                 UserRole[]                 @relation("UserRoles")
   rolesGranted          UserRole[]                 @relation("UserRolesGrantedBy")
   memberships           Membership[]
+  membershipEvents      MembershipEvent[]          @relation("MembershipEventUser")
+  scholarshipApplications ScholarshipApplication[] @relation("ScholarshipApplicant")
   payments              Payment[]                  @relation("PaymentPayer")
   mediaAssets           MediaAsset[]
   notifications         Notification[]

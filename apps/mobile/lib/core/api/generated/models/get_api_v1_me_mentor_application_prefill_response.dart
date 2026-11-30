@@ -14,11 +14,14 @@ class GetApiV1MeMentorApplicationPrefillResponse {
     required this.data,
     this.meta,
   });
-  
-  factory GetApiV1MeMentorApplicationPrefillResponse.fromJson(Map<String, Object?> json) => _$GetApiV1MeMentorApplicationPrefillResponseFromJson(json);
-  
+
+  factory GetApiV1MeMentorApplicationPrefillResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$GetApiV1MeMentorApplicationPrefillResponseFromJson(json);
+
   final ApplicationPrefillDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$GetApiV1MeMentorApplicationPrefillResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$GetApiV1MeMentorApplicationPrefillResponseToJson(this);
 }

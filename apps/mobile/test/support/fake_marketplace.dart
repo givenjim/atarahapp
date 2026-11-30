@@ -74,15 +74,14 @@ ListingDto listingDetail({
   shareUrl: 'https://atarah.app/marketplace/listings/$id',
 );
 
-CategoryDto category({String id = 'c-1', String name = 'Photo'}) =>
-    CategoryDto(
-      id: id,
-      slug: name.toLowerCase(),
-      name: name,
-      icon: 'camera',
-      tone: 'violet',
-      count: 1,
-    );
+CategoryDto category({String id = 'c-1', String name = 'Photo'}) => CategoryDto(
+  id: id,
+  slug: name.toLowerCase(),
+  name: name,
+  icon: 'camera',
+  tone: 'violet',
+  count: 1,
+);
 
 /// In-memory marketplace for widget tests.
 class FakeMarketplaceRepository implements MarketplaceRepository {

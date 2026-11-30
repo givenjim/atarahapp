@@ -21,6 +21,12 @@ export const envSchema = z
   .object({
     ATARAH_ENV: z.enum(['dev', 'test', 'staging', 'production']).default('dev'),
     ATARAH_PORT: z.coerce.number().int().min(1).max(65535).default(3000),
+    /**
+     * How many reverse proxies sit in front of the API (Express "trust proxy" hop count). 0 means none: `req.ip` is the
+     * socket address. Behind a load balancer set 1, otherwise every client shares the balancer's address, which merges
+     * all rate-limit buckets and defeats the M-Pesa callback IP allow-list (P2-M8).
+     */
+    ATARAH_TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
     ATARAH_PUBLIC_URL: z.string().url(),
     ATARAH_CORS_ORIGINS: csv,
 

@@ -13,9 +13,10 @@ class SlotDto {
     required this.endsAt,
     required this.localDate,
   });
-  
-  factory SlotDto.fromJson(Map<String, Object?> json) => _$SlotDtoFromJson(json);
-  
+
+  factory SlotDto.fromJson(Map<String, Object?> json) =>
+      _$SlotDtoFromJson(json);
+
   final DateTime startsAt;
   final DateTime endsAt;
 

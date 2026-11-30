@@ -12,6 +12,7 @@ PublicProfileDto _$PublicProfileDtoFromJson(Map<String, dynamic> json) =>
       displayName: json['displayName'] as String,
       avatarUrl: json['avatarUrl'] as String?,
       headline: json['headline'] as String?,
+      verified: json['verified'] as bool,
       discipline: json['discipline'] == null
           ? null
           : DisciplineLite.fromJson(json['discipline'] as Map<String, dynamic>),
@@ -57,6 +58,7 @@ Map<String, dynamic> _$PublicProfileDtoToJson(PublicProfileDto instance) =>
       'displayName': instance.displayName,
       'avatarUrl': instance.avatarUrl,
       'headline': instance.headline,
+      'verified': instance.verified,
       'discipline': instance.discipline,
       'specialisations': instance.specialisations,
       'openToCommissions': instance.openToCommissions,

@@ -6,16 +6,23 @@ import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
 import '../models/add_exception_dto.dart';
+import '../models/cancel_booking_dto.dart';
 import '../models/get_api_v1_me_mentor_availability_response.dart';
 import '../models/get_api_v1_me_mentor_booking_requests_response.dart';
+import '../models/get_api_v1_me_mentor_bookings_id_response.dart';
 import '../models/get_api_v1_me_mentor_response.dart';
+import '../models/patch_api_v1_me_mentor_bookings_id_response.dart';
 import '../models/patch_api_v1_me_mentor_profile_response.dart';
 import '../models/patch_api_v1_me_mentor_session_types_id_response.dart';
 import '../models/post_api_v1_me_mentor_availability_exceptions_response.dart';
+import '../models/post_api_v1_me_mentor_bookings_id_accept_response.dart';
+import '../models/post_api_v1_me_mentor_bookings_id_cancel_response.dart';
+import '../models/post_api_v1_me_mentor_bookings_id_decline_response.dart';
 import '../models/post_api_v1_me_mentor_session_types_response.dart';
 import '../models/put_api_v1_me_mentor_availability_response.dart';
 import '../models/put_api_v1_me_mentor_paused_response.dart';
 import '../models/session_type_fields_dto.dart';
+import '../models/set_meeting_link_dto.dart';
 import '../models/set_mentor_paused_dto.dart';
 import '../models/set_weekly_availability_dto.dart';
 import '../models/update_mentor_profile_dto.dart';
@@ -54,9 +61,7 @@ abstract class MentorToolsClient {
   });
 
   @DELETE('/api/v1/me/mentor/availability/exceptions/{id}')
-  Future<void> removeException({
-    @Path('id') required String id,
-  });
+  Future<void> removeException({@Path('id') required String id});
 
   @POST('/api/v1/me/mentor/session-types')
   Future<PostApiV1MeMentorSessionTypesResponse> createSessionType({
@@ -70,13 +75,42 @@ abstract class MentorToolsClient {
   });
 
   @DELETE('/api/v1/me/mentor/session-types/{id}')
-  Future<void> deactivateSessionType({
-    @Path('id') required String id,
-  });
+  Future<void> deactivateSessionType({@Path('id') required String id});
 
   @GET('/api/v1/me/mentor/booking-requests')
   Future<GetApiV1MeMentorBookingRequestsResponse> bookingRequests({
     @Query('page') num? page = 1,
     @Query('limit') num? limit = 20,
+  });
+
+  /// null.
+  ///
+  /// The name has been replaced because it contains a keyword. Original name: `get`.
+  @GET('/api/v1/me/mentor/bookings/{id}')
+  Future<GetApiV1MeMentorBookingsIdResponse> getApiV1MeMentorBookingsId({
+    @Path('id') required String id,
+  });
+
+  @PATCH('/api/v1/me/mentor/bookings/{id}')
+  Future<PatchApiV1MeMentorBookingsIdResponse> setLink({
+    @Path('id') required String id,
+    @Body() required SetMeetingLinkDto body,
+  });
+
+  @POST('/api/v1/me/mentor/bookings/{id}/accept')
+  Future<PostApiV1MeMentorBookingsIdAcceptResponse> accept({
+    @Path('id') required String id,
+  });
+
+  @POST('/api/v1/me/mentor/bookings/{id}/decline')
+  Future<PostApiV1MeMentorBookingsIdDeclineResponse> decline({
+    @Path('id') required String id,
+    @Body() required CancelBookingDto body,
+  });
+
+  @POST('/api/v1/me/mentor/bookings/{id}/cancel')
+  Future<PostApiV1MeMentorBookingsIdCancelResponse> cancel({
+    @Path('id') required String id,
+    @Body() required CancelBookingDto body,
   });
 }

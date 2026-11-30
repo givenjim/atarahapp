@@ -681,10 +681,12 @@ void main() {
       expect(find.text('Soon · P1'), findsOneWidget);
     });
 
-    testWidgets('Verify opens its Phase 2 screen', (t) async {
-      await openApp(t, portfolio: seeded(), at: '/skills');
+    testWidgets('Verify opens the skill verification screen (P2-M6)', (
+      t,
+    ) async {
+      final h = await openApp(t, portfolio: seeded(), at: '/skills');
       await tapText(t, 'Verify');
-      expect(find.text('Soon · P2'), findsOneWidget);
+      expect(h.path, startsWith('/verification/skill/'));
     });
 
     testWidgets('adds a skill from the list at a chosen level', (t) async {
@@ -883,7 +885,10 @@ void main() {
       await openApp(t, portfolio: repo, at: '/services');
       expect(find.text('Price on request'), findsOneWidget);
       await tapText(t, 'Publish to marketplace');
-      expect(find.text('Soon · P2'), findsOneWidget);
+      // A category is asked for first; nothing opens the "Soon" placeholder any more.
+      expect(find.text('Pick a category'), findsOneWidget);
+      expect(find.text('Photo'), findsOneWidget);
+      expect(find.text('Soon · P2'), findsNothing);
     });
   });
 

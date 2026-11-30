@@ -14,11 +14,14 @@ class PostApiV1AdminMarketplaceReviewsIdHideResponse {
     required this.data,
     this.meta,
   });
-  
-  factory PostApiV1AdminMarketplaceReviewsIdHideResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminMarketplaceReviewsIdHideResponseFromJson(json);
-  
+
+  factory PostApiV1AdminMarketplaceReviewsIdHideResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$PostApiV1AdminMarketplaceReviewsIdHideResponseFromJson(json);
+
   final AdminReviewDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$PostApiV1AdminMarketplaceReviewsIdHideResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$PostApiV1AdminMarketplaceReviewsIdHideResponseToJson(this);
 }

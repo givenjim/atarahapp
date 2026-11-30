@@ -16,9 +16,10 @@ class ListingReviewDto {
     this.body,
     this.reviewerAvatarUrl,
   });
-  
-  factory ListingReviewDto.fromJson(Map<String, Object?> json) => _$ListingReviewDtoFromJson(json);
-  
+
+  factory ListingReviewDto.fromJson(Map<String, Object?> json) =>
+      _$ListingReviewDtoFromJson(json);
+
   final String id;
   final num rating;
   final String? body;

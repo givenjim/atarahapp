@@ -180,12 +180,8 @@ class _MentorScreenState extends ConsumerState<MentorScreen> {
                                 ),
                           onPressed: selected == null
                               ? null
-                              // The booking flow (`book`) is P2-M5; until then this opens the "Soon" screen.
                               : () => context.push(
-                                  Routes.soonPath(
-                                    'p2',
-                                    name: l10n.mnBookingName,
-                                  ),
+                                  Routes.mentorBookPath(m.id, selected.id),
                                 ),
                         )
                       : AtButton(

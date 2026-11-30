@@ -19,7 +19,6 @@ import {
   DeleteAccountDto,
   DeletionStateDto,
   ExportStateDto,
-  MembershipViewDto,
   PasswordChangedDto,
   PrivacyDto,
   RestoredDto,
@@ -32,15 +31,13 @@ import {
 import { AccountService } from './account.service';
 import { DeletionService } from './deletion.service';
 import { ExportService } from './export.service';
-import {
-  MembershipViewService,
-  PrivacyService,
-  TwoStepService,
-} from './privacy-twostep-membership.service';
+import { MembershipViewDto } from '../membership/membership.dto';
+import { MembershipService } from '../membership/membership.service';
+import { PrivacyService, TwoStepService } from './privacy-twostep-membership.service';
 
 const perHour = (limit: number) => Throttle({ default: { limit, ttl: 3_600_000 } });
 
-/** Settings: account, privacy, security, data export, deleting the account, and the read-only membership view. */
+/** Settings: account, privacy, security, data export, deleting the account, and the membership view (the actions are in the membership module). */
 @ApiTags('Account')
 @ApiBearerAuth('access-token')
 @Controller('me')
@@ -51,7 +48,7 @@ export class AccountController {
     private readonly twoStep: TwoStepService,
     private readonly exports: ExportService,
     private readonly deletion: DeletionService,
-    private readonly membership: MembershipViewService,
+    private readonly membership: MembershipService,
   ) {}
 
   // ---- account ----
@@ -198,6 +195,6 @@ export class AccountController {
   @ApiEnvelope(MembershipViewDto)
   @Get('membership')
   getMembership(@CurrentAuth() auth: AuthContext) {
-    return this.membership.get(auth.userId);
+    return this.membership.view(auth.userId);
   }
 }

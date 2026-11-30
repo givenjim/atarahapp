@@ -10,12 +10,11 @@ part 'payment_methods_dto.g.dart';
 
 @JsonSerializable()
 class PaymentMethodsDto {
-  const PaymentMethodsDto({
-    required this.methods,
-  });
-  
-  factory PaymentMethodsDto.fromJson(Map<String, Object?> json) => _$PaymentMethodsDtoFromJson(json);
-  
+  const PaymentMethodsDto({required this.methods});
+
+  factory PaymentMethodsDto.fromJson(Map<String, Object?> json) =>
+      _$PaymentMethodsDtoFromJson(json);
+
   final List<PaymentMethodOptionDto> methods;
 
   Map<String, Object?> toJson() => _$PaymentMethodsDtoToJson(this);

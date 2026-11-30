@@ -365,7 +365,7 @@ describe('Payments (integration)', () => {
       const res = await as(m.token)
         .post(
           '/payments',
-          { purpose: 'MEMBERSHIP', method: 'MPESA', phone: '0712345678' },
+          { purpose: 'VERIFICATION', method: 'MPESA', phone: '0712345678' },
           { 'Idempotency-Key': `k-${uniq()}-padding` },
         )
         .expect(400);
@@ -410,6 +410,32 @@ describe('Payments (integration)', () => {
           { 'Idempotency-Key': `k-${uniq()}-padding` },
         )
         .expect(201);
+    });
+
+    it('two starts for the same purchase racing with different keys create one payment and one prompt (P2-M8)', async () => {
+      const m = await member();
+      const order = '7d6f2a5c-9e81-42a3-8e5f-4a3b1c0d9e8f';
+      app.get(PaymentPurposeRegistry).register({
+        purpose: 'MEMBERSHIP',
+        quote: (ctx) =>
+          Promise.resolve({
+            amountMinor: 120_000,
+            description: 'Atarah Pro',
+            referenceType: 'membership_order',
+            referenceId: ctx.referenceId,
+          }),
+      });
+      const before = daraja.pushes.length;
+      const start = () =>
+        as(m.token).post(
+          '/payments',
+          { purpose: 'MEMBERSHIP', method: 'MPESA', phone: '0712345678', referenceId: order },
+          { 'Idempotency-Key': `k-${uniq()}-padding` },
+        );
+      const results = await Promise.all([start(), start(), start()]);
+      expect(results.map((r) => r.status).sort()).toEqual([201, 409, 409]);
+      expect(daraja.pushes.length - before).toBe(1);
+      expect(await prisma.payment.count({ where: { payerId: m.id, referenceId: order } })).toBe(1);
     });
 
     it('a member cannot choose the amount of a real purpose, and the key cannot be reused for another purchase', async () => {

@@ -25,9 +25,10 @@ class AdminListingReportDto {
     this.note,
     this.resolution,
   });
-  
-  factory AdminListingReportDto.fromJson(Map<String, Object?> json) => _$AdminListingReportDtoFromJson(json);
-  
+
+  factory AdminListingReportDto.fromJson(Map<String, Object?> json) =>
+      _$AdminListingReportDtoFromJson(json);
+
   final String id;
   final String listingId;
   final String listingTitle;

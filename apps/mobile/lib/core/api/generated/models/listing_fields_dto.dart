@@ -28,9 +28,10 @@ class ListingFieldsDto {
     required this.mediaIds,
     required this.projectIds,
   });
-  
-  factory ListingFieldsDto.fromJson(Map<String, Object?> json) => _$ListingFieldsDtoFromJson(json);
-  
+
+  factory ListingFieldsDto.fromJson(Map<String, Object?> json) =>
+      _$ListingFieldsDtoFromJson(json);
+
   final ListingType? type;
   final String? title;
   final String? categoryId;

@@ -101,9 +101,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Sear
                   key: 'actions',
                   header: 'Actions',
                   render: (r) =>
-                    r.status === 'OPEN' ? (
-                      <ReportActions id={r.id} title={r.listingTitle} />
-                    ) : null,
+                    r.status === 'OPEN' ? <ReportActions id={r.id} title={r.listingTitle} /> : null,
                 },
               ]}
             />

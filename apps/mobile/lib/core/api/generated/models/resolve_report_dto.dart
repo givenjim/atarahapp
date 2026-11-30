@@ -10,13 +10,11 @@ part 'resolve_report_dto.g.dart';
 
 @JsonSerializable()
 class ResolveReportDto {
-  const ResolveReportDto({
-    required this.action,
-    required this.note,
-  });
-  
-  factory ResolveReportDto.fromJson(Map<String, Object?> json) => _$ResolveReportDtoFromJson(json);
-  
+  const ResolveReportDto({required this.action, required this.note});
+
+  factory ResolveReportDto.fromJson(Map<String, Object?> json) =>
+      _$ResolveReportDtoFromJson(json);
+
   final ResolveReportDtoAction action;
   final String note;
 

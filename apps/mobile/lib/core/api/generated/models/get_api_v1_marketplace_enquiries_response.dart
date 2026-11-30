@@ -10,15 +10,15 @@ part 'get_api_v1_marketplace_enquiries_response.g.dart';
 
 @JsonSerializable()
 class GetApiV1MarketplaceEnquiriesResponse {
-  const GetApiV1MarketplaceEnquiriesResponse({
-    required this.data,
-    this.meta,
-  });
-  
-  factory GetApiV1MarketplaceEnquiriesResponse.fromJson(Map<String, Object?> json) => _$GetApiV1MarketplaceEnquiriesResponseFromJson(json);
-  
+  const GetApiV1MarketplaceEnquiriesResponse({required this.data, this.meta});
+
+  factory GetApiV1MarketplaceEnquiriesResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$GetApiV1MarketplaceEnquiriesResponseFromJson(json);
+
   final List<EnquiryDto> data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$GetApiV1MarketplaceEnquiriesResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$GetApiV1MarketplaceEnquiriesResponseToJson(this);
 }

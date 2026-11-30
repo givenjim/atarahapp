@@ -8,13 +8,11 @@ part 'cv_download_dto.g.dart';
 
 @JsonSerializable()
 class CvDownloadDto {
-  const CvDownloadDto({
-    required this.url,
-    required this.expiresAt,
-  });
-  
-  factory CvDownloadDto.fromJson(Map<String, Object?> json) => _$CvDownloadDtoFromJson(json);
-  
+  const CvDownloadDto({required this.url, required this.expiresAt});
+
+  factory CvDownloadDto.fromJson(Map<String, Object?> json) =>
+      _$CvDownloadDtoFromJson(json);
+
   /// Signed link to the private PDF; it works for a few minutes.
   final String url;
   final DateTime expiresAt;

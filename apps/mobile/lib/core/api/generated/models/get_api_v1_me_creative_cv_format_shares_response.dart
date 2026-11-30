@@ -14,11 +14,14 @@ class GetApiV1MeCreativeCvFormatSharesResponse {
     required this.data,
     this.meta,
   });
-  
-  factory GetApiV1MeCreativeCvFormatSharesResponse.fromJson(Map<String, Object?> json) => _$GetApiV1MeCreativeCvFormatSharesResponseFromJson(json);
-  
+
+  factory GetApiV1MeCreativeCvFormatSharesResponse.fromJson(
+    Map<String, Object?> json,
+  ) => _$GetApiV1MeCreativeCvFormatSharesResponseFromJson(json);
+
   final List<CvShareDto> data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() => _$GetApiV1MeCreativeCvFormatSharesResponseToJson(this);
+  Map<String, Object?> toJson() =>
+      _$GetApiV1MeCreativeCvFormatSharesResponseToJson(this);
 }
