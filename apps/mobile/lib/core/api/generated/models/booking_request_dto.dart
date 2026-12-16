@@ -26,10 +26,9 @@ class BookingRequestDto {
     this.objective,
     this.meetingLink,
   });
-
-  factory BookingRequestDto.fromJson(Map<String, Object?> json) =>
-      _$BookingRequestDtoFromJson(json);
-
+  
+  factory BookingRequestDto.fromJson(Map<String, Object?> json) => _$BookingRequestDtoFromJson(json);
+  
   final String id;
   final BookingStatus status;
   final String menteeName;

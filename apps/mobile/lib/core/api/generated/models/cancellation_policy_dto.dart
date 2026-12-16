@@ -12,10 +12,9 @@ class CancellationPolicyDto {
     required this.freeHours,
     required this.lateRefundPercent,
   });
-
-  factory CancellationPolicyDto.fromJson(Map<String, Object?> json) =>
-      _$CancellationPolicyDtoFromJson(json);
-
+  
+  factory CancellationPolicyDto.fromJson(Map<String, Object?> json) => _$CancellationPolicyDtoFromJson(json);
+  
   final num freeHours;
   final num lateRefundPercent;
 

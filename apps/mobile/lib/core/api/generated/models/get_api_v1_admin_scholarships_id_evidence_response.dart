@@ -14,14 +14,11 @@ class GetApiV1AdminScholarshipsIdEvidenceResponse {
     required this.data,
     this.meta,
   });
-
-  factory GetApiV1AdminScholarshipsIdEvidenceResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$GetApiV1AdminScholarshipsIdEvidenceResponseFromJson(json);
-
+  
+  factory GetApiV1AdminScholarshipsIdEvidenceResponse.fromJson(Map<String, Object?> json) => _$GetApiV1AdminScholarshipsIdEvidenceResponseFromJson(json);
+  
   final ScholarshipEvidenceUrlDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$GetApiV1AdminScholarshipsIdEvidenceResponseToJson(this);
+  Map<String, Object?> toJson() => _$GetApiV1AdminScholarshipsIdEvidenceResponseToJson(this);
 }

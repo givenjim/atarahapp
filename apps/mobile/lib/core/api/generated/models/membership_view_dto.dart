@@ -37,10 +37,9 @@ class MembershipViewDto {
     this.nextPayment,
     this.lastPayment,
   });
-
-  factory MembershipViewDto.fromJson(Map<String, Object?> json) =>
-      _$MembershipViewDtoFromJson(json);
-
+  
+  factory MembershipViewDto.fromJson(Map<String, Object?> json) => _$MembershipViewDtoFromJson(json);
+  
   final MembershipViewDtoPlan plan;
   final MembershipViewDtoStatus? status;
   final MembershipViewDtoSource? source;

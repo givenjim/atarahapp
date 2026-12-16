@@ -2154,6 +2154,67 @@
   "lnWatchEmbedded": "Watch",
   "lnEnrolFailed": "We couldn't start that course. Try again.",
   "lnNeedsConnection": "Connect to the internet to continue.",
+  "lnQueuedComplete": "Saved on this device. We'll mark this lesson complete when you're back online.",
+  "osTitle": "Offline",
+  "offlineBackOnline": "You're back online. Saved changes are being sent.",
+  "osBanner": "You're offline. Some information may be out of date.",
+  "osBannerAction": "See what's saved",
+  "osRetry": "Retry",
+  "osSavedHeading": "Saved for offline",
+  "osLastUpdated": "Last updated {when}",
+  "@osLastUpdated": {
+    "placeholders": { "when": { "type": "String" } }
+  },
+  "osNothingSaved": "Nothing is saved on this device yet. Open Home, your Passport or Skill Labs while you are online and they will be here next time.",
+  "osAvailable": "Available",
+  "osOfflineTag": "Offline",
+  "osPassport": "Your Passport",
+  "osPassportSub": "Profile, skills and progress",
+  "osHome": "Home",
+  "osHomeSub": "Recommendations and people to meet",
+  "osExplore": "Explore",
+  "osExploreSub": "People to meet",
+  "osOpportunities": "Opportunities",
+  "osOpportunitiesSub": "The latest list you opened",
+  "osSavedOpportunities": "Saved opportunities",
+  "osSavedOpportunitiesSub": "{count, plural, =1{1 saved} other{{count} saved}}",
+  "@osSavedOpportunitiesSub": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "osLearning": "Skill Labs in progress",
+  "osLearningSub": "{count, plural, =1{1 course or lesson} other{{count} courses and lessons}}",
+  "@osLearningSub": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "osNeedApply": "Apply to an opportunity",
+  "osNeedBook": "Book a mentor session",
+  "osNeedPost": "Post to the community",
+  "osNeedPay": "Payments and Pro membership",
+  "osPending": "{count, plural, =1{1 change is waiting to be sent} other{{count} changes are waiting to be sent}}",
+  "@osPending": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "osPendingHint": "Saves and completed lessons you made offline are sent as soon as you are back online.",
+  "osConflictTitle": "Some offline changes could not be applied",
+  "osConflictItem": "{what}: {message}",
+  "@osConflictItem": {
+    "placeholders": { "what": { "type": "String" }, "message": { "type": "String" } }
+  },
+  "osConflictOk": "Got it",
+  "osWhatSaveOpp": "Saving an opportunity",
+  "osWhatUnsaveOpp": "Removing a saved opportunity",
+  "osWhatSaveLearning": "Saving a Skill Lab",
+  "osWhatUnsaveLearning": "Removing a saved Skill Lab",
+  "osWhatComplete": "Marking a Skill Lab complete",
+  "osWhatLesson": "Marking a lesson complete",
+  "osTimeToday": "today at {time}",
+  "@osTimeToday": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+  "osTimeOn": "on {date}",
+  "@osTimeOn": {
+    "placeholders": { "date": { "type": "String" } }
+  },
   "lnSavedCopyBanner": "Showing your saved copy. Connect to the internet to keep learning.",
   "lnLessonOf": "Lesson {n} of {total}",
   "@lnLessonOf": {

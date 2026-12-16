@@ -17,10 +17,9 @@ class AdminSlaDto {
     required this.totalOverdue,
     required this.totalDecided30d,
   });
-
-  factory AdminSlaDto.fromJson(Map<String, Object?> json) =>
-      _$AdminSlaDtoFromJson(json);
-
+  
+  factory AdminSlaDto.fromJson(Map<String, Object?> json) => _$AdminSlaDtoFromJson(json);
+  
   final num slaWorkingDays;
   final List<AdminSlaTypeDto> byType;
 

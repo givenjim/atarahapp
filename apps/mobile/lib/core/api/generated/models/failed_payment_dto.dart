@@ -25,10 +25,9 @@ class FailedPaymentDto {
     this.failureReason,
     this.expiresAt,
   });
-
-  factory FailedPaymentDto.fromJson(Map<String, Object?> json) =>
-      _$FailedPaymentDtoFromJson(json);
-
+  
+  factory FailedPaymentDto.fromJson(Map<String, Object?> json) => _$FailedPaymentDtoFromJson(json);
+  
   final String id;
   final FailedPaymentDtoKind kind;
   final String status;

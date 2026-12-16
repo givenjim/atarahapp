@@ -58,7 +58,7 @@ class _OpportunitiesClient implements OpportunitiesClient {
     OpportunityTrust? trust,
     num? page = 1,
     num? limit = 20,
-    Sort2? sort = Sort2.deadline,
+    Sort? sort = Sort.deadline,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{

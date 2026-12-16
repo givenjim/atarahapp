@@ -14,10 +14,9 @@ class EvidenceAccessDto {
     required this.watermark,
     required this.mimeType,
   });
-
-  factory EvidenceAccessDto.fromJson(Map<String, Object?> json) =>
-      _$EvidenceAccessDtoFromJson(json);
-
+  
+  factory EvidenceAccessDto.fromJson(Map<String, Object?> json) => _$EvidenceAccessDtoFromJson(json);
+  
   /// Signed address that stops working after expiresAt.
   final String url;
   final DateTime expiresAt;

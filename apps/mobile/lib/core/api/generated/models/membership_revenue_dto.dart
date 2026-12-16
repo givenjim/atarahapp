@@ -18,10 +18,9 @@ class MembershipRevenueDto {
     required this.payments,
     required this.days,
   });
-
-  factory MembershipRevenueDto.fromJson(Map<String, Object?> json) =>
-      _$MembershipRevenueDtoFromJson(json);
-
+  
+  factory MembershipRevenueDto.fromJson(Map<String, Object?> json) => _$MembershipRevenueDtoFromJson(json);
+  
   final String from;
   final String to;
   final num grossMinor;

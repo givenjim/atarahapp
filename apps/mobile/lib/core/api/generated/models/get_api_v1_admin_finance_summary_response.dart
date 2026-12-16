@@ -10,15 +10,15 @@ part 'get_api_v1_admin_finance_summary_response.g.dart';
 
 @JsonSerializable()
 class GetApiV1AdminFinanceSummaryResponse {
-  const GetApiV1AdminFinanceSummaryResponse({required this.data, this.meta});
-
-  factory GetApiV1AdminFinanceSummaryResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$GetApiV1AdminFinanceSummaryResponseFromJson(json);
-
+  const GetApiV1AdminFinanceSummaryResponse({
+    required this.data,
+    this.meta,
+  });
+  
+  factory GetApiV1AdminFinanceSummaryResponse.fromJson(Map<String, Object?> json) => _$GetApiV1AdminFinanceSummaryResponseFromJson(json);
+  
   final FinanceSummaryDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$GetApiV1AdminFinanceSummaryResponseToJson(this);
+  Map<String, Object?> toJson() => _$GetApiV1AdminFinanceSummaryResponseToJson(this);
 }

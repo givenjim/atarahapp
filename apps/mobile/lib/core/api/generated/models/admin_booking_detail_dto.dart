@@ -39,10 +39,9 @@ class AdminBookingDetailDto {
     this.payment,
     this.feedback,
   });
-
-  factory AdminBookingDetailDto.fromJson(Map<String, Object?> json) =>
-      _$AdminBookingDetailDtoFromJson(json);
-
+  
+  factory AdminBookingDetailDto.fromJson(Map<String, Object?> json) => _$AdminBookingDetailDtoFromJson(json);
+  
   final String id;
   final BookingStatus status;
   final AdminPersonDto mentee;

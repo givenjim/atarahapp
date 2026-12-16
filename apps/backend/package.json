@@ -20,6 +20,7 @@
     "db:migrate": "prisma migrate deploy",
     "db:migrate:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
+    "db:seed:launch-flags": "ts-node --transpile-only prisma/seed/launch-flags-cli.ts",
     "db:seed:media": "ts-node --transpile-only prisma/seed/media-cli.ts",
     "db:generate": "prisma generate",
     "db:provision": "node --env-file-if-exists=.env scripts/provision-backend-role.mjs",

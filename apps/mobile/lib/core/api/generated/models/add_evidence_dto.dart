@@ -17,10 +17,9 @@ class AddEvidenceDto {
     this.url,
     this.label,
   });
-
-  factory AddEvidenceDto.fromJson(Map<String, Object?> json) =>
-      _$AddEvidenceDtoFromJson(json);
-
+  
+  factory AddEvidenceDto.fromJson(Map<String, Object?> json) => _$AddEvidenceDtoFromJson(json);
+  
   /// References have their own route.
   final AddEvidenceDtoType type;
 

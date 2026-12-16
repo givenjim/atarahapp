@@ -16,10 +16,9 @@ class AdminBookingPaymentDto {
     required this.platformFeeMinor,
     this.receiptNumber,
   });
-
-  factory AdminBookingPaymentDto.fromJson(Map<String, Object?> json) =>
-      _$AdminBookingPaymentDtoFromJson(json);
-
+  
+  factory AdminBookingPaymentDto.fromJson(Map<String, Object?> json) => _$AdminBookingPaymentDtoFromJson(json);
+  
   final String id;
   final String status;
   final num amountMinor;

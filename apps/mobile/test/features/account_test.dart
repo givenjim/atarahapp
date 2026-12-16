@@ -217,7 +217,9 @@ void main() {
       );
     });
 
-    testWidgets('Listings and Mentors lead to their Soon screens', (t) async {
+    testWidgets('Listings filters the list; there is no Mentors chip yet', (
+      t,
+    ) async {
       final h = await openApp(
         t,
         at: '/saved',
@@ -229,8 +231,9 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       await tapText(t, 'Listings');
-      expect(h.path, startsWith('/soon/p2'));
-      expect(find.text('Soon · P2'), findsOneWidget);
+      expect(h.path, '/saved');
+      expect(find.text('Soon · P2'), findsNothing);
+      expect(find.text('Mentors'), findsNothing);
     });
 
     testWidgets(

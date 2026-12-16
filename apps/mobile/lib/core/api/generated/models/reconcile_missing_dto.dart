@@ -14,10 +14,9 @@ class ReconcileMissingDto {
     this.receiptNumber,
     this.day,
   });
-
-  factory ReconcileMissingDto.fromJson(Map<String, Object?> json) =>
-      _$ReconcileMissingDtoFromJson(json);
-
+  
+  factory ReconcileMissingDto.fromJson(Map<String, Object?> json) => _$ReconcileMissingDtoFromJson(json);
+  
   final String paymentId;
   final String? receiptNumber;
   final num amountMinor;

@@ -1,0 +1,84 @@
+// Creative economy layer (P3-M3): organisations, the nightly county ecosystem aggregates and curated rising talent.
+// Owner module: economy. Foreign keys to counties, users and creative profiles exist in the database (see the migration)
+// but are not modelled as Prisma relations, so this file does not need back-relations on shared models.
+
+enum OrganisationType {
+  GOVERNMENT_AGENCY
+  CREATIVE_SPACE
+  FESTIVAL
+  STUDIO
+  GALLERY
+  VENUE
+  TRAINING_ORGANISATION
+  LABEL
+  NGO
+  OTHER
+}
+
+/// DRAFT is the only state a CSV import can create. Members only ever see PUBLISHED rows.
+enum OrganisationStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+/// An organisation of the creative economy shown on a county page. Staff-curated; `verified` is a staff statement that
+/// the organisation and its website were checked, not a membership state.
+model CreativeOrganisation {
+  id             String             @id @default(uuid()) @db.Uuid
+  slug           String             @unique
+  name           String
+  type           OrganisationType   @default(OTHER)
+  countyId       String?            @db.Uuid
+  /// Free text town or neighbourhood (optional).
+  town           String?
+  description    String?
+  website        String?
+  /// Host of `website`, derived by the service; named by the "Leaving Atarah" modal.
+  websiteDomain  String?
+  verified       Boolean            @default(false)
+  status         OrganisationStatus @default(DRAFT)
+  publishedAt    DateTime?
+  /// Set by a CSV import; null for rows staff typed in.
+  importedAt     DateTime?
+  createdById    String?            @db.Uuid
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  @@index([countyId, status])
+  @@index([status, name])
+  @@map("creative_organisations")
+}
+
+/// Materialised per-county aggregates, rebuilt nightly by the `economy` queue (and on demand by staff). Raw counts are
+/// stored here; the API applies the "Fewer than 5" suppression when it reads them, so the rule lives in one place.
+model CountyEcosystemStat {
+  countyId               String   @id @db.Uuid
+  /// Distinct members whose location visibility lets them be counted in this county.
+  creativesCount         Int      @default(0)
+  organisationsCount     Int      @default(0)
+  openOpportunitiesCount Int      @default(0)
+  /// [{ disciplineId, name, slug, count }] highest first; members counted once per discipline they practise.
+  disciplines            Json     @default("[]")
+  computedAt             DateTime @default(now())
+
+  @@map("county_ecosystem_stats")
+}
+
+/// A member staff chose to feature, with the reason in words. Never a popularity score alone. One active pick per
+/// member (a partial unique index in the migration).
+model RisingTalentPick {
+  id          String    @id @default(uuid()) @db.Uuid
+  profileId   String    @db.Uuid
+  reason      String
+  pickedById  String?   @db.Uuid
+  active      Boolean   @default(true)
+  endedAt     DateTime?
+  endedReason String?
+  endedById   String?   @db.Uuid
+  createdAt   DateTime  @default(now())
+
+  @@index([active, createdAt(sort: Desc)])
+  @@index([profileId])
+  @@map("rising_talent_picks")
+}

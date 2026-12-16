@@ -17,10 +17,9 @@ class TimelineStepDto {
     required this.state,
     this.at,
   });
-
-  factory TimelineStepDto.fromJson(Map<String, Object?> json) =>
-      _$TimelineStepDtoFromJson(json);
-
+  
+  factory TimelineStepDto.fromJson(Map<String, Object?> json) => _$TimelineStepDtoFromJson(json);
+  
   final TimelineStepDtoKey key;
   final String label;
   final TimelineStepDtoState state;

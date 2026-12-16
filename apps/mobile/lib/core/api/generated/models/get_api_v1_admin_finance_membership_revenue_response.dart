@@ -14,14 +14,11 @@ class GetApiV1AdminFinanceMembershipRevenueResponse {
     required this.data,
     this.meta,
   });
-
-  factory GetApiV1AdminFinanceMembershipRevenueResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$GetApiV1AdminFinanceMembershipRevenueResponseFromJson(json);
-
+  
+  factory GetApiV1AdminFinanceMembershipRevenueResponse.fromJson(Map<String, Object?> json) => _$GetApiV1AdminFinanceMembershipRevenueResponseFromJson(json);
+  
   final MembershipRevenueDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$GetApiV1AdminFinanceMembershipRevenueResponseToJson(this);
+  Map<String, Object?> toJson() => _$GetApiV1AdminFinanceMembershipRevenueResponseToJson(this);
 }

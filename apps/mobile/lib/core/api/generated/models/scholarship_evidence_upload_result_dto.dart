@@ -15,17 +15,14 @@ class ScholarshipEvidenceUploadResultDto {
     required this.headers,
     required this.expiresAt,
   });
-
-  factory ScholarshipEvidenceUploadResultDto.fromJson(
-    Map<String, Object?> json,
-  ) => _$ScholarshipEvidenceUploadResultDtoFromJson(json);
-
+  
+  factory ScholarshipEvidenceUploadResultDto.fromJson(Map<String, Object?> json) => _$ScholarshipEvidenceUploadResultDtoFromJson(json);
+  
   final String id;
   final String uploadUrl;
   final String method;
   final Map<String, String> headers;
   final DateTime expiresAt;
 
-  Map<String, Object?> toJson() =>
-      _$ScholarshipEvidenceUploadResultDtoToJson(this);
+  Map<String, Object?> toJson() => _$ScholarshipEvidenceUploadResultDtoToJson(this);
 }

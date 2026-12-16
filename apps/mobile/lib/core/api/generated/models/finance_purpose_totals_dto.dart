@@ -18,10 +18,9 @@ class FinancePurposeTotalsDto {
     required this.platformFeeMinor,
     required this.netMinor,
   });
-
-  factory FinancePurposeTotalsDto.fromJson(Map<String, Object?> json) =>
-      _$FinancePurposeTotalsDtoFromJson(json);
-
+  
+  factory FinancePurposeTotalsDto.fromJson(Map<String, Object?> json) => _$FinancePurposeTotalsDtoFromJson(json);
+  
   final FinancePurposeTotalsDtoPurpose purpose;
   final num payments;
 

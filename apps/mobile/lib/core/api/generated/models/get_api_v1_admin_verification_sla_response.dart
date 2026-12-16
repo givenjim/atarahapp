@@ -10,15 +10,15 @@ part 'get_api_v1_admin_verification_sla_response.g.dart';
 
 @JsonSerializable()
 class GetApiV1AdminVerificationSlaResponse {
-  const GetApiV1AdminVerificationSlaResponse({required this.data, this.meta});
-
-  factory GetApiV1AdminVerificationSlaResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$GetApiV1AdminVerificationSlaResponseFromJson(json);
-
+  const GetApiV1AdminVerificationSlaResponse({
+    required this.data,
+    this.meta,
+  });
+  
+  factory GetApiV1AdminVerificationSlaResponse.fromJson(Map<String, Object?> json) => _$GetApiV1AdminVerificationSlaResponseFromJson(json);
+  
   final AdminSlaDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$GetApiV1AdminVerificationSlaResponseToJson(this);
+  Map<String, Object?> toJson() => _$GetApiV1AdminVerificationSlaResponseToJson(this);
 }

@@ -20,10 +20,9 @@ class MentorshipEarningsDto {
     required this.mentorNetMinor,
     required this.days,
   });
-
-  factory MentorshipEarningsDto.fromJson(Map<String, Object?> json) =>
-      _$MentorshipEarningsDtoFromJson(json);
-
+  
+  factory MentorshipEarningsDto.fromJson(Map<String, Object?> json) => _$MentorshipEarningsDtoFromJson(json);
+  
   final String from;
   final String to;
   final num sessions;

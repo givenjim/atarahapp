@@ -1,5 +1,6 @@
 import '../../core/api/generated/export.dart';
 import '../../core/networking/failures.dart';
+import '../../core/storage/offline_cache.dart';
 
 /// What narrows the list of creatives on Explore. Equal filters are equal values, so the live result count in
 /// the filters sheet can be cached per combination.
@@ -88,9 +89,12 @@ int _total(dynamic meta, int fallback) {
 /// Home, finding creatives, search and articles, with errors mapped to typed failures. Widgets go through
 /// providers; tests replace this with an in-memory fake.
 class DiscoverRepository {
-  DiscoverRepository({required this._api});
+  DiscoverRepository({required this._api, this._cache});
 
   final AtarahApiClient _api;
+
+  /// The device copy Home and Explore's first page are painted from while the server answers (null in tests).
+  final OfflineCache? _cache;
 
   Future<T> _guard<T>(Future<T> Function() call) async {
     try {
@@ -100,8 +104,22 @@ class DiscoverRepository {
     }
   }
 
-  Future<HomeDto> home() =>
-      _guard(() async => (await _api.discover.homeFeed()).data);
+  Future<HomeDto> home() => _guard(() async {
+    final home = (await _api.discover.homeFeed()).data;
+    await _cache?.write(OfflineNames.home, home.toJson());
+    return home;
+  });
+
+  /// The Home payload as the member last saw it, or null.
+  Future<HomeDto?> cachedHome() async {
+    final saved = await _cache?.read(OfflineNames.home);
+    if (saved is! Map) return null;
+    try {
+      return HomeDto.fromJson(saved.cast<String, Object?>());
+    } on Object {
+      return null;
+    }
+  }
 
   Future<PageOf<CreativeCardDto>> creatives(
     CreativeFilters f, {
@@ -114,12 +132,35 @@ class DiscoverRepository {
       countyId: f.countyId,
       available: f.available ? true : null,
       verified: f.verified ? true : null,
-      sort: f.recent ? Sort.recent : Sort.relevance,
+      sort: f.recent ? Sort2.recent : Sort2.relevance,
       page: page,
       limit: limit,
     );
-    return PageOf(res.data, _total(res.meta, res.data.length));
+    final result = PageOf(res.data, _total(res.meta, res.data.length));
+    // Only the unfiltered first page is kept: it is what Explore opens on.
+    if (page == 1 && f.isEmpty) {
+      await _cache?.write(OfflineNames.exploreFirstPage, {
+        'total': result.total,
+        'items': [for (final c in result.items) c.toJson()],
+      });
+    }
+    return result;
   });
+
+  /// Explore's unfiltered first page as the member last saw it, or null.
+  Future<PageOf<CreativeCardDto>?> cachedCreativesFirstPage() async {
+    final saved = await _cache?.read(OfflineNames.exploreFirstPage);
+    if (saved is! Map || saved['items'] is! List) return null;
+    try {
+      final items = [
+        for (final j in saved['items'] as List)
+          CreativeCardDto.fromJson((j as Map).cast<String, Object?>()),
+      ];
+      return PageOf(items, (saved['total'] as num?)?.toInt() ?? items.length);
+    } on Object {
+      return null;
+    }
+  }
 
   Future<List<SearchGroupDto>> search(
     String q, {

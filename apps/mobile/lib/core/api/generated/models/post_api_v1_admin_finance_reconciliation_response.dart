@@ -14,14 +14,11 @@ class PostApiV1AdminFinanceReconciliationResponse {
     required this.data,
     this.meta,
   });
-
-  factory PostApiV1AdminFinanceReconciliationResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$PostApiV1AdminFinanceReconciliationResponseFromJson(json);
-
+  
+  factory PostApiV1AdminFinanceReconciliationResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminFinanceReconciliationResponseFromJson(json);
+  
   final ReconcileReportDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$PostApiV1AdminFinanceReconciliationResponseToJson(this);
+  Map<String, Object?> toJson() => _$PostApiV1AdminFinanceReconciliationResponseToJson(this);
 }

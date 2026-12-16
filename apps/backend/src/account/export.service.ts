@@ -242,6 +242,7 @@ export class ExportService {
       prefs,
       notifPrefs,
       consents,
+      consentEvents,
       devices,
       links,
       disciplines,
@@ -290,6 +291,11 @@ export class ExportService {
       p.memberPreference.findUnique({ where: { userId } }),
       p.notificationPreference.findMany({ where: { userId } }),
       p.consentRecord.findMany({ where: { userId } }),
+      p.consentEvent.findMany({
+        where: { userId },
+        select: { purpose: true, granted: true, source: true, createdAt: true },
+        orderBy: { createdAt: 'asc' },
+      }),
       p.userDevice.findMany({
         where: { userId },
         select: { name: true, platform: true, createdAt: true, lastSeenAt: true },
@@ -388,6 +394,7 @@ export class ExportService {
         preferences: prefs,
         notificationPreferences: notifPrefs,
         consents,
+        consentEvents,
         devices,
       }),
       entry('profile.json', {

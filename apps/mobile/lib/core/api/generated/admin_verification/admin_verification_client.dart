@@ -28,8 +28,7 @@ part 'admin_verification_client.g.dart';
 
 @RestApi()
 abstract class AdminVerificationClient {
-  factory AdminVerificationClient(Dio dio, {String? baseUrl}) =
-      _AdminVerificationClient;
+  factory AdminVerificationClient(Dio dio, {String? baseUrl}) = _AdminVerificationClient;
 
   @GET('/api/v1/admin/verification/summary')
   Future<GetApiV1AdminVerificationSummaryResponse> verificationSummary();
@@ -59,33 +58,30 @@ abstract class AdminVerificationClient {
   });
 
   @POST('/api/v1/admin/verification/cases/{id}/release')
-  Future<PostApiV1AdminVerificationCasesIdReleaseResponse>
-  releaseVerificationCase({@Path('id') required String id});
+  Future<PostApiV1AdminVerificationCasesIdReleaseResponse> releaseVerificationCase({
+    @Path('id') required String id,
+  });
 
   @POST('/api/v1/admin/verification/cases/{id}/evidence/{evidenceId}/access')
-  Future<PostApiV1AdminVerificationCasesIdEvidenceEvidenceIdAccessResponse>
-  verificationEvidenceAccess({
+  Future<PostApiV1AdminVerificationCasesIdEvidenceEvidenceIdAccessResponse> verificationEvidenceAccess({
     @Path('id') required String id,
     @Path('evidenceId') required String evidenceId,
   });
 
   @POST('/api/v1/admin/verification/cases/{id}/approve')
-  Future<PostApiV1AdminVerificationCasesIdApproveResponse>
-  approveVerificationCase({
+  Future<PostApiV1AdminVerificationCasesIdApproveResponse> approveVerificationCase({
     @Path('id') required String id,
     @Body() required ApproveCaseDto body,
   });
 
   @POST('/api/v1/admin/verification/cases/{id}/reject')
-  Future<PostApiV1AdminVerificationCasesIdRejectResponse>
-  rejectVerificationCase({
+  Future<PostApiV1AdminVerificationCasesIdRejectResponse> rejectVerificationCase({
     @Path('id') required String id,
     @Body() required RejectCaseDto body,
   });
 
   @POST('/api/v1/admin/verification/cases/{id}/request-info')
-  Future<PostApiV1AdminVerificationCasesIdRequestInfoResponse>
-  requestVerificationInfo({
+  Future<PostApiV1AdminVerificationCasesIdRequestInfoResponse> requestVerificationInfo({
     @Path('id') required String id,
     @Body() required RequestInfoDto body,
   });

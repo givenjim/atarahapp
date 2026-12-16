@@ -14,7 +14,7 @@ class OpportunityFilters {
     this.remote = false,
     this.deadline,
     this.trust,
-    this.sort = Sort2.deadline,
+    this.sort = Sort.deadline,
   });
 
   final OpportunityType? type;
@@ -27,7 +27,7 @@ class OpportunityFilters {
   final bool remote;
   final Deadline? deadline;
   final OpportunityTrust? trust;
-  final Sort2 sort;
+  final Sort sort;
 
   /// Filters from the sheet (the category and the sort are tabs, not filters).
   int get activeCount => [
@@ -47,7 +47,7 @@ class OpportunityFilters {
     bool? remote,
     Object? deadline = _keep,
     Object? trust = _keep,
-    Sort2? sort,
+    Sort? sort,
   }) => OpportunityFilters(
     type: identical(type, _keep) ? this.type : type as OpportunityType?,
     q: identical(q, _keep) ? this.q : q as String?,
@@ -169,8 +169,22 @@ class OpportunitiesRepository {
     }
   }
 
-  Future<OpportunitiesHomeDto> home() =>
-      _guard(() async => (await _api.opportunities.home()).data);
+  Future<OpportunitiesHomeDto> home() => _guard(() async {
+    final home = (await _api.opportunities.home()).data;
+    await _cache?.write(OfflineNames.opportunitiesHome, home.toJson());
+    return home;
+  });
+
+  /// The Opportunities tab as the member last saw it, or null.
+  Future<OpportunitiesHomeDto?> cachedHome() async {
+    final saved = await _cache?.read(OfflineNames.opportunitiesHome);
+    if (saved is! Map) return null;
+    try {
+      return OpportunitiesHomeDto.fromJson(saved.cast<String, Object?>());
+    } on Object {
+      return null;
+    }
+  }
 
   Future<OpportunityPage> list(
     OpportunityFilters f, {
@@ -237,7 +251,7 @@ class OpportunitiesRepository {
         );
         // The first page of the saved list is kept for reading offline.
         if (tab == MyTab.saved && page == 1) {
-          await _cache?.write('saved-opportunities', {
+          await _cache?.write(OfflineNames.savedOpportunities, {
             'total': result.total,
             'items': [for (final i in result.items) i.toJson()],
           });
@@ -246,7 +260,7 @@ class OpportunitiesRepository {
       }).catchError((Object e) async {
         // Offline: the saved list the member last saw, read-only.
         if (e is NetworkFailure && tab == MyTab.saved && page == 1) {
-          final saved = await _cache?.read('saved-opportunities');
+          final saved = await _cache?.read(OfflineNames.savedOpportunities);
           if (saved is Map<String, Object?> && saved['items'] is List) {
             final items = [
               for (final j in saved['items'] as List)

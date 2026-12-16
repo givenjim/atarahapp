@@ -567,10 +567,10 @@ class _ComposeScreenState extends ConsumerState<ComposeScreen> {
                             icon: LucideIcons.briefcase,
                             label: l10n.cfdAttachOpportunity,
                             tone: AtTone.warning,
-                            // Attaching an opportunity arrives with Opportunities (P1-M9).
+                            // Posts carry no opportunity attachment yet (no backend field): honest "Soon · Later" (DEC-265).
                             onTap: () => context.push(
                               Routes.soonPath(
-                                'p1',
+                                'later',
                                 name: l10n.cfdAttachOpportunity,
                               ),
                             ),

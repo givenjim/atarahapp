@@ -12,6 +12,8 @@ import '../../core/l10n/app_localizations.dart';
 import '../../core/networking/failures.dart';
 import '../../core/providers.dart';
 import '../../core/routing/routes.dart';
+import '../ai/ai_sheets.dart';
+import '../ai/ai_strings.dart';
 import '../onboarding/onboarding_providers.dart';
 import '../profile/profile_providers.dart';
 import 'media_seams.dart';
@@ -302,6 +304,28 @@ class _ProjectEditorScreenState extends ConsumerState<ProjectEditorScreen> {
     }
     await _save();
     return _saveState == _SaveState.saved;
+  }
+
+  // ---- AI help ----
+
+  /// "Help me describe this": saves the draft first (the assistant reads the saved project), then opens the sheet.
+  /// Apply has already written the description on the server; the field just shows it, still editable.
+  Future<void> _helpDescribe() async {
+    if (_title.text.trim().isEmpty) {
+      setState(() => _banner = AiStrings.saveFirst);
+      return;
+    }
+    if (!await _flush() || !mounted) return;
+    final id = _id;
+    if (id == null) return;
+    await showProjectAiSheet(
+      context,
+      projectId: id,
+      onApplied: (text) {
+        if (_disposed) return;
+        setState(() => _description.text = text);
+      },
+    );
   }
 
   // ---- files ----
@@ -756,9 +780,7 @@ class _ProjectEditorScreenState extends ConsumerState<ProjectEditorScreen> {
             variant: AtButtonVariant.tertiary,
             size: AtButtonSize.sm,
             icon: LucideIcons.sparkles,
-            // The assistant arrives with the AI phase; until then it opens its labelled screen.
-            onPressed: () =>
-                context.push(Routes.soonPath('p3', name: l10n.pjHelpDescribe)),
+            onPressed: _helpDescribe,
           ),
         ),
         const SizedBox(height: 12),

@@ -113,10 +113,23 @@ export class StorageService implements OnModuleInit {
     return Buffer.from(await res.arrayBuffer());
   }
 
-  async write(kind: BucketKind, key: string, body: Buffer, contentType: string): Promise<void> {
-    const { error } = await this.supabase.storage
-      .from(this.bucketName(kind))
-      .upload(key, body, { contentType, upsert: true });
+  /**
+   * `cacheControlSeconds` is stored with the object and served as its `Cache-Control: max-age`. Image renditions are
+   * keyed by the asset id and never change, so the media module asks for a year (P3-M5); everything else keeps the
+   * storage default.
+   */
+  async write(
+    kind: BucketKind,
+    key: string,
+    body: Buffer,
+    contentType: string,
+    opts: { cacheControlSeconds?: number } = {},
+  ): Promise<void> {
+    const { error } = await this.supabase.storage.from(this.bucketName(kind)).upload(key, body, {
+      contentType,
+      upsert: true,
+      ...(opts.cacheControlSeconds ? { cacheControl: String(opts.cacheControlSeconds) } : {}),
+    });
     if (error) throw new Error(error.message);
   }
 

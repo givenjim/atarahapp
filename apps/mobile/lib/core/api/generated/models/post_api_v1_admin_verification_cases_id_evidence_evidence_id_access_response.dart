@@ -14,19 +14,11 @@ class PostApiV1AdminVerificationCasesIdEvidenceEvidenceIdAccessResponse {
     required this.data,
     this.meta,
   });
-
-  factory PostApiV1AdminVerificationCasesIdEvidenceEvidenceIdAccessResponse.fromJson(
-    Map<String, Object?> json,
-  ) =>
-      _$PostApiV1AdminVerificationCasesIdEvidenceEvidenceIdAccessResponseFromJson(
-        json,
-      );
-
+  
+  factory PostApiV1AdminVerificationCasesIdEvidenceEvidenceIdAccessResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminVerificationCasesIdEvidenceEvidenceIdAccessResponseFromJson(json);
+  
   final EvidenceAccessDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$PostApiV1AdminVerificationCasesIdEvidenceEvidenceIdAccessResponseToJson(
-        this,
-      );
+  Map<String, Object?> toJson() => _$PostApiV1AdminVerificationCasesIdEvidenceEvidenceIdAccessResponseToJson(this);
 }

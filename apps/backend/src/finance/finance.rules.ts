@@ -12,7 +12,7 @@ export function parseCsv(text: string): string[][] {
   let row: string[] = [];
   let cell = '';
   let quoted = false;
-  const src = text.replace(/^﻿/, '');
+  const src = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text; // strip a byte-order mark
   for (let i = 0; i < src.length; i += 1) {
     const ch = src[i];
     if (quoted) {

@@ -42,6 +42,8 @@ model Project {
   category     ProjectCategory   @default(PROJECT)
   disciplineId String?           @db.Uuid
   description  String?
+  /// True when the description came from the member applying an AI suggestion (P3-M2). A manual edit clears it.
+  descriptionAiAssisted Boolean      @default(false)
   outcome      String?
   featured     Boolean           @default(false)
   status       PublicationStatus @default(DRAFT)

@@ -39,6 +39,11 @@ describe('analytics catalogue', () => {
         'project_created',
         'registration',
         'search_performed',
+        'ai_suggestion_generated',
+        'ai_suggestion_applied',
+        'ai_prepare_created',
+        'county_viewed',
+        'organisation_viewed',
       ].sort(),
     );
   });

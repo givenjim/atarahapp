@@ -8,11 +8,13 @@ part 'last_payment_dto.g.dart';
 
 @JsonSerializable()
 class LastPaymentDto {
-  const LastPaymentDto({required this.amountLabel, required this.paidAt});
-
-  factory LastPaymentDto.fromJson(Map<String, Object?> json) =>
-      _$LastPaymentDtoFromJson(json);
-
+  const LastPaymentDto({
+    required this.amountLabel,
+    required this.paidAt,
+  });
+  
+  factory LastPaymentDto.fromJson(Map<String, Object?> json) => _$LastPaymentDtoFromJson(json);
+  
   final String amountLabel;
   final DateTime paidAt;
 

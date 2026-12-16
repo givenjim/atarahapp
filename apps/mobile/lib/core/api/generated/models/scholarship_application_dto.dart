@@ -23,10 +23,9 @@ class ScholarshipApplicationDto {
     this.grantedMonths,
     this.decidedAt,
   });
-
-  factory ScholarshipApplicationDto.fromJson(Map<String, Object?> json) =>
-      _$ScholarshipApplicationDtoFromJson(json);
-
+  
+  factory ScholarshipApplicationDto.fromJson(Map<String, Object?> json) => _$ScholarshipApplicationDtoFromJson(json);
+  
   final String id;
   final ScholarshipApplicationDtoCategory category;
   final String institution;

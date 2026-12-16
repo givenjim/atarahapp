@@ -36,8 +36,7 @@ abstract class VerificationClient {
   Future<GetApiV1VerificationCreativeResponse> verificationCreative();
 
   @POST('/api/v1/verification/creative/start')
-  Future<PostApiV1VerificationCreativeStartResponse>
-  startCreativeVerification();
+  Future<PostApiV1VerificationCreativeStartResponse> startCreativeVerification();
 
   @GET('/api/v1/verification/skills/{skillId}')
   Future<GetApiV1VerificationSkillsSkillIdResponse> verificationSkill({
@@ -45,8 +44,9 @@ abstract class VerificationClient {
   });
 
   @POST('/api/v1/verification/skills/{skillId}/start')
-  Future<PostApiV1VerificationSkillsSkillIdStartResponse>
-  startSkillVerification({@Path('skillId') required String skillId});
+  Future<PostApiV1VerificationSkillsSkillIdStartResponse> startSkillVerification({
+    @Path('skillId') required String skillId,
+  });
 
   @GET('/api/v1/verification/cases/{id}')
   Future<GetApiV1VerificationCasesIdResponse> verificationCase({
@@ -66,22 +66,19 @@ abstract class VerificationClient {
   });
 
   @DELETE('/api/v1/verification/cases/{id}/evidence/{evidenceId}')
-  Future<DeleteApiV1VerificationCasesIdEvidenceEvidenceIdResponse>
-  removeVerificationEvidence({
+  Future<DeleteApiV1VerificationCasesIdEvidenceEvidenceIdResponse> removeVerificationEvidence({
     @Path('id') required String id,
     @Path('evidenceId') required String evidenceId,
   });
 
   @POST('/api/v1/verification/cases/{id}/references')
-  Future<PostApiV1VerificationCasesIdReferencesResponse>
-  addVerificationReference({
+  Future<PostApiV1VerificationCasesIdReferencesResponse> addVerificationReference({
     @Path('id') required String id,
     @Body() required AddReferenceDto body,
   });
 
   @POST('/api/v1/verification/cases/{id}/references/{referenceId}/resend')
-  Future<PostApiV1VerificationCasesIdReferencesReferenceIdResendResponse>
-  resendVerificationReference({
+  Future<PostApiV1VerificationCasesIdReferencesReferenceIdResendResponse> resendVerificationReference({
     @Path('id') required String id,
     @Path('referenceId') required String referenceId,
   });
@@ -92,8 +89,9 @@ abstract class VerificationClient {
   });
 
   @GET('/api/v1/verification/references/{token}')
-  Future<GetApiV1VerificationReferencesTokenResponse>
-  verificationReferenceRequest({@Path('token') required String token});
+  Future<GetApiV1VerificationReferencesTokenResponse> verificationReferenceRequest({
+    @Path('token') required String token,
+  });
 
   @POST('/api/v1/verification/references/{token}/respond')
   Future<void> respondToVerificationReference({

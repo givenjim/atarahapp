@@ -32,10 +32,9 @@ class AdminApplicationDto {
     this.reviewedAt,
     this.reviewedById,
   });
-
-  factory AdminApplicationDto.fromJson(Map<String, Object?> json) =>
-      _$AdminApplicationDtoFromJson(json);
-
+  
+  factory AdminApplicationDto.fromJson(Map<String, Object?> json) => _$AdminApplicationDtoFromJson(json);
+  
   final String id;
   final MentorApplicationStatus status;
   final String headline;

@@ -15,10 +15,9 @@ class ScholarshipEvidenceUploadDto {
     required this.mimeType,
     required this.sizeBytes,
   });
-
-  factory ScholarshipEvidenceUploadDto.fromJson(Map<String, Object?> json) =>
-      _$ScholarshipEvidenceUploadDtoFromJson(json);
-
+  
+  factory ScholarshipEvidenceUploadDto.fromJson(Map<String, Object?> json) => _$ScholarshipEvidenceUploadDtoFromJson(json);
+  
   final ScholarshipEvidenceUploadDtoKind kind;
   final String mimeType;
 

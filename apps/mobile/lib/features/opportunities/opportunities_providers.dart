@@ -3,8 +3,13 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../core/api/generated/export.dart';
 import '../../core/auth/session_controller.dart';
+import '../../core/connectivity/connectivity_provider.dart';
+import '../../core/networking/failures.dart';
+import '../../core/offline/action_queue.dart';
+import '../../core/offline/swr.dart';
 import '../../core/providers.dart';
 import '../../core/storage/offline_cache.dart';
+import '../offline/offline_sync.dart';
 import 'opportunities_repository.dart';
 
 part 'opportunities_providers.g.dart';
@@ -19,10 +24,12 @@ OpportunitiesRepository opportunitiesRepository(Ref ref) =>
       ),
     );
 
-/// The Opportunities tab's one aggregated payload.
+/// The Opportunities tab's one aggregated payload, stale while revalidating (the saved copy shows at once).
 @riverpod
-Future<OpportunitiesHomeDto> opportunitiesHome(Ref ref) =>
-    ref.watch(opportunitiesRepositoryProvider).home();
+Stream<OpportunitiesHomeDto> opportunitiesHome(Ref ref) {
+  final repo = ref.watch(opportunitiesRepositoryProvider);
+  return staleWhileRevalidate(cached: repo.cachedHome, fetch: repo.home);
+}
 
 /// One category list (or the whole list), a page at a time.
 class OpportunityList {
@@ -199,12 +206,24 @@ class OpportunitySaves extends _$OpportunitySaves {
     final next = !currentlySaved;
     state = {...state, id: next};
     final repo = ref.read(opportunitiesRepositoryProvider);
+    final kind = next
+        ? QueuedActionKind.saveOpportunity
+        : QueuedActionKind.unsaveOpportunity;
+    // Offline, saving is a safe action: the bookmark stays flipped and the change is sent when the device is back
+    // online (see OfflineSync). Nothing else here is queued.
+    if (ref.read(isOfflineProvider)) {
+      await ref.read(offlineSyncProvider.notifier).enqueue(kind, id);
+      return;
+    }
     try {
       if (next) {
         await repo.save(id);
       } else {
         await repo.unsave(id);
       }
+    } on NetworkFailure {
+      await ref.read(offlineSyncProvider.notifier).enqueue(kind, id);
+      return;
     } on Object {
       state = before;
       rethrow;

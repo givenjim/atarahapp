@@ -17,6 +17,14 @@ const verificationType = z.enum([
   'MENTOR',
 ]);
 
+const aiCapability = z.enum([
+  'ai_bio',
+  'ai_onboarding_bio',
+  'ai_project_description',
+  'opp_ai',
+  'learn_next',
+]);
+
 export const EVENT_SCHEMAS = {
   registration: z.object({ method: z.enum(['email', 'phone', 'unknown']) }).strict(),
   onboarding_completed: z.object({}).strict(),
@@ -73,6 +81,13 @@ export const EVENT_SCHEMAS = {
   verification_decided: z
     .object({ type: verificationType, outcome: z.enum(['approved', 'rejected']) })
     .strict(),
+  // Creative economy (P3-M3): the county or organisation looked at, never who looked or any free text.
+  county_viewed: z.object({ countyId: id }).strict(),
+  organisation_viewed: z.object({ organisationId: id }).strict(),
+  // Contextual AI (P3-M2): which capability and whether the fake provider answered; never the text.
+  ai_suggestion_generated: z.object({ capability: aiCapability, testMode: z.boolean() }).strict(),
+  ai_suggestion_applied: z.object({ capability: aiCapability }).strict(),
+  ai_prepare_created: z.object({}).strict(),
 } as const;
 
 export type AnalyticsEventName = keyof typeof EVENT_SCHEMAS;

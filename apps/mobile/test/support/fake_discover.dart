@@ -141,6 +141,12 @@ SearchHitDto opportunityHit(String id, String title) => SearchHitDto(
 /// In-memory stand-in for [DiscoverRepository]. Lists are filtered the way the server would for the cases
 /// the tests care about (discipline, county, availability, verified); everything is recorded.
 class FakeDiscoverRepository implements DiscoverRepository {
+  @override
+  Future<HomeDto?> cachedHome() async => null;
+
+  @override
+  Future<PageOf<CreativeCardDto>?> cachedCreativesFirstPage() async => null;
+
   FakeDiscoverRepository({
     HomeDto? home,
     List<CreativeCardDto>? creatives,

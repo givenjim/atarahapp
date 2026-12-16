@@ -15,6 +15,9 @@ COPY packages packages
 RUN pnpm install --frozen-lockfile --filter @atarah/backend...
 COPY apps/backend apps/backend
 RUN pnpm --filter @atarah/backend db:generate && pnpm --filter @atarah/backend build
+# Run as the unprivileged user that ships with the node image (Trivy DS-0002). Not build-tested in P3-M7.
+RUN chown -R node:node /repo
+USER node
 ENV NODE_ENV=production
 EXPOSE 3000
 WORKDIR /repo/apps/backend

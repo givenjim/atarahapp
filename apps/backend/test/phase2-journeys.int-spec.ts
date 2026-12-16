@@ -3,7 +3,6 @@ import { type INestApplication } from '@nestjs/common';
 import sharp from 'sharp';
 import request from 'supertest';
 import { AccessService } from '../src/access/access.service';
-import { AnalyticsService } from '../src/analytics/analytics.service';
 import { CvService } from '../src/cv/cv.service';
 import { PdfRenderer } from '../src/cv/pdf-renderer';
 import { FeatureFlagService } from '../src/feature-flags/feature-flag.service';
@@ -107,7 +106,6 @@ describe('Phase 2 journeys (integration)', () => {
   let membership: MembershipService;
   let access: AccessService;
   let core: BookingCoreService;
-  let analytics: AnalyticsService;
   const daraja = new FakeDaraja();
   const users: string[] = [];
   const files = new Map<string, Buffer>();
@@ -149,7 +147,6 @@ describe('Phase 2 journeys (integration)', () => {
     membership = app.get(MembershipService);
     access = app.get(AccessService);
     core = app.get(BookingCoreService);
-    analytics = app.get(AnalyticsService);
     Object.assign(app.get(StorageService), {
       read: async (_b: string, key: string) => {
         const f = files.get(key);

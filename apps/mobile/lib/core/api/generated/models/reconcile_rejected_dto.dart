@@ -8,11 +8,13 @@ part 'reconcile_rejected_dto.g.dart';
 
 @JsonSerializable()
 class ReconcileRejectedDto {
-  const ReconcileRejectedDto({required this.line, required this.reason});
-
-  factory ReconcileRejectedDto.fromJson(Map<String, Object?> json) =>
-      _$ReconcileRejectedDtoFromJson(json);
-
+  const ReconcileRejectedDto({
+    required this.line,
+    required this.reason,
+  });
+  
+  factory ReconcileRejectedDto.fromJson(Map<String, Object?> json) => _$ReconcileRejectedDtoFromJson(json);
+  
   final num line;
   final String reason;
 

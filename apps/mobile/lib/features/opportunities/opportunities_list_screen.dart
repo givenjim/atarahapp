@@ -16,7 +16,16 @@ import 'opportunity_filters_sheet.dart';
 /// A category of opportunities (or every one): its title, how many are open, the sort, a filters button and
 /// the cards. Pages in as the member scrolls.
 class OpportunitiesListScreen extends ConsumerStatefulWidget {
-  const OpportunitiesListScreen({super.key, this.type});
+  const OpportunitiesListScreen({
+    super.key,
+    this.type,
+    this.countyId,
+    this.countyName,
+  });
+
+  /// A county to start filtered to (from a county ecosystem page).
+  final String? countyId;
+  final String? countyName;
 
   /// The category; null lists everything.
   final OpportunityType? type;
@@ -29,7 +38,11 @@ class OpportunitiesListScreen extends ConsumerStatefulWidget {
 class _OpportunitiesListScreenState
     extends ConsumerState<OpportunitiesListScreen> {
   final _scroll = ScrollController();
-  late OpportunityFilters _filters = OpportunityFilters(type: widget.type);
+  late OpportunityFilters _filters = OpportunityFilters(
+    type: widget.type,
+    countyId: widget.countyId,
+    countyName: widget.countyName,
+  );
 
   @override
   void initState() {
@@ -54,7 +67,7 @@ class _OpportunitiesListScreenState
 
   Future<void> _openSort() async {
     final l10n = AppLocalizations.of(context);
-    final picked = await showAtBottomSheet<Sort2>(
+    final picked = await showAtBottomSheet<Sort>(
       context: context,
       title: l10n.opSortBy,
       builder: (ctx) => Padding(
@@ -67,7 +80,7 @@ class _OpportunitiesListScreenState
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            for (final s in [Sort2.deadline, Sort2.recent, Sort2.relevance])
+            for (final s in [Sort.deadline, Sort.recent, Sort.relevance])
               AtListRow(
                 title: _sortLabel(l10n, s),
                 showChevron: false,
@@ -85,9 +98,9 @@ class _OpportunitiesListScreenState
     }
   }
 
-  static String _sortLabel(AppLocalizations l10n, Sort2 s) => switch (s) {
-    Sort2.recent => l10n.opSortRecent,
-    Sort2.relevance => l10n.opSortRelevance,
+  static String _sortLabel(AppLocalizations l10n, Sort s) => switch (s) {
+    Sort.recent => l10n.opSortRecent,
+    Sort.relevance => l10n.opSortRelevance,
     _ => l10n.opSortDeadline,
   };
 

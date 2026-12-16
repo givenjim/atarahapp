@@ -6,10 +6,12 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/api/generated/export.dart';
+import '../../core/connectivity/connectivity_provider.dart';
 import '../../core/design_system/design_system.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/networking/failures.dart';
 import '../../core/routing/routes.dart';
+import '../ai/ai_sheets.dart';
 import '../discover/discover_common.dart';
 import '../profile/profile_providers.dart';
 import 'learning_cache.dart';
@@ -151,8 +153,8 @@ class _LessonState extends ConsumerState<_Lesson> {
   Future<void> _markComplete() async {
     final l10n = AppLocalizations.of(context);
     if (_busy) return;
-    if (widget.fromCache) {
-      showLabNotice(context, l10n.lnNeedsConnection);
+    if (widget.fromCache || ref.read(isOfflineProvider)) {
+      await _completeLater(l, l10n);
       return;
     }
     setState(() => _busy = true);
@@ -173,16 +175,20 @@ class _LessonState extends ConsumerState<_Lesson> {
       } else {
         _toCourse();
       }
+    } on NetworkFailure {
+      if (mounted) await _completeLater(l, l10n);
     } on Object catch (e) {
-      if (mounted) {
-        showLabNotice(
-          context,
-          e is NetworkFailure ? l10n.lnNeedsConnection : labError(e),
-        );
-      }
+      if (mounted) showLabNotice(context, labError(e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// Offline: "mark complete" is a safe action, so it is saved on this device and sent when the connection is back.
+  Future<void> _completeLater(LessonDto lesson, AppLocalizations l10n) async {
+    await _actions.queueLessonComplete(lesson.id);
+    if (!mounted) return;
+    showLabNotice(context, l10n.lnQueuedComplete);
   }
 
   void _addToPortfolio() {
@@ -258,8 +264,10 @@ class _LessonState extends ConsumerState<_Lesson> {
                 label: l10n.lnLearnNext,
                 icon: LucideIcons.sparkles,
                 variant: AtButtonVariant.tertiary,
-                onPressed: () =>
-                    context.push(Routes.soonPath('p3', name: l10n.lnLearnNext)),
+                onPressed: () => showLearnNextAiSheet(
+                  context,
+                  onOpen: (id) => context.push(Routes.coursePath(id)),
+                ),
               ),
             ],
           ),

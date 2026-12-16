@@ -26,10 +26,9 @@ class MentorCardDto {
     this.fromPriceMinor,
     this.nextAvailableAt,
   });
-
-  factory MentorCardDto.fromJson(Map<String, Object?> json) =>
-      _$MentorCardDtoFromJson(json);
-
+  
+  factory MentorCardDto.fromJson(Map<String, Object?> json) => _$MentorCardDtoFromJson(json);
+  
   /// The mentor profile id.
   final String id;
   final String? handle;

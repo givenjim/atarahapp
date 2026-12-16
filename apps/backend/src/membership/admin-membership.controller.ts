@@ -77,6 +77,7 @@ export class AdminMembershipController {
     return this.admin.detail(id);
   }
 
+  @RequiresRecentAuth()
   @Throttle({ default: { limit: 30, ttl: 60_000 } })
   @HttpCode(200)
   @ApiEnvelope(AdminMembershipDto)
@@ -108,6 +109,7 @@ export class AdminMembershipController {
     return this.admin.summary(m.id);
   }
 
+  @RequiresRecentAuth()
   @Throttle({ default: { limit: 30, ttl: 60_000 } })
   @HttpCode(200)
   @ApiEnvelope(AdminMembershipDto)
@@ -177,6 +179,7 @@ export class AdminMembershipController {
     return this.scholarships.evidenceUrl(this.actor(auth, ip, requestId), id);
   }
 
+  @RequiresRecentAuth()
   @Throttle({ default: { limit: 30, ttl: 60_000 } })
   @HttpCode(200)
   @ApiEnvelope(AdminScholarshipDto)

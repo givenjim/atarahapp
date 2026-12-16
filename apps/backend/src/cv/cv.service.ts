@@ -567,6 +567,12 @@ export class CvService {
    * so a visitor learns nothing about which links exist.
    */
   async publicPage(handle: string, token: string, now = new Date()): Promise<string | null> {
+    const doc = await this.publicDocument(handle, token, now);
+    return doc ? renderCvHtml(doc, now) : null;
+  }
+
+  /** The filtered document behind a share link (JSON for the public web, P3-M4). Same refusal rules as `publicPage`. */
+  async publicDocument(handle: string, token: string, now = new Date()): Promise<CvDocument | null> {
     if (!TOKEN_PATTERN.test(token)) return null;
     const link = await this.prisma.documentShareLink.findUnique({
       where: { tokenHash: hashToken(token) },
@@ -578,7 +584,7 @@ export class CvService {
     const doc = await this.compose(link.document);
     if (!doc) return null;
     this.analytics.track('cv_viewed', { format: link.document.format }, null);
-    return renderCvHtml(doc, now);
+    return doc;
   }
 
   /** The page shown for every refused link. */

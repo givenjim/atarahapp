@@ -31,8 +31,7 @@ part 'admin_memberships_client.g.dart';
 
 @RestApi()
 abstract class AdminMembershipsClient {
-  factory AdminMembershipsClient(Dio dio, {String? baseUrl}) =
-      _AdminMembershipsClient;
+  factory AdminMembershipsClient(Dio dio, {String? baseUrl}) = _AdminMembershipsClient;
 
   /// [q] - Name, email or phone.
   @GET('/api/v1/admin/memberships')

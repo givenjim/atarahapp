@@ -104,6 +104,19 @@ abstract final class Routes {
   static const pay = '/pay';
   static const notifications = '/notifications';
   static const search = '/search';
+
+  /// Creative economy (P3-M3). Fixed paths register ahead of the parameterised ones.
+  static const economy = '/economy';
+  static const risingTalent = '/economy/rising-talent';
+  static String risingTalentPath({String? county}) => county == null
+      ? risingTalent
+      : '$risingTalent?county=${Uri.encodeQueryComponent(county)}';
+  static const county = '/economy/counties/:code';
+  static String countyPath(String code) =>
+      '/economy/counties/${Uri.encodeComponent(code)}';
+  static const organisation = '/economy/organisations/:id';
+  static String organisationPath(String id) =>
+      '/economy/organisations/${Uri.encodeComponent(id)}';
   static const articles = '/articles';
 
   /// People to meet, the connections lists and blocked people (Community -> People).
@@ -114,6 +127,9 @@ abstract final class Routes {
   /// Activity (P1-M11): where the member left off, the notifications list, saved things and applications.
   static const activity = '/activity';
   static const saved = '/saved';
+
+  /// What works without a connection (P3-M5): the saved copies and the actions that need one.
+  static const offline = '/offline';
   static const applications = '/applications';
 
   /// Settings sub-screens. The legal documents here are the signed-in reader; `/legal/:type` stays the public one.
@@ -211,9 +227,19 @@ abstract final class Routes {
       '/opportunities/${Uri.encodeComponent(id)}';
 
   /// The opportunities list. [type] is an `OpportunityType` value such as `GRANT`; null lists everything.
-  static String opportunitiesListPath({String? type}) => type == null
-      ? opportunitiesList
-      : '$opportunitiesList?type=${Uri.encodeQueryComponent(type)}';
+  static String opportunitiesListPath({
+    String? type,
+    String? countyId,
+    String? countyName,
+  }) {
+    final q = [
+      if (type != null) 'type=${Uri.encodeQueryComponent(type)}',
+      if (countyId != null) 'countyId=${Uri.encodeQueryComponent(countyId)}',
+      if (countyId != null && countyName != null)
+        'countyName=${Uri.encodeQueryComponent(countyName)}',
+    ];
+    return q.isEmpty ? opportunitiesList : '$opportunitiesList?${q.join('&')}';
+  }
 
   /// The member's own opportunities. [tab] is `all` (default), `closing`, `applied`, `completed` or `saved`.
   static String myOpportunitiesPath({String? tab}) =>

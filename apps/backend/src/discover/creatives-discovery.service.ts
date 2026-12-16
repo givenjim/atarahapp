@@ -184,12 +184,14 @@ export class CreativesDiscoveryService {
       include: CARD_INCLUDE,
     });
     const byId = new Map(rows.map((r) => [r.id, r]));
-    const out: CreativeCardDto[] = [];
-    for (const id of ids) {
-      const r = byId.get(id);
-      if (r?.handle) out.push(await this.card(r, reasons.get(id) ?? null));
-    }
-    return out;
+    // Cards are independent (each may read its verified marks): build them together, keep the order given (P3-M7).
+    const cards = await Promise.all(
+      ids.map((id) => {
+        const r = byId.get(id);
+        return r?.handle ? this.card(r, reasons.get(id) ?? null) : null;
+      }),
+    );
+    return cards.filter((c): c is CreativeCardDto => c !== null);
   }
 
   async card(p: CardRow, reason: string | null = null): Promise<CreativeCardDto> {

@@ -115,10 +115,8 @@ class ActivityScreen extends ConsumerWidget {
               icon: LucideIcons.shoppingBag,
               tone: AtTone.coral,
               label: l10n.ayTileMarketplace,
-              meta: l10n.mnFindMentor,
-              onTap: () => context.push(
-                Routes.soonPath('p2', name: l10n.ayTileMarketplace),
-              ),
+              meta: l10n.mkSegServices,
+              onTap: () => context.push(Routes.marketplace),
             ),
           ];
           return RefreshIndicator(

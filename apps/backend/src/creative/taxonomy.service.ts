@@ -1,9 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { ApiException } from '../common/api.exception';
 import { ErrorCode } from '../common/error-codes';
+import { CacheService } from '../redis/cache.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { slugify } from './slug';
 
+const TAXONOMY_TTL_SECONDS = 600;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ISO = /^[A-Za-z]{2}$/;
 
@@ -28,27 +30,41 @@ const pick = (t: { id: string; slug: string; name: string }) => ({
 
 @Injectable()
 export class TaxonomyService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly cache: CacheService,
+  ) {}
+
+  /** Taxonomy lists change a few times a month; ten minutes of Redis cache, purged when an admin edits them. */
+  private cached<T>(key: string, load: () => Promise<T>): Promise<T> {
+    return this.cache.getOrSet(`taxonomy:${key}`, TAXONOMY_TTL_SECONDS, load);
+  }
 
   async disciplines() {
-    const rows = await this.prisma.discipline.findMany({
-      where: { isActive: true },
-      orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
-      include: {
-        specialisations: {
-          where: { isActive: true },
-          orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+    return this.cached('disciplines', async () => {
+      const rows = await this.prisma.discipline.findMany({
+        where: { isActive: true },
+        orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+        include: {
+          specialisations: {
+            where: { isActive: true },
+            orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+          },
         },
-      },
+      });
+      return rows.map((d) => ({
+        ...pick(d),
+        icon: d.icon,
+        specialisations: d.specialisations.map(pick),
+      }));
     });
-    return rows.map((d) => ({
-      ...pick(d),
-      icon: d.icon,
-      specialisations: d.specialisations.map(pick),
-    }));
   }
 
   async skills(discipline?: string) {
+    return this.cached(`skills:${discipline?.toLowerCase() ?? ''}`, () => this.loadSkills(discipline));
+  }
+
+  private async loadSkills(discipline?: string) {
     let disciplineId: string | null = null;
     if (discipline) {
       const d = await this.prisma.discipline.findFirst({
@@ -69,34 +85,40 @@ export class TaxonomyService {
   }
 
   async interests() {
-    const rows = await this.prisma.interest.findMany({
-      where: { isActive: true },
-      orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+    return this.cached('interests', async () => {
+      const rows = await this.prisma.interest.findMany({
+        where: { isActive: true },
+        orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+      });
+      return rows.map(pick);
     });
-    return rows.map(pick);
   }
 
   async developmentAreas() {
-    const rows = await this.prisma.developmentArea.findMany({
-      where: { isActive: true },
-      orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+    return this.cached('developmentAreas', async () => {
+      const rows = await this.prisma.developmentArea.findMany({
+        where: { isActive: true },
+        orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+      });
+      return rows.map(pick);
     });
-    return rows.map(pick);
   }
 
   // ---- locations ------------------------------------------------------------------------------------------
 
   async countries() {
-    const rows = await this.prisma.country.findMany({
-      where: { isActive: true },
-      orderBy: { name: 'asc' },
+    return this.cached('countries', async () => {
+      const rows = await this.prisma.country.findMany({
+        where: { isActive: true },
+        orderBy: { name: 'asc' },
+      });
+      return rows.map((c) => ({
+        id: c.id,
+        isoCode: c.isoCode,
+        name: c.name,
+        callingCode: c.callingCode,
+      }));
     });
-    return rows.map((c) => ({
-      id: c.id,
-      isoCode: c.isoCode,
-      name: c.name,
-      callingCode: c.callingCode,
-    }));
   }
 
   private async resolveCountry(country?: string) {
@@ -115,6 +137,10 @@ export class TaxonomyService {
   }
 
   async counties(country?: string) {
+    return this.cached(`counties:${country?.toLowerCase() ?? ''}`, () => this.loadCounties(country));
+  }
+
+  private async loadCounties(country?: string) {
     const c = await this.resolveCountry(country);
     const rows = await this.prisma.county.findMany({
       where: { countryId: c.id, isActive: true },

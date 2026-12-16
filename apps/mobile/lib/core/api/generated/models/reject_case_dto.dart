@@ -8,11 +8,13 @@ part 'reject_case_dto.g.dart';
 
 @JsonSerializable()
 class RejectCaseDto {
-  const RejectCaseDto({required this.feedback, this.notes});
-
-  factory RejectCaseDto.fromJson(Map<String, Object?> json) =>
-      _$RejectCaseDtoFromJson(json);
-
+  const RejectCaseDto({
+    required this.feedback,
+    this.notes,
+  });
+  
+  factory RejectCaseDto.fromJson(Map<String, Object?> json) => _$RejectCaseDtoFromJson(json);
+  
   /// Feedback the applicant will read.
   final String feedback;
   final String? notes;

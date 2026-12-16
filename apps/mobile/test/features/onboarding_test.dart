@@ -486,13 +486,21 @@ void main() {
       },
     );
 
-    testWidgets('"Help me write this" opens the labelled Phase 3 screen', (
-      t,
-    ) async {
-      await open(t, repo: seeded());
-      await tapText(t, 'Help me write this');
-      expect(find.text('Soon · P3'), findsOneWidget);
-    });
+    testWidgets(
+      '"Help me write this" opens the AI sheet and Apply fills the bio',
+      (t) async {
+        final h = await open(t, repo: seeded());
+        await tapText(t, 'Help me write this');
+        expect(find.text('Soon · P3'), findsNothing);
+        expect(find.text('AI preview (test mode)'), findsOneWidget);
+        expect(h.ai.generated, ['draftBio']);
+        expect(h.ai.applied, isEmpty);
+        await tapText(t, 'Apply');
+        const text = 'Warm: Wanjiru edits films and loves to collaborate.';
+        expect(h.ai.applied, [text]);
+        expect(find.text(text), findsOneWidget);
+      },
+    );
   });
 
   group('photo and finishing', () {

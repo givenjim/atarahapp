@@ -8,11 +8,13 @@ part 'booking_feedback_dto.g.dart';
 
 @JsonSerializable()
 class BookingFeedbackDto {
-  const BookingFeedbackDto({required this.rating, this.comment});
-
-  factory BookingFeedbackDto.fromJson(Map<String, Object?> json) =>
-      _$BookingFeedbackDtoFromJson(json);
-
+  const BookingFeedbackDto({
+    required this.rating,
+    this.comment,
+  });
+  
+  factory BookingFeedbackDto.fromJson(Map<String, Object?> json) => _$BookingFeedbackDtoFromJson(json);
+  
   final num rating;
   final String? comment;
 

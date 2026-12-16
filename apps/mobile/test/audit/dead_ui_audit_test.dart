@@ -120,6 +120,35 @@ void main() {
       }
       expect(bad, isEmpty);
     });
+
+    // Phase 3 gate (P3-M7): every feature of Phases 0 to 3 is built, so no entry point may still read "Soon · P0",
+    // "Soon · P1", "Soon · P2" or "Soon · P3". Only genuinely later features say "Soon · Later". The component
+    // gallery (a developer-only catalogue of the design system) shows every label on purpose and is exempt.
+    test('no entry point in the app is labelled Soon · P0 to P3', () {
+      final offenders = <String>[];
+      final soonRoute = RegExp(r"soonPath\(\s*'(p[0-3])'");
+      final soonLiteral = RegExp(r"'/soon/(p[0-3])");
+      final phaseEnum = RegExp(r'AtFuturePhase\.p[0-3]');
+      final label = RegExp(r'Soon\s*·\s*P[0-3]');
+      for (final f in _dartFiles(_lib)) {
+        final path = f.path.replaceAll(Platform.pathSeparator, '/');
+        final src = f.readAsStringSync();
+        final isGallery = path.contains('design_system/gallery/');
+        final isDefinition =
+            path.endsWith('components/states.dart') ||
+            path.endsWith('shell/future_route_screen.dart');
+        for (final re in [soonRoute, soonLiteral, if (!isDefinition) label]) {
+          if (re.hasMatch(src)) offenders.add('$path: ${re.pattern}');
+        }
+        if (!isGallery && !isDefinition && phaseEnum.hasMatch(src)) {
+          offenders.add('$path: AtFuturePhase.p0-3');
+        }
+      }
+      // The localisation catalogue keeps the generic "Soon · P{phase}" template and the label the screen uses for
+      // a phase; neither is an entry point (the entry points are what the scan above looks for).
+      offenders.removeWhere((o) => o.contains('app_localizations'));
+      expect(offenders, isEmpty, reason: offenders.join(', '));
+    });
   });
 
   group('every entry point on the hub screens', () {

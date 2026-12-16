@@ -22,9 +22,6 @@ SetSkillDtoLevel _levelOf(String json) => SetSkillDtoLevel.values.firstWhere(
 class SkillsScreen extends ConsumerWidget {
   const SkillsScreen({super.key});
 
-  void _soon(BuildContext context, String phase, String name) =>
-      context.push(Routes.soonPath(phase, name: name));
-
   Future<void> _edit(
     BuildContext context,
     WidgetRef ref,
@@ -150,16 +147,12 @@ class SkillsScreen extends ConsumerWidget {
                             _Action(
                               label: l10n.skImprove,
                               icon: LucideIcons.graduationCap,
-                              onTap: () => _soon(context, 'p1', l10n.skImprove),
+                              onTap: () => context.push(Routes.learning),
                             ),
                             _Action(
                               label: l10n.skFindOpportunities,
                               icon: LucideIcons.search,
-                              onTap: () => _soon(
-                                context,
-                                'p1',
-                                l10n.skFindOpportunities,
-                              ),
+                              onTap: () => context.push(Routes.opportunitiesList),
                             ),
                             _Action(
                               label: l10n.skVerify,

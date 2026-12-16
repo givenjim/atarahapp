@@ -19,10 +19,9 @@ class AdminLedgerEntryDto {
     required this.payeeId,
     required this.createdAt,
   });
-
-  factory AdminLedgerEntryDto.fromJson(Map<String, Object?> json) =>
-      _$AdminLedgerEntryDtoFromJson(json);
-
+  
+  factory AdminLedgerEntryDto.fromJson(Map<String, Object?> json) => _$AdminLedgerEntryDtoFromJson(json);
+  
   final String id;
   final AdminLedgerEntryDtoType type;
   final num grossMinor;

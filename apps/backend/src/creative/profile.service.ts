@@ -154,6 +154,8 @@ export class ProfileService {
         throw ApiException.validation(`Keep your bio to ${MAX_BIO} characters.`, { field: 'bio' });
       }
       data.bio = bio || null;
+      // A manual change to the text clears the AI-assisted mark (P3-M2); re-saving the same text keeps it.
+      if ((data.bio ?? null) !== (p.bio ?? null)) data.bioAiAssisted = false;
     }
     for (const key of [
       'openToCommissions',

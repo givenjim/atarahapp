@@ -19,10 +19,9 @@ class CvFormatInfoDto {
     required this.defaultSections,
     required this.maxProjects,
   });
-
-  factory CvFormatInfoDto.fromJson(Map<String, Object?> json) =>
-      _$CvFormatInfoDtoFromJson(json);
-
+  
+  factory CvFormatInfoDto.fromJson(Map<String, Object?> json) => _$CvFormatInfoDtoFromJson(json);
+  
   final CvFormatInfoDtoFormat format;
   final String label;
   final List<CvFormatInfoDtoAllowedSections> allowedSections;

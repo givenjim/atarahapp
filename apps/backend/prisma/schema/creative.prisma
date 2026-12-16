@@ -42,6 +42,8 @@ model CreativeProfile {
   displayName           String
   headline              String?
   bio                   String?
+  /// True when the current bio came from the member pressing Apply on an AI suggestion (P3-M2). A manual edit clears it.
+  bioAiAssisted         Boolean                  @default(false)
   primaryDisciplineId   String?                  @db.Uuid
   countryId             String?                  @db.Uuid
   countyId              String?                  @db.Uuid

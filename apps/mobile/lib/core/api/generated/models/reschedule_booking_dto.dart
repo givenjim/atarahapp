@@ -8,11 +8,12 @@ part 'reschedule_booking_dto.g.dart';
 
 @JsonSerializable()
 class RescheduleBookingDto {
-  const RescheduleBookingDto({required this.startsAt});
-
-  factory RescheduleBookingDto.fromJson(Map<String, Object?> json) =>
-      _$RescheduleBookingDtoFromJson(json);
-
+  const RescheduleBookingDto({
+    required this.startsAt,
+  });
+  
+  factory RescheduleBookingDto.fromJson(Map<String, Object?> json) => _$RescheduleBookingDtoFromJson(json);
+  
   final DateTime startsAt;
 
   Map<String, Object?> toJson() => _$RescheduleBookingDtoToJson(this);

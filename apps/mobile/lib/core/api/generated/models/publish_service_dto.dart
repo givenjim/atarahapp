@@ -13,10 +13,9 @@ class PublishServiceDto {
     this.acceptTerms,
     this.termsVersion,
   });
-
-  factory PublishServiceDto.fromJson(Map<String, Object?> json) =>
-      _$PublishServiceDtoFromJson(json);
-
+  
+  factory PublishServiceDto.fromJson(Map<String, Object?> json) => _$PublishServiceDtoFromJson(json);
+  
   /// The marketplace category for the new draft.
   final String categoryId;
   final bool? acceptTerms;

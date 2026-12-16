@@ -278,6 +278,8 @@ export const EVENT_LABELS: Record<string, string> = {
   listing_enquiry_created: 'Listing enquiries sent',
   verification_submitted: 'Verification applications submitted',
   verification_decided: 'Verification decisions',
+  county_viewed: 'County ecosystems viewed',
+  organisation_viewed: 'Organisations viewed',
   search_performed: 'Searches',
 };
 export const EVENT_NAMES = Object.keys(EVENT_LABELS);

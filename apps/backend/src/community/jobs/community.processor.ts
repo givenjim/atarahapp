@@ -21,7 +21,14 @@ import {
 import { EXPORT_JOB } from '../../account/export.service';
 import { CV_RENDER_JOB, CvService } from '../../cv/cv.service';
 import { CommunityJobsService } from './community-jobs.service';
-import { BACKLOG_JOB, LINK_PREVIEW_JOB, RECONCILE_JOB } from './job-names';
+import { AbuseService } from '../../security/abuse.service';
+import {
+  ABUSE_REPORTS_JOB,
+  ABUSE_SIGNUPS_JOB,
+  BACKLOG_JOB,
+  LINK_PREVIEW_JOB,
+  RECONCILE_JOB,
+} from './job-names';
 
 /**
  * Consumes the `maintenance` queue in the worker process: the community jobs and (P1-M9) the opportunity jobs. One
@@ -35,6 +42,7 @@ export class CommunityProcessor extends WorkerHost implements OnApplicationBoots
     private readonly learningJobs: LearningJobsService,
     private readonly accountJobs: AccountJobsService,
     private readonly cv: CvService,
+    private readonly abuse: AbuseService,
     @InjectQueue('maintenance') private readonly queue: Queue,
   ) {
     super();
@@ -52,6 +60,17 @@ export class CommunityProcessor extends WorkerHost implements OnApplicationBoots
       BACKLOG_JOB,
       { pattern: '0 * * * *' },
       { name: BACKLOG_JOB },
+    );
+    // Abuse controls (P3-M6): report-volume alerts every 15 minutes, sign-up clusters hourly at :20.
+    await this.queue.upsertJobScheduler(
+      ABUSE_REPORTS_JOB,
+      { pattern: '*/15 * * * *' },
+      { name: ABUSE_REPORTS_JOB },
+    );
+    await this.queue.upsertJobScheduler(
+      ABUSE_SIGNUPS_JOB,
+      { pattern: '20 * * * *' },
+      { name: ABUSE_SIGNUPS_JOB },
     );
     // Opportunities: hourly expiry, 08:00 EAT (05:00 UTC) reminders, Monday 03:00 EAT (00:00 UTC) link health,
     // nightly counts at 02:30 EAT.
@@ -106,6 +125,10 @@ export class CommunityProcessor extends WorkerHost implements OnApplicationBoots
         return this.jobs.reconcileCounters();
       case BACKLOG_JOB:
         return this.jobs.alertModerationBacklog();
+      case ABUSE_REPORTS_JOB:
+        return this.abuse.reportVolumeAlerts();
+      case ABUSE_SIGNUPS_JOB:
+        return this.abuse.signupClusterAlerts();
       case OPP_EXPIRE_JOB:
         return this.opportunityJobs.expireOverdue();
       case OPP_REMINDERS_JOB:

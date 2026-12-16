@@ -13,10 +13,9 @@ class AddReferenceDto {
     required this.email,
     required this.relationship,
   });
-
-  factory AddReferenceDto.fromJson(Map<String, Object?> json) =>
-      _$AddReferenceDtoFromJson(json);
-
+  
+  factory AddReferenceDto.fromJson(Map<String, Object?> json) => _$AddReferenceDtoFromJson(json);
+  
   final String name;
   final String email;
   final String relationship;

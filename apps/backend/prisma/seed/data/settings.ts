@@ -9,6 +9,39 @@ export interface SettingDef {
 }
 
 export const SETTINGS: readonly SettingDef[] = [
+  // AI foundation (P3-M1). Keys are also inserted by migration 20261203010000_ai_foundation.
+  {
+    key: 'ai.rate_limit.user_per_minute',
+    value: 5,
+    description: 'Most AI requests one member may make per minute.',
+  },
+  {
+    key: 'ai.rate_limit.global_per_minute',
+    value: 120,
+    description: 'Most AI requests the whole platform makes per minute.',
+  },
+  {
+    key: 'ai.monthly_cap.free',
+    value: 20,
+    description: 'AI requests per calendar month (UTC) for a Free member.',
+  },
+  {
+    key: 'ai.monthly_cap.pro',
+    value: 200,
+    description: 'AI requests per calendar month (UTC) for a Pro member.',
+  },
+  {
+    key: 'ai.provider.reference',
+    value: 'anthropic',
+    description:
+      'Which provider adapter is configured. The API key lives in the secret store (ATARAH_AI_API_KEY), never here.',
+  },
+  {
+    key: 'ai.debug_retention',
+    value: false,
+    description:
+      'Keep prompts and outputs for 7 days. Only honoured when ATARAH_ENV is dev; ignored everywhere else.',
+  },
   {
     key: 'learning.embed_hosts',
     value: ['www.youtube.com', 'www.youtube-nocookie.com', 'player.vimeo.com'],
@@ -119,6 +152,67 @@ export const SETTINGS: readonly SettingDef[] = [
   { key: 'auth.access_token_ttl_minutes', value: 15, description: 'Access token lifetime.' },
   { key: 'auth.refresh_token_ttl_days', value: 30, description: 'Refresh token sliding lifetime.' },
   { key: 'auth.admin_idle_timeout_minutes', value: 30, description: 'Admin session idle timeout.' },
+  {
+    key: 'auth.admin_session_max_hours',
+    value: 12,
+    description: 'Absolute admin session lifetime, however active (P3-M6).',
+  },
+  {
+    key: 'security.admin_ip_allowlist',
+    value: '',
+    description:
+      'Comma-separated IPs or IPv4 CIDR ranges allowed to use the admin console. Empty means no restriction (P3-M6).',
+  },
+  {
+    key: 'abuse.post_burst_10min',
+    value: 8,
+    description: 'Posts or comments in 10 minutes that are refused.',
+  },
+  {
+    key: 'abuse.post_burst_hour',
+    value: 20,
+    description: 'Posts or comments in an hour that are refused.',
+  },
+  {
+    key: 'abuse.duplicate_posts_per_day',
+    value: 2,
+    description: 'Identical posts or comments in a day before the next is refused.',
+  },
+  {
+    key: 'abuse.new_account_links',
+    value: 3,
+    description: 'Links in one item that a new account may not post.',
+  },
+  {
+    key: 'abuse.new_account_hours',
+    value: 24,
+    description: 'Accounts younger than this are treated as new.',
+  },
+  {
+    key: 'abuse.report_target_threshold',
+    value: 5,
+    description: 'Reports on one item in 24 hours that alert staff.',
+  },
+  {
+    key: 'abuse.reporter_threshold',
+    value: 10,
+    description: 'Reports by one member in 24 hours that alert staff.',
+  },
+  {
+    key: 'abuse.report_spike_threshold',
+    value: 100,
+    description: 'Reports platform-wide in 24 hours that alert staff.',
+  },
+  {
+    key: 'abuse.signup_domain_burst',
+    value: 10,
+    description: 'Sign-ups from one e-mail domain in 24 hours that alert staff.',
+  },
+  {
+    key: 'abuse.disposable_email_domains',
+    value: '',
+    description: 'Extra disposable e-mail domains, comma-separated.',
+  },
 
   {
     key: 'account.deletion_grace_days',

@@ -3,7 +3,9 @@ import { type INestApplication, RequestMethod } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule, type OpenAPIObject } from '@nestjs/swagger';
 import { Logger } from 'nestjs-pino';
 import helmet from 'helmet';
+import { compressionMiddleware } from './common/compression.middleware';
 import { AllExceptionsFilter } from './common/http-exception.filter';
+import { noStoreMiddleware } from './common/no-store.middleware';
 import { requestIdMiddleware } from './common/request-id.middleware';
 import { ResponseEnvelopeInterceptor } from './common/response-envelope.interceptor';
 import { documentErrors } from './common/openapi-errors';
@@ -31,6 +33,9 @@ export function configureApp(app: INestApplication, options: { useLogger?: boole
   (app as NestExpressApplication).useBodyParser('urlencoded', { extended: true, limit: '100kb' });
   app.use(requestIdMiddleware);
   app.use(helmet());
+  app.use(noStoreMiddleware); // F-08
+  // gzip / brotli for JSON bodies of 1 KB or more (P3-M5).
+  app.use(compressionMiddleware);
   app.enableCors({
     origin: config.corsOrigins,
     credentials: true,

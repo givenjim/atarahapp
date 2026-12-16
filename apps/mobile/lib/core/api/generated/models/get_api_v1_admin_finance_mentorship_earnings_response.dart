@@ -14,14 +14,11 @@ class GetApiV1AdminFinanceMentorshipEarningsResponse {
     required this.data,
     this.meta,
   });
-
-  factory GetApiV1AdminFinanceMentorshipEarningsResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$GetApiV1AdminFinanceMentorshipEarningsResponseFromJson(json);
-
+  
+  factory GetApiV1AdminFinanceMentorshipEarningsResponse.fromJson(Map<String, Object?> json) => _$GetApiV1AdminFinanceMentorshipEarningsResponseFromJson(json);
+  
   final MentorshipEarningsDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$GetApiV1AdminFinanceMentorshipEarningsResponseToJson(this);
+  Map<String, Object?> toJson() => _$GetApiV1AdminFinanceMentorshipEarningsResponseToJson(this);
 }

@@ -42,8 +42,7 @@ part 'admin_mentorship_client.g.dart';
 
 @RestApi()
 abstract class AdminMentorshipClient {
-  factory AdminMentorshipClient(Dio dio, {String? baseUrl}) =
-      _AdminMentorshipClient;
+  factory AdminMentorshipClient(Dio dio, {String? baseUrl}) = _AdminMentorshipClient;
 
   @GET('/api/v1/admin/mentor-applications')
   Future<GetApiV1AdminMentorApplicationsResponse> applications({
@@ -187,8 +186,7 @@ abstract class AdminMentorshipClient {
   ///
   /// The name has been replaced because it contains a keyword. Original name: `hide`.
   @POST('/api/v1/admin/mentorship/feedback/{id}/hide')
-  Future<PostApiV1AdminMentorshipFeedbackIdHideResponse>
-  postApiV1AdminMentorshipFeedbackIdHide({
+  Future<PostApiV1AdminMentorshipFeedbackIdHideResponse> postApiV1AdminMentorshipFeedbackIdHide({
     @Path('id') required String id,
     @Body() required ModerateFeedbackDto body,
   });

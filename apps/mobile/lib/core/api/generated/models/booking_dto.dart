@@ -50,10 +50,9 @@ class BookingDto {
     this.objective,
     this.paymentId,
   });
-
-  factory BookingDto.fromJson(Map<String, Object?> json) =>
-      _$BookingDtoFromJson(json);
-
+  
+  factory BookingDto.fromJson(Map<String, Object?> json) => _$BookingDtoFromJson(json);
+  
   final String id;
   final BookingStatus status;
   final BookingMentorDto mentor;

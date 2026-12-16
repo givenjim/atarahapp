@@ -28,10 +28,9 @@ class AdminScholarshipDto {
     this.applicantEmail,
     this.reviewerId,
   });
-
-  factory AdminScholarshipDto.fromJson(Map<String, Object?> json) =>
-      _$AdminScholarshipDtoFromJson(json);
-
+  
+  factory AdminScholarshipDto.fromJson(Map<String, Object?> json) => _$AdminScholarshipDtoFromJson(json);
+  
   final String id;
   final AdminScholarshipDtoCategory category;
   final String institution;

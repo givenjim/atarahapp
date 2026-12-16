@@ -1,6 +1,8 @@
 import 'package:atarah/core/api/generated/export.dart';
 import 'package:atarah/core/design_system/design_system.dart';
 import 'package:atarah/core/networking/failures.dart';
+import 'package:atarah/core/offline/action_queue.dart';
+import 'package:atarah/features/offline/offline_sync.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -260,9 +262,37 @@ void main() {
       );
     });
 
-    testWidgets('a failed save rolls the bookmark back', (t) async {
+    testWidgets(
+      'a save that fails for lack of a connection stays saved and is queued (P3-M5)',
+      (t) async {
+        final repo = FakeOpportunitiesRepository(opportunities: [oppDto()])
+          ..saveFailure = const NetworkFailure();
+        final h = await openApp(t, repo: repo, at: '/opportunities/browse');
+        await t.tap(
+          find.bySemanticsLabel('Save Emerging Creatives Grant 2027'),
+        );
+        await t.pumpAndSettle();
+        // The bookmark stays flipped: saving is a safe action that is sent when the device is back online.
+        expect(
+          find.bySemanticsLabel(
+            'Remove from saved: Emerging Creatives Grant 2027',
+          ),
+          findsOneWidget,
+        );
+        expect(
+          h.container.read(offlineSyncProvider).pending.map((a) => a.kind),
+          [QueuedActionKind.saveOpportunity],
+        );
+      },
+    );
+
+    testWidgets('a save the server refuses rolls the bookmark back', (t) async {
       final repo = FakeOpportunitiesRepository(opportunities: [oppDto()])
-        ..saveFailure = const NetworkFailure();
+        ..saveFailure = const ApiFailure(
+          code: 'FORBIDDEN',
+          message: 'Not now.',
+          statusCode: 403,
+        );
       await openApp(t, repo: repo, at: '/opportunities/browse');
       await t.tap(find.bySemanticsLabel('Save Emerging Creatives Grant 2027'));
       await t.pumpAndSettle();
@@ -270,7 +300,6 @@ void main() {
         find.bySemanticsLabel('Save Emerging Creatives Grant 2027'),
         findsOneWidget,
       );
-      expect(find.textContaining("You're offline"), findsOneWidget);
     });
   });
 
@@ -459,13 +488,21 @@ void main() {
       expect(find.text('0/0'), findsNothing);
     });
 
-    testWidgets('Help me understand this is Soon · P3', (t) async {
+    testWidgets('Help me understand this opens the In plain words sheet', (
+      t,
+    ) async {
       final h = await openApp(t, at: '/opportunities/o-1');
       await reveal(t, find.text('Help me understand this'));
       await t.tap(find.text('Help me understand this'));
       await t.pumpAndSettle();
-      expect(h.path, '/soon/p3');
-      expect(find.text('Soon · P3'), findsOneWidget);
+      expect(find.text('Soon · P3'), findsNothing);
+      expect(find.text('In plain words'), findsOneWidget);
+      expect(
+        find.text('AI-assisted summary · review before relying on it'),
+        findsOneWidget,
+      );
+      expect(h.ai.generated, ['explain']);
+      expect(h.ai.prepared, isEmpty);
     });
 
     testWidgets(

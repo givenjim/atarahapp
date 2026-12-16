@@ -26,10 +26,9 @@ class MentorBookingDto {
     this.objective,
     this.meetingLink,
   });
-
-  factory MentorBookingDto.fromJson(Map<String, Object?> json) =>
-      _$MentorBookingDtoFromJson(json);
-
+  
+  factory MentorBookingDto.fromJson(Map<String, Object?> json) => _$MentorBookingDtoFromJson(json);
+  
   final String id;
   final BookingStatus status;
   final String menteeName;

@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { type Appearance } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { ConsentService } from '../security/consent.service';
 import { type UpdateAccountPreferencesDto } from './preferences.dto';
 
 export interface PreferencesView {
@@ -15,7 +16,10 @@ const select = { appearance: true, locale: true, timeZone: true, marketingOptIn:
 /** Member preferences. One row per user, created lazily on first read or patch (a missing row means the defaults). */
 @Injectable()
 export class PreferencesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly consents: ConsentService,
+  ) {}
 
   /** Read-through: creates the row with defaults if the member has none yet. */
   async get(userId: string): Promise<PreferencesView> {
@@ -34,11 +38,16 @@ export class PreferencesService {
       ...(dto.timeZone !== undefined && { timeZone: dto.timeZone }),
       ...(dto.marketingOptIn !== undefined && { marketingOptIn: dto.marketingOptIn }),
     };
-    return this.prisma.memberPreference.upsert({
+    const updated = await this.prisma.memberPreference.upsert({
       where: { userId },
       create: { userId, ...data },
       update: data,
       select,
     });
+    // Marketing consent is an optional consent: every grant and withdrawal is kept in the consent ledger.
+    if (dto.marketingOptIn !== undefined) {
+      await this.consents.recordMarketing(userId, updated.marketingOptIn, 'settings');
+    }
+    return updated;
   }
 }

@@ -48,7 +48,9 @@ abstract class MentorshipClient {
   });
 
   @GET('/api/v1/mentors/{id}')
-  Future<GetApiV1MentorsIdResponse> detail({@Path('id') required String id});
+  Future<GetApiV1MentorsIdResponse> detail({
+    @Path('id') required String id,
+  });
 
   /// [from] - Defaults to now.
   ///

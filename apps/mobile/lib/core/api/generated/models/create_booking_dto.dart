@@ -15,10 +15,9 @@ class CreateBookingDto {
     this.objective,
     this.timeZone,
   });
-
-  factory CreateBookingDto.fromJson(Map<String, Object?> json) =>
-      _$CreateBookingDtoFromJson(json);
-
+  
+  factory CreateBookingDto.fromJson(Map<String, Object?> json) => _$CreateBookingDtoFromJson(json);
+  
   /// The mentor profile id (`MentorCard.id`).
   final String mentorId;
   final String sessionTypeId;

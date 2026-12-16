@@ -1,0 +1,69 @@
+# Prometheus alert rules for the Atarah API and worker (P3-M8). Metrics come from GET /metrics (bearer ATARAH_METRICS_TOKEN):
+# atarah_http_request_duration_seconds, atarah_queue_jobs, atarah_circuit_breaker_open and Node process metrics.
+# Evaluate with Grafana Cloud / Grafana Alloy or any Prometheus-compatible service. Thresholds are starting values to
+# tune against staging load-test results (docs/PERFORMANCE.md). ARCHITECTED ONLY: no monitoring backend exists yet.
+groups:
+  - name: atarah-api
+    rules:
+      - alert: ApiHighErrorRate
+        expr: |
+          sum(rate(atarah_http_request_duration_seconds_count{status="5xx"}[5m]))
+            / sum(rate(atarah_http_request_duration_seconds_count[5m])) > 0.02
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: 'More than 2% of API responses are 5xx'
+          runbook: docs/RUNBOOK.md#incident-response
+      - alert: ApiLatencyP95High
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(atarah_http_request_duration_seconds_bucket[5m]))) > 0.5
+        for: 10m
+        labels: { severity: ticket }
+        annotations:
+          summary: 'API p95 latency above 500 ms for 10 minutes'
+          runbook: docs/PERFORMANCE.md
+      - alert: ApiLatencyP95Critical
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(atarah_http_request_duration_seconds_bucket[5m]))) > 2
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: 'API p95 latency above 2 s'
+          runbook: docs/RUNBOOK.md#incident-response
+      - alert: ApiEventLoopLag
+        expr: atarah_nodejs_eventloop_lag_p99_seconds > 0.2
+        for: 10m
+        labels: { severity: ticket }
+        annotations:
+          summary: 'Node event loop lag p99 above 200 ms'
+  - name: atarah-queues
+    rules:
+      - alert: QueueBacklog
+        expr: sum by (queue) (atarah_queue_jobs{state="waiting"}) > 500
+        for: 10m
+        labels: { severity: ticket }
+        annotations:
+          summary: 'Queue {{ $labels.queue }} has more than 500 waiting jobs for 10 minutes'
+          runbook: docs/RUNBOOK.md#queue-backlog
+      - alert: QueueFailedJobs
+        expr: sum by (queue) (atarah_queue_jobs{state="failed"}) > 25
+        for: 15m
+        labels: { severity: ticket }
+        annotations:
+          summary: 'Queue {{ $labels.queue }} holds more than 25 failed jobs'
+      - alert: PaymentQueueStuck
+        expr: sum(atarah_queue_jobs{queue=~"payments.*",state=~"waiting|delayed"}) > 20
+        for: 10m
+        labels: { severity: page }
+        annotations:
+          summary: 'Payment jobs are not draining'
+          runbook: docs/RUNBOOK.md#payment-provider-outage
+  - name: atarah-providers
+    rules:
+      - alert: ProviderCircuitOpen
+        expr: atarah_circuit_breaker_open == 1
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: 'Circuit breaker {{ $labels.breaker }} has been open for 5 minutes (provider outage)'
+          runbook: docs/RUNBOOK.md#payment-provider-outage

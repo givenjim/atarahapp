@@ -65,7 +65,11 @@ export const envSchema = z
     ATARAH_SMTP_HOST: z.string().min(1).default('localhost'),
     ATARAH_SMTP_PORT: z.coerce.number().int().default(55325),
     ATARAH_EMAIL_FROM: z.string().min(3).default('Atarah <no-reply@atarah.app>'),
-    ATARAH_SMS_PROVIDER: z.enum(['log']).default('log'),
+    ATARAH_SMS_PROVIDER: z.enum(['log', 'africastalking']).default('log'),
+    /** Africa's Talking SMS (DEC-279). Required when ATARAH_SMS_PROVIDER=africastalking. */
+    AT_USERNAME: z.string().optional().default(''),
+    AT_API_KEY: z.string().optional().default(''),
+    AT_SENDER_ID: z.string().optional().default(''),
 
     /** Origin used to build links in emails (the app's universal-link domain). Assumed until DEC-007 is confirmed. */
     ATARAH_APP_LINK_BASE_URL: z.string().url().default('https://atarah.app'),
@@ -93,6 +97,17 @@ export const envSchema = z
     ATARAH_MPESA_CALLBACK_IPS: csv,
     /** Base64 of 32 random bytes: encrypts raw provider payloads at rest. Dev and test derive a stand-in. */
     ATARAH_PAYMENTS_ENCRYPTION_KEY: z.string().optional().default(''),
+
+    /**
+     * AI foundation (P3-M1). The key comes from the secret store only. Without a key, dev and test use the
+     * deterministic fake provider; staging and production report AI as unavailable (never the fake).
+     * ATARAH_AI_PROVIDER: auto = anthropic when a key exists, otherwise fake outside production.
+     */
+    ATARAH_AI_PROVIDER: z.enum(['auto', 'anthropic', 'fake']).default('auto'),
+    ATARAH_AI_API_KEY: z.string().optional().default(''),
+    ATARAH_AI_MODEL: z.string().min(1).default('claude-sonnet-5-5'),
+    ATARAH_AI_BASE_URL: optionalUrl,
+    ATARAH_AI_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120000).default(30000),
 
     /** Tooling only: skip opening DB/Redis connections (OpenAPI export). Never set in deployed environments. */
     ATARAH_SKIP_CONNECT: z
@@ -141,6 +156,24 @@ export const envSchema = z
           path: ['ATARAH_SMS_PROVIDER'],
           message: 'the log sink is a development stand-in; configure a real SMS provider',
         });
+      }
+      if (env.ATARAH_SMS_PROVIDER === 'africastalking') {
+        for (const key of ['AT_USERNAME', 'AT_API_KEY'] as const) {
+          if (!env[key]) {
+            ctx.addIssue({
+              code: z.ZodIssueCode.custom,
+              path: [key],
+              message: 'required when ATARAH_SMS_PROVIDER=africastalking',
+            });
+          }
+        }
+        if (env.AT_USERNAME === 'sandbox') {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['AT_USERNAME'],
+            message: "the Africa's Talking sandbox account is not allowed in staging or production",
+          });
+        }
       }
       if (env.ATARAH_METRICS_TOKEN.length < 24) {
         ctx.addIssue({

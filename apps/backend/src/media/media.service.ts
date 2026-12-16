@@ -25,6 +25,12 @@ import {
 const UPLOAD_URL_TTL_SECONDS = 15 * 60;
 const PRIVATE_DOWNLOAD_TTL_SECONDS = 15 * 60;
 const PUBLIC_DOWNLOAD_TTL_SECONDS = 60 * 60;
+/** Renditions are keyed by asset id and never change, so browsers and CDNs may keep them for a year. */
+export const IMAGE_CACHE_SECONDS = 365 * 24 * 3600;
+/** An upload ticket nobody confirmed for this long is abandoned (the signed URL itself lasts two hours). */
+export const ABANDONED_UPLOAD_AFTER_MS = 24 * 3600 * 1000;
+const CLEANUP_BATCH = 200;
+
 /** Open upload tickets per member per day; stops one account from filling storage with unfinished uploads. */
 const MAX_PENDING_PER_DAY = 50;
 
@@ -299,7 +305,9 @@ export class MediaService {
       );
     }
 
-    await this.storage.write(bucket, asset.objectKey, clean, mime);
+    await this.storage.write(bucket, asset.objectKey, clean, mime, {
+      cacheControlSeconds: IMAGE_CACHE_SECONDS,
+    });
     const variants: Record<string, string> = {};
     for (const w of IMAGE_VARIANT_WIDTHS) {
       const key = `media/${asset.id}/w${w}.webp`;
@@ -307,7 +315,9 @@ export class MediaService {
         .resize({ width: w, withoutEnlargement: true })
         .webp({ quality: 80 })
         .toBuffer();
-      await this.storage.write(bucket, key, data, 'image/webp');
+      await this.storage.write(bucket, key, data, 'image/webp', {
+        cacheControlSeconds: IMAGE_CACHE_SECONDS,
+      });
       variants[String(w)] = key;
     }
     await this.prisma.mediaAsset.update({
@@ -338,6 +348,42 @@ export class MediaService {
       after: { code, kind: asset.kind },
     });
     this.logger.warn(`Rejected media ${asset.id}: ${code}`);
+  }
+
+  /**
+   * Cleanup job (DEC-029, P3-M5): upload tickets that were never confirmed within a day are marked deleted and any
+   * object a half finished upload left in storage is removed. Never touches an asset a member confirmed.
+   * Returns how many tickets were cleaned. A batch is capped; the daily schedule catches up over several runs.
+   */
+  async cleanupAbandonedUploads(now: Date = new Date()): Promise<number> {
+    const cutoff = new Date(now.getTime() - ABANDONED_UPLOAD_AFTER_MS);
+    const stale = await this.prisma.mediaAsset.findMany({
+      where: { status: 'PENDING_UPLOAD', createdAt: { lt: cutoff }, deletedAt: null },
+      orderBy: { createdAt: 'asc' },
+      take: CLEANUP_BATCH,
+    });
+    let cleaned = 0;
+    for (const asset of stale) {
+      // Claim it first so a member confirming at this very moment is not deleted under their feet.
+      const claimed = await this.prisma.mediaAsset.updateMany({
+        where: { id: asset.id, status: 'PENDING_UPLOAD' },
+        data: { status: 'DELETED', deletedAt: now },
+      });
+      if (claimed.count === 0) continue;
+      await this.deleteObjects(asset);
+      cleaned += 1;
+    }
+    if (cleaned > 0) {
+      await this.audit.record({
+        actorType: 'SYSTEM',
+        action: 'media.cleanup_abandoned',
+        entityType: 'media_asset',
+        entityId: stale[0]!.id,
+        after: { cleaned },
+      });
+      this.logger.log(`Cleaned ${cleaned} abandoned upload ticket(s)`);
+    }
+    return cleaned;
   }
 
   private async deleteObjects(asset: MediaAsset): Promise<void> {

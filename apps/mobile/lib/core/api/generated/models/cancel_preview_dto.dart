@@ -8,11 +8,13 @@ part 'cancel_preview_dto.g.dart';
 
 @JsonSerializable()
 class CancelPreviewDto {
-  const CancelPreviewDto({required this.percent, required this.amountMinor});
-
-  factory CancelPreviewDto.fromJson(Map<String, Object?> json) =>
-      _$CancelPreviewDtoFromJson(json);
-
+  const CancelPreviewDto({
+    required this.percent,
+    required this.amountMinor,
+  });
+  
+  factory CancelPreviewDto.fromJson(Map<String, Object?> json) => _$CancelPreviewDtoFromJson(json);
+  
   final num percent;
 
   /// Minor units.

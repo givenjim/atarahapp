@@ -10,6 +10,7 @@ import '../../core/l10n/app_localizations.dart';
 import '../../core/networking/failures.dart';
 import '../../core/routing/routes.dart';
 import '../../shared/widgets/domain_cards.dart';
+import '../ai/ai_sheets.dart';
 import '../discover/discover_common.dart';
 import '../profile/profile_providers.dart';
 import 'my_opportunities_screen.dart' show completeFlow;
@@ -198,7 +199,7 @@ class _DetailState extends ConsumerState<_Detail> {
                         const SizedBox(height: 16),
                         _GapCard(gap: o.profileGap, onFix: _fix),
                         const SizedBox(height: 14),
-                        _HelpRow(),
+                        _HelpRow(opportunityId: o.id),
                         if (o.about.trim().isNotEmpty)
                           _TextSection(
                             title: l10n.opAbout,
@@ -444,7 +445,7 @@ class _Facts extends StatelessWidget {
         mainAxisSpacing: 10,
         crossAxisSpacing: 10,
         // About 110 at normal text (the old 1.55 ratio); taller as the text grows.
-        mainAxisExtent: atScaledExtent(context, 110),
+        mainAxisExtent: atScaledExtent(context, 110, textShare: 0.75),
       ),
       children: [
         for (final (icon, label, value, tone) in tiles)
@@ -673,12 +674,17 @@ class _RuleRow extends StatelessWidget {
   }
 }
 
-/// "Help me understand this": the AI summary arrives in Phase 3.
+/// "Help me understand this": opens the "In plain words" AI sheet for this listing.
 class _HelpRow extends StatelessWidget {
+  const _HelpRow({required this.opportunityId});
+
+  final String opportunityId;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    void open() => context.push(Routes.soonPath('p3', name: l10n.opHelpTitle));
+    void open() =>
+        showOpportunityAiSheet(context, opportunityId: opportunityId);
     return AtCard(
       onTap: open,
       semanticLabel: '${l10n.opHelpTitle}. ${l10n.opHelpBody}',

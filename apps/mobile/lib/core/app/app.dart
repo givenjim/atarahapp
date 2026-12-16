@@ -3,12 +3,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/discover/unread_notifications.dart';
+import '../../features/offline/offline_sync.dart';
 import '../appearance/appearance_controller.dart';
 import '../connectivity/connectivity_provider.dart';
 import '../design_system/design_system.dart';
 import '../l10n/app_localizations.dart';
 import '../routing/app_router.dart';
 import '../routing/notification_route.dart';
+import '../routing/routes.dart';
 
 /// Sends the member to what a tapped push notification is about. The tap source is a seam (no Firebase in this
 /// build); a launch notification is handled once, and every tap goes through [resolveNotificationRoute] so an
@@ -36,6 +38,8 @@ class AtarahApp extends ConsumerWidget {
     // Keeps the notifications channel open for as long as the member is signed in.
     ref.watch(unreadNotificationsProvider);
     ref.watch(pushTapRouterProvider);
+    // Sends the saves and completions made offline as soon as the connection returns (P3-M5).
+    ref.watch(offlineSyncProvider);
     // While the first connectivity reading is pending, assume online (no flash of a banner).
     final offline = ref.watch(isOnlineProvider).value == false;
 
@@ -58,7 +62,13 @@ class AtarahApp extends ConsumerWidget {
         child: Column(
           children: [
             if (offline)
-              const SafeArea(bottom: false, child: AtOfflineBanner()),
+              SafeArea(
+                bottom: false,
+                child: AtOfflineBanner(
+                  actionLabel: AppLocalizations.of(context).osBannerAction,
+                  onTap: () => router.push(Routes.offline),
+                ),
+              ),
             Expanded(child: child ?? const SizedBox.shrink()),
           ],
         ),

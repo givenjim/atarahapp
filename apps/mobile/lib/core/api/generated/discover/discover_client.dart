@@ -11,7 +11,7 @@ import '../models/get_api_v1_me_recent_searches_response.dart';
 import '../models/get_api_v1_search_response.dart';
 import '../models/post_api_v1_me_recent_searches_response.dart';
 import '../models/record_search_dto.dart';
-import '../models/sort.dart';
+import '../models/sort2.dart';
 import '../models/type.dart';
 
 part 'discover_client.g.dart';
@@ -40,7 +40,7 @@ abstract class DiscoverClient {
     @Query('verified') bool? verified,
     @Query('page') num? page = 1,
     @Query('limit') num? limit = 20,
-    @Query('sort') Sort? sort = Sort.relevance,
+    @Query('sort') Sort2? sort = Sort2.relevance,
   });
 
   /// [type] - One kind of result, paged. Leave out for every kind, three each.
@@ -64,5 +64,7 @@ abstract class DiscoverClient {
   Future<void> clear();
 
   @DELETE('/api/v1/me/recent-searches/{id}')
-  Future<void> remove({@Path('id') required String id});
+  Future<void> remove({
+    @Path('id') required String id,
+  });
 }

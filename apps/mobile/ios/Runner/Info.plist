@@ -80,9 +80,9 @@
 		<key>NSLocationWhenInUseUsageDescription</key>
 		<string>Atarah uses your location once to suggest your county. You can choose it yourself instead.</string>
 		<key>NSCameraUsageDescription</key>
-		<string>Take a profile photo.</string>
+		<string>Atarah uses the camera to take your profile photo and, if you apply for verification, a photo of your ID or other evidence. Nothing is uploaded until you submit it.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
-		<string>Choose a profile photo.</string>
+		<string>Atarah lets you choose photos from your library for your profile, portfolio projects and verification evidence. Only the photos you pick are read.</string>
 		<key>UIStatusBarHidden</key>
 		<false/>
 	</dict>

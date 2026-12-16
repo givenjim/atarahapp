@@ -16,10 +16,9 @@ class ApplyScholarshipDto {
     required this.statement,
     this.evidenceMediaId,
   });
-
-  factory ApplyScholarshipDto.fromJson(Map<String, Object?> json) =>
-      _$ApplyScholarshipDtoFromJson(json);
-
+  
+  factory ApplyScholarshipDto.fromJson(Map<String, Object?> json) => _$ApplyScholarshipDtoFromJson(json);
+  
   final ApplyScholarshipDtoCategory category;
 
   /// Institution or programme.

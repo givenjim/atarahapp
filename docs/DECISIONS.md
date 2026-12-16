@@ -735,3 +735,295 @@ Dated, numbered entries (Master Prompt §9.2). Format: decision, context, option
 - Limits: it cannot wake a host that is already asleep, and a deploy or restart starts with a slow first request. One always-on service fits Render's 750 free instance hours a month. If the owner later moves to a paid plan, set the variable to 0.
 - The mobile client also waits longer (connect 30 s, receive 45 s) and retries idempotent GETs on 502, 503 and 504 so a cold start no longer fails the session check.
 - `render.yaml` now names `branch: main`. The branch of an existing Render service is changed in the dashboard (Settings, Build and Deploy, Branch); the blueprint file does not change a service that already exists.
+
+## DEC-240 — Offline store is JSON copies in the existing key-value store, not a SQL database (P3-M5, 2026-12-03)
+
+- **Context:** the milestone names "drift/Isar or equivalent". Neither is in `pubspec.lock`, and adding a native SQLite stack for a handful of documents is a large dependency for little gain.
+- **Choice:** the device copies (Passport, saved opportunities, Home, Explore first page, Opportunities tab, in-progress learning list, opened courses and lessons, lesson positions) stay as JSON documents in the existing `KeyValueStore` (Keystore/Keychain backed), one key per document and member. `OfflineCache` now records when each copy was taken (an envelope `{at, data}`; copies written earlier still read). Nothing is queried across documents, so a table store would add nothing today.
+- **Revisit when:** the app needs to search or filter offline data, or a copy grows past what the keystore handles well (about 1 MB per key); then move to drift with the same repository seams.
+
+## DEC-241 — Offline action queue: what is queued and how conflicts end (P3-M5, 2026-12-03)
+
+- Queued (all idempotent on the server): save/un-save an opportunity, save/un-save a Skill Lab, mark a single learning item complete, mark a lesson complete. **Never queued:** Apply, Book, Post, Pay and anything that spends money or messages another person; their buttons are disabled offline and say "Needs a connection".
+- A later action replaces an earlier one of the same group on the same target (save then un-save of one item sends only the last). The queue is per member, kept on the device, capped at 200, and an action older than 14 days is dropped.
+- Replay runs in order on reconnect, on start and on "Retry". Connection lost or 401: stop and keep everything. 404/410: dropped as "target gone". 400/403/409/422: dropped as "refused" with the server's own words (a repeated "complete" that answers 409 counts as done). Other failures retry on later replays up to 5 times, then are dropped as "gave up". Dropped actions are shown once on the offline screen so the member is told, not left guessing; the optimistic bookmark is reset to the server's state.
+
+## DEC-242 — Stale-while-revalidate scope (P3-M5, 2026-12-03)
+
+- True stale-while-revalidate (saved copy first, server copy replaces it, offline keeps the saved copy and raises no error) for Home, the Opportunities tab and Explore's unfiltered first page. Saved opportunities, the Passport and the in-progress learning list use network-first with the saved copy as the offline fallback (they are lists the member edits, so a stale first paint would show deleted saves). Filtered or searched Explore results are always fetched fresh and never saved.
+
+## DEC-243 — Redis caching: taxonomy and the personalised Home sections (P3-M5, 2026-12-03)
+
+- `CacheService` (read-through JSON cache, namespaced `cache:v1:`) fails open: a Redis error runs the loader. Taxonomy lists (disciplines, skills, interests, development areas, countries, counties) are cached 10 minutes and purged by prefix whenever an admin creates, edits, reorders, approves or merges a taxonomy item. Home caches only the recommended and creatives sections, per member, for 60 seconds, and only when no section failed; the unread count and first name are always fresh. A member who connects with someone or edits their profile may see old suggestions for up to a minute. Not cached: anything with member state that must be exact (balances, bookings, payments, notifications).
+
+## DEC-244 — Response compression without a new dependency (P3-M5, 2026-12-03)
+
+- The `compression` package is not in the lockfile. A small in-repo middleware (`common/compression.middleware.ts`) gzips or brotlis (quality 4) JSON and other text bodies of 1 KB or more when the client accepts it, adds `Vary: Accept-Encoding`, weakens the ETag, and leaves streamed responses, tiny bodies, images, 204/304 and HEAD alone. Replace with the package if the team prefers; behaviour is covered by unit tests.
+
+## DEC-245 — Timeouts and circuit breakers around providers (P3-M5, 2026-12-03)
+
+- `resilience/circuit-breaker.ts`: a per-process breaker (opens after 5 consecutive counted failures, one half-open trial after 30 s, time limit per call) and `retryWithBackoff`. Applied to: payment providers (M-Pesa, card: initiate, status query, refund; a provider's explicit refusal does not count as an outage), email and SMS sending, and link previews/link health (per host, opens after 3 failures for 5 minutes; a refused private address does not count). The AI layer only gets the seam (`aiBreaker()`); P3-M1 wires the adapter. Breaker state is exported as `atarah_circuit_breaker_open` on `/metrics`. State is per process; a shared state in Redis is not worth the added failure mode at this size.
+- Background jobs already retry 5 times with exponential backoff (2 s base) and keep failed jobs 14 days; the admin "Background jobs" page lists them and retries with step-up. No change needed there; the jobs audit test pins it.
+
+## DEC-246 — Abandoned upload tickets are cleaned daily (P3-M5, 2026-12-03; closes DEC-029's open item)
+
+- Job `media-cleanup-abandoned-uploads` (media queue, 01:00 UTC): a `PENDING_UPLOAD` asset older than 24 hours (the signed URL lasts two hours) is claimed with a conditional update, marked `DELETED`, and its storage objects removed; at most 200 per run, audited once per run as `media.cleanup_abandoned`. Confirmed or processed assets are never touched.
+
+## DEC-247 — Image caching headers (P3-M5, 2026-12-03)
+
+- Image originals and 200/600/1200 px WebP renditions are written with `cacheControl` of one year: their keys contain the asset id and never change. Downloads use signed URLs whose query string changes, so a client or CDN cache keyed by full URL does not benefit until a CDN that keys on the object path is in front (P3-M8). Recorded as a limit, not hidden.
+
+## DEC-248 — Indexes from the EXPLAIN review (P3-M5, 2026-12-03)
+
+- Migration `20261203050000_performance_indexes`: trigram index on `creative_profiles.handle::text` (the member search handle-prefix condition used a sequential scan; measured below), a partial index for the upload cleanup, and foreign-key indexes on `enrolments.courseId`, `lesson_progress.lessonId`, `content_progress.contentId`, `post_media.mediaAssetId`, `group_pins.postId`, `mentorship_bookings.mentorUserId`. The first plan is in docs/PERFORMANCE.md. The feed, search and creatives queries had already been reshaped in P1-M12; the remaining over-budget numbers there are repeated and explained in docs/PERFORMANCE.md, not hidden.
+
+## DEC-249 — Budgets that need a device are reported not measured (P3-M5, 2026-12-03)
+
+- Cold start under 2.5 s and installed app size need a release build on a mid-range phone. The owner deferred emulator and device work to the end of the phase, so both are reported NOT MEASURED. Backend p95 is measured locally on a developer machine against the volume seed (docs/PERFORMANCE.md) and says so; it is not production latency.
+
+## DEC-250 — Mobile hardening scope: pinning deferred, integrity advisory only (P3-M6, 2026-12-03; owner to confirm)
+
+- Certificate pinning is **not enabled**. A pin tied to a host that does not exist yet (production hosts and their certificate lifecycle are P3-M8) would lock every member out until an app update. `network_security_config.xml` is prepared with a commented pin-set. Release builds already refuse cleartext and user-installed CAs.
+- Root and jailbreak detection is a **warning shown once, never a block** (Master Prompt P3-M6). It uses simple file and build-tag heuristics. Play Integrity and App Attest are not used; the owner can add them for launch if fraud makes them worthwhile.
+- Screenshot and recording protection (Android FLAG_SECURE, iOS cover view) applies only while the payment and verification screens are open, so members can still screenshot everything else.
+
+## DEC-251 — Password policy stays at 8 characters (P3-M6, 2026-12-03; owner to confirm)
+
+- ASVS 2.1.1 asks for 12. The Master Prompt (section 5.5) and the Supabase config say 8 with letters and digits, and the sign-in copy in the apps matches. Raising it is a one-line change in `supabase/config.toml` and the cloud project plus app copy. Recorded as an accepted deviation; recommended default for the owner: raise to 10 at the next release and rely on Supabase's breach-password check if the plan includes it.
+
+## DEC-252 — Admin network and session controls (P3-M6, 2026-12-03)
+
+- `security.admin_ip_allowlist` (platform setting, comma-separated IPv4, IPv6 or IPv4 CIDR) is **empty by default** because the owner's staff addresses are unknown. A non-empty list is strict. Saving a list that excludes the saver, or has a malformed entry, is refused so staff cannot lock themselves out. `ATARAH_TRUST_PROXY` must be set correctly first.
+- `auth.admin_session_max_hours` (default 12) adds an absolute lifetime on top of the 30-minute idle timeout.
+- The quarterly access review is a report plus an audited sign-off (`access_review.completed`); it flags staff without a verified TOTP factor, dormant over 90 days, not ACTIVE, or never active. It never changes access by itself.
+- Re-authentication: a test fails if any admin write route lacks `@RequiresRecentAuth`; the exemption list is empty.
+
+## DEC-253 — Retention periods are recommendations, not legal advice (P3-M6, 2026-12-03; owner to confirm)
+
+- `docs/PRIVACY.md` lists each period and what enforces it. Recommended defaults the owner must confirm with counsel and the accountant: audit log 7 years for money and role changes (no deletion job exists, so nothing is lost meanwhile), payment and finance records 7 years, ID images 90 days after decision (existing), logs 30 days, backups 7 days.
+- No audit or finance retention job is built; deleting records without a confirmed period would be the riskier mistake.
+
+## DEC-254 — Abuse heuristics: block the clear cases, flag the rest (P3-M6, 2026-12-03)
+
+- Posts and comments: BLOCK (HTTP 429, `SPAM_SUSPECTED`) for bursts, third identical text in 24 hours, and link floods from new accounts; FLAG (allow, audit, console) for softer signals. All thresholds are `abuse.*` platform settings. Audit entries hold reasons, never the text.
+- Sign-up clusters and report volume only **alert** staff (once a day per subject); they never block anyone automatically. Messages and enquiries are not covered yet.
+
+## DEC-255 — Optional consents get their own ledger table (P3-M6, 2026-12-03)
+
+- `consent_events` (purpose, granted, source, time) records marketing opt-in and withdrawal. It is separate from `consent_records` so the `LegalDocumentType` enum (part of the public API contract) did not change. Terms and Privacy cannot be withdrawn without deleting the account.
+- `GET/POST /me/consents` shows what was accepted and lets a member accept a newly published version. Consent rows are in the data export and are deleted with the account.
+
+## DEC-256 — Dependency overrides for audit findings (P3-M6, 2026-12-03)
+
+- `pnpm audit` found 2 critical and 9 high advisories in transitive packages. **Status: prepared, NOT applied** (the shared tool lock was unavailable for `pnpm install`; changing overrides without regenerating `pnpm-lock.yaml` would break CI). The list to add to `pnpm-workspace.yaml` is in `docs/SECURITY.md` (Scanner runs). The `overrides` would pin the patched releases: `body-parser ^2.4.0`, `multer ^2.5.0`, `cross-spawn ^7.1.2`, `effect ^3.22.6`, `websocket-driver ^0.8.3`, and `deepmerge-ts ^8.0.2` (one major up; used by the Prisma CLI and client tooling, verified by `prisma generate` and the test suite). Remove each override once the parent releases the fix.
+
+## DEC-257 — Security scanning lives in its own workflow (P3-M6, 2026-12-03)
+
+- `.github/workflows/security.yml` (pull requests, main, weekly, manual): `pnpm audit`, OSV-Scanner, `dart pub outdated`, Semgrep (own rules in `.semgrep/atarah.yml` plus OWASP, TypeScript and Node packs), gitleaks over full history, Trivy over the filesystem, the Dockerfile and the built image. It is a pipeline definition: not run on GitHub yet.
+- Gate rule: no high or critical finding without an owner-approved, dated exception recorded in `docs/SECURITY.md` and in `.osv-scanner.toml` or `.trivyignore`.
+- `.gitleaks.toml` allowlist now names git-ignored local env files, the empty-valued `.env.example` and two fake test tokens; nothing in tracked source was allowlisted to hide a real secret.
+
+## DEC-200 — AI provider: Anthropic Claude adapter, deterministic fake when no key (P3-M1, 2026-12-03)
+
+- **Context:** the owner has not yet chosen a provider (Master Prompt section 12 item 12).
+- **Choice:** recommended default. `AiProvider` interface with an Anthropic Messages API adapter (model `claude-sonnet-5-5`, structured output via a forced tool call, plain `fetch`, no new dependency). Key only from `ATARAH_AI_API_KEY` (secret store). No key: dev and test use `FakeAiProvider` (labelled "AI preview (test mode)"); staging and production report AI unavailable and never use the fake. Features stay flagged off in production. BLOCKED until the owner supplies a key and data-processing terms: no live call has been made.
+- **Revisit when:** the owner selects another provider (write another adapter; nothing else changes).
+
+## DEC-201 — Capabilities, flags and limits (P3-M1, 2026-12-03)
+
+- **Choice:** capability ids `ai_bio`, `ai_onboarding_bio`, `ai_project_description`, `opp_ai`, `learn_next`, mapped to the existing P0 flags (bio and onboarding bio share `ai-bio`); the master flag `ai-assist` also gates all. Limits live in `PlatformSetting` (`ai.rate_limit.user_per_minute` 5, `ai.rate_limit.global_per_minute` 120, `ai.monthly_cap.free` 20, `ai.monthly_cap.pro` 200), inserted by migration and seed; the owner can tune them in the console. Monthly cap counts calls that reached the model (answered, refused, blocked output, invalid output) per UTC calendar month; the per-minute counters use Redis with an in-process fallback.
+
+## DEC-202 — Context policy (P3-M1, 2026-12-03)
+
+- **Choice:** allowlist per capability, column-level selects, ownership in the query, PRIVATE-section fields withheld from publishable capabilities (bio, project) so private data cannot surface in public text, free text scrubbed of emails, phone-like numbers and URLs, other members only by display name (accepted project collaborators). Moderation: local rules (self-harm, violence, sexual content, prompt injection on input; contact details on output) plus the provider's classifier, both before and after the model call. Opportunity "gap" lists come from the backend's profile-gap result, passed in by the caller (P3-M2), never from the model.
+
+## DEC-203 — Usage log and admin visibility (P3-M1, 2026-12-03)
+
+- **Choice:** `ai_interactions` is metadata only; debug copies only in `dev` with `ai.debug_retention`, purged after 7 days. Deleting an account sets `userId` to null and keeps the aggregate row. The console (`/ai`, permission `ai.configure`) shows switches, limits and aggregates; there is no endpoint that returns a prompt or output. The `AI` nav entry is now live.
+
+## DEC-220 — Who is counted in county figures, and the "Fewer than 5" rule (P3-M3, 2026-12-03)
+
+- **Choice:** a creative counts in a county only if they finished onboarding, have a handle, an ACTIVE undeleted account, a county, and a location visibility other than PRIVATE (readers are signed-in members, so PUBLIC and MEMBERS both count). The nightly job stores raw counts; the API applies the rule in one function (`suppress`): 1 to 4 is returned as `{count: null, label: "Fewer than 5"}`, 0 and 5+ as numbers. Discipline bars never scale against a suppressed value. Organisation and opportunity counts are not personal and stay exact. Members are counted once per discipline they practise.
+- **Why:** Master Prompt P3-M3 privacy rule. **Residual risk:** differencing across pages (national total minus visible counties) can still narrow small counties; accepted, and recorded for P3-M6.
+
+## DEC-221 — Kenya county geometry (P3-M3, 2026-12-03) — PARTIAL
+
+- **Choice:** boundaries come from geoBoundaries gbOpen KEN ADM1 (CC BY 4.0, 47 counties), further simplified by `apps/mobile/tool/build_kenya_counties.mjs` (Douglas-Peucker, about 1 km, 2 decimals, holes and specks dropped) into `apps/mobile/assets/geo/kenya_counties.json` (about 46 KB). Counties are joined to Atarah's three-letter codes by name (ISO 3166-2 numbers are alphabetical, not county numbers, so they are not used). The attribution is inside the file.
+- **PARTIAL because:** it is a display aid, not a survey boundary; a few islands and specks are removed. The licence attribution still needs a place in the in-app legal/credits screen (owner).
+
+## DEC-222 — Tap targets on the map (P3-M3, 2026-12-03)
+
+- **Choice:** a tap inside an outline selects it; a county narrower than 48 px also claims taps within 24 px of its anchor point, so Nairobi, Mombasa, Vihiga and the like are as easy to hit as Turkana. Pins are sized by the square root of the count; a hidden count gets the smallest pin. The painted map is one labelled semantics node pointing to the county list, which carries the same information (name, code, counts) and has a search field.
+
+## DEC-223 — Materialised stats, refresh and cadence (P3-M3, 2026-12-03)
+
+- **Choice:** `county_ecosystem_stats` is rebuilt by the new `economy` queue at 23:30 UTC (02:30 Nairobi) and on demand from the console (audited, queued, deduplicated per minute). The first member request on an empty table builds it once so a fresh database does not show zeros. Open-opportunity counts can be a few hours stale after a deadline passes; the opportunities list itself is live.
+- **Note:** "Regional opportunities" opens the existing opportunities list filtered to the county; that filter also includes remote and countrywide listings (existing product rule), so the list can be longer than the county's header count.
+
+## DEC-224 — Organisations: always draft, publish is a separate audited step (P3-M3, 2026-12-03)
+
+- **Choice:** new rows and CSV imports are DRAFT (`importedAt` set); publish needs a county; members see only PUBLISHED. Websites must be https without credentials and open through the Leaving Atarah modal. `verified` is a staff statement that the organisation was checked. Existing permission `creative-economy.manage` (content admins and super admins) gates all admin routes; no new permission. Foreign keys exist in SQL but the new tables have no Prisma relations, so shared schema files were not touched.
+
+## DEC-225 — Rising talent (P3-M3, 2026-12-03)
+
+- **Choice:** a pick needs a stated reason (10 to 280 characters, also a database check), one active pick per member (partial unique index), staff cannot feature themselves, ending needs a reason, all audited. A pick shows on a county page only when the member lives there and does not hide their county; the national list shows the card without a location for those members. Picks stop showing if the account stops being eligible.
+
+## DEC-226 — Analytics events (P3-M3, 2026-12-03)
+
+- **Choice:** `county_viewed {countyId}` and `organisation_viewed {organisationId}`, ids only, recorded server side when the member opens the page.
+
+## DEC-230 — Public web reads a small set of public-only API endpoints (P3-M4, 2026-12-03)
+
+- **Choice:** the web renders profiles, projects, articles and legal text from the existing signed-out endpoints (`/creatives/{handle}...`, `/articles`, `/legal/{type}`), and a new small module `apps/backend/src/public-web` adds read-only, rate-limited, PUBLIC-only endpoints: `GET /public-web/opportunities` and `/{slug}` (only `isPublic` and PUBLISHED; a closed public listing still answers as closed so shared links keep working), `/creatives` (landing and sitemap), `/sitemap`, `/pro` (price from `PlatformSetting`, never hard-coded), `/article-categories`, `/cv/{handle}/{token}` (JSON of the filtered CV document; same refusal rules as the old HTML page, `no-store`). They are excluded from OpenAPI (the web has its own typed reader in `apps/web/src/lib/api.ts`), so `packages/api-contracts` is unchanged. `CvService.publicDocument` was split out of `publicPage`.
+- **Why:** smallest surface that serves the web without leaking member-only data; no migration.
+
+## DEC-231 — `/{handle}` versus fixed routes (P3-M4, 2026-12-03)
+
+- **Choice:** fixed routes win in the router; the `[handle]` route also 404s for reserved words and anything outside `[a-z0-9_]{3,30}`. The backend reserved list gained the web routes and likely future ones (articles, account, join, pro, cookies, download, contact, pricing, blog, news, sitemap, robots, rss, feed, projects, creatives, events, courses, static, public, assets, www). A web unit test keeps `apps/web/src/lib/reserved.ts`, the folders under `src/app` and the backend list in step.
+- **Risk:** a member who already holds one of the newly reserved handles would be shadowed by a fixed route; none exist in dev data, check production before launch.
+
+## DEC-232 — Legal pages and cookie notice (P3-M4, 2026-12-03)
+
+- **Choice:** Terms and Privacy render the API legal document (seeded `0.0-draft`, DRAFT) with a visible "DRAFT — pending legal review" banner while it is not PUBLISHED. The cookie notice is static text, also marked DRAFT; its factual statements match the code (consent cookie, session cookies, no analytics before consent). Owner task: legal review and publishing of all three.
+
+## DEC-233 — Deep links with placeholders (P3-M4, 2026-12-03)
+
+- **Choice:** `/.well-known/assetlinks.json` (package `app.atarah.mobile`) takes SHA-256 fingerprints from `ATARAH_ANDROID_SHA256_FINGERPRINTS` (comma separated, validated); `/.well-known/apple-app-site-association` takes the team id from `ATARAH_APPLE_TEAM_ID`. Until set, assetlinks lists no fingerprint and AASA uses the marker team `PENDINGTEAM`; both send `X-Atarah-Status: placeholder-...` so nothing pretends to be verified. AASA excludes web-only paths (legal, account, sign-in, join, cookies). Owner supplies the fingerprint and team id.
+- **Not verified:** the app mapping of `https://atarah.app/{handle}` and `/opportunities/{slug}` onto mobile routes (the mobile routes use `/creatives/:handle` and `/opportunities/:id`); no emulator.
+
+## DEC-234 — Analytics only after consent; runtime configuration (P3-M4, 2026-12-03)
+
+- **Choice:** no analytics provider is chosen. `NEXT_PUBLIC_ANALYTICS_SRC` (optional) names a script that is added to the page only after the visitor presses "Accept analytics"; "Essential only" or no choice loads nothing; "Cookie settings" in the footer reopens the choice. Site URL, store links and analytics source are read at run time (not inlined), so one build serves every environment.
+
+## DEC-235 — Member web scope (P3-M4, 2026-12-03)
+
+- **Choice:** email and password sign-up (with 6-digit code), sign-in and sign-out through Supabase Auth with httpOnly cookies (`@supabase/ssr`, proxy refreshes the session and guards `/account`); data goes through the API with the member token on the server. Pages: edit profile (name, headline, bio, links, open to commissions), Passport visibility per section, saved items (list and remove), notification settings. Onboarding (username, discipline), phone and Google sign-in, MFA and password reset stay in the app (later). The terms and privacy versions are stored in sign-up metadata as the app does.
+
+## DEC-236 — Discoverable creatives, categories, JSON-LD (P3-M4, 2026-12-03)
+
+- **Choice:** a profile is listed on the landing page and in the sitemap only when onboarding is done, the account is active, completion is at least 60% and the BIO section is public; any profile with a handle is still reachable by direct link and shows only PUBLIC sections. Article categories are the tags in use on live articles (`/articles?tag=`). Structured data: ProfilePage/Person, CreativeWork, Article, JobPosting (jobs and internships only), Organization. Shared CV pages are `noindex`, `no-store`, `no-referrer` and disallowed in robots.
+
+## DEC-237 — Web tests and budgets (P3-M4, 2026-12-03)
+
+- **Choice:** Playwright runs against the production build and a stub of the public API (`apps/web/e2e/stub-api.mjs`, test fixture only) so no database is needed; Lighthouse CI (`apps/web/lighthouserc.json`, mobile, simulated slow 4G) asserts LCP 2.5 s, CLS 0.1, TBT 200 ms (lab proxy for INP; real INP needs field data), accessibility and SEO at least 0.95, script size 250 KB; reports go to the filesystem, not a public service. Wired as the `web-e2e` CI job.
+
+## DEC-270 — Hosting stack: Supabase plus AWS af-south-1 plus Cloudflare (P3-M8, 2026-12-03; owner to confirm, item 13)
+
+- **Choice:** Supabase stays the database, Auth, Storage and Realtime provider. The API and BullMQ worker run on ECS Fargate in AWS af-south-1 (Cape Town, nearest AWS region to Kenya) behind an Application Load Balancer that accepts only Cloudflare ranges. Redis is a variable (`elasticache` or `external`, e.g. Upstash). Cloudflare does DNS, TLS, WAF and rate limiting. Everything is behind Terraform variables (`infrastructure/terraform`).
+- **Status:** ARCHITECTED ONLY. Written and syntax-checked where the tool ran (see `docs/PRODUCTION_READINESS.md`, validation evidence); never planned or applied; no account exists.
+- **Alternatives:** Render paid plan or Fly.io (simpler, fewer controls, less proven in Africa); Supabase Edge only (not suitable for the NestJS monolith and BullMQ workers).
+- **Risk:** AWS af-south-1 has fewer services and higher prices than other regions; the Supabase region nearest Kenya may be in Europe or Asia, so database round trips can cross continents unless the owner picks the region carefully (measure on staging). Web and admin (Next.js) hosting is not decided and is not in the Terraform.
+
+## DEC-271 — Staging mirrors production at smaller size (P3-M8, 2026-12-03)
+
+- **Choice:** both environments use `modules/stack`. Staging: 1 API task, 1 worker, a single NAT, `cache.t4g.micro` without replica, `ATARAH_MPESA_ENV=sandbox`. Production: 2 to 8 API tasks, 2 workers, NAT per AZ, a Redis replica, `ATARAH_MPESA_ENV=production`. Only the reference seed runs in both (`ATARAH_SEED_REFERENCE_ONLY=1`; the seed already skips demo data outside `dev`).
+- **Risk:** the sizes are guesses until the staging load test; tune from `docs/PERFORMANCE.md` results.
+
+## DEC-272 — Secrets: containers in Terraform, values by hand (P3-M8, 2026-12-03)
+
+- **Choice:** AWS Secrets Manager holds every secret `ATARAH_*` variable (`atarah/<env>/<NAME>`). Terraform creates empty containers; the owner sets values with the CLI. The only value Terraform writes is the generated ElastiCache URL (in the encrypted remote state). CI uses repository or environment secrets and OIDC to AWS (no long-lived cloud keys). Signing keys live outside the repo and are decoded in CI.
+- **Risk:** Terraform state contains the ElastiCache auth token: the state bucket must be private, encrypted and restricted.
+
+## DEC-273 — Launch feature-flag rule (P3-M8, 2026-12-03)
+
+- **Choice:** at launch every flag in `FLAG_REGISTRY` is on except flags whose credential is absent in the environment that runs `pnpm --filter @atarah/backend db:seed:launch-flags -- --apply` (`apps/backend/src/feature-flags/launch-flags.ts`, 4 unit tests): Google sign-in, card payments, M-Pesa, push, all AI flags and app-store links. New registry flags default to on so none is forgotten. The CLI dry-runs by default, refuses to run outside staging or production without `--force`, and never prints credential values.
+- **Why:** the owner's rule (everything in scope on; Google and cards only with credentials), extended to the other credential-dependent capabilities so launch cannot expose a feature that fails at its provider.
+- **Risk:** `atarah-pro`, `mentorship` and `marketplace` are on while `payments-mpesa` may be off (no Daraja credentials yet): paid flows would show but could not complete. Turn them off with M-Pesa until credentials exist, or accept the "payments unavailable" state.
+
+## DEC-274 — Release pipeline and approvals (P3-M8, 2026-12-03)
+
+- **Choice:** `.github/workflows/release.yml` runs on a `vX.Y.Z` tag or manually: verify CI and Security scans on the commit, build and Trivy-scan the backend image once, build the signed Android bundle (keystore from secrets; the build fails if no keystore is supplied or the bundle is debug-signed), deploy to staging behind the `staging` environment approval, then production behind the `production` environment where the **owner is the only required reviewer**. The same image is promoted to production. ECS deployment circuit breakers roll back failed deploys. Sentry releases and debug symbols are uploaded.
+- **Status:** ARCHITECTED ONLY: parsed as YAML, never run on GitHub; the environments, secrets and the AWS OIDC role do not exist.
+- **Note:** `db-migrate.yml` (dev and staging, manual) stays for the hosted dev project; production migrations run only inside the approved production job.
+
+## DEC-275 — Expand/contract migration policy, enforced by a script (P3-M8, 2026-12-03)
+
+- **Choice:** normal migrations may only add. Drop, rename, type change, new NOT NULL on an existing column, enum value removal, TRUNCATE and DELETE FROM are "contract" operations that must live in a directory named `*_contract_*`, shipped one release after the code stopped using the old shape. `scripts/check-migration-policy.mjs --base origin/main` checks added or changed migrations (a line comment `-- policy-ok: reason` accepts one statement). Deploy order is always migrate, then code, so rolling back the code is safe.
+- **Baseline:** 7 of 33 existing migrations contain breaking statements (for example `20261022093000_drop_nestjs_auth`); they predate any production database and are not rechecked in CI (only changed files are).
+
+## DEC-276 — Observability split (P3-M8, 2026-12-03)
+
+- **Choice:** infrastructure alarms, the dashboard and the public uptime check are Terraform (CloudWatch, Route 53). Application signals use `/metrics` with Prometheus rules (`promtool check rules`: 8 rules SUCCESS) and a Grafana dashboard in `infrastructure/observability/`. Payment success and the sign-up funnel come from read-only SQL because the API does not export them as metrics (adding business metrics to the API was left out to avoid touching code other milestones are changing). Log retention 30 days (`docs/PRIVACY.md`). Thresholds are starting values.
+- **Risk:** no monitoring backend exists; alert delivery is untested; `alert_emails` are placeholders.
+
+## DEC-277 — Backups: Supabase PITR in production, logical dump locally (P3-M8, 2026-12-03)
+
+- **Choice:** production relies on Supabase point-in-time recovery (plan and add-on are the owner's decision, 7 days recommended). The local scripts `scripts/db-backup.sh`, `db-restore.sh`, `db-backup-test.sh` were repaired (restore skipped a duplicate `CREATE SCHEMA public` and now creates `btree_gist`) and the local restore test passed: 137 tables and `auth.users` with identical row counts (676 rows). Storage objects have no backup yet (GAP). RPO 5 minutes and RTO 4 hours are proposals.
+- **Risk:** the hosted PITR restore is untested; restore time at production volume is unknown.
+
+## DEC-278 — Mobile release prep (P3-M8, 2026-12-03)
+
+- **Choice:** Android release signing reads `android/key.properties` (git-ignored; written by CI) and falls back to the debug key only when the file is absent, so a release built without secrets is detectable (the workflow verifies the certificate is not the debug key). Version name from the tag; versionCode `major*10,000,000 + minor*100,000 + patch*1,000 + run number mod 1000`. iOS camera and photo-library permission texts were rewritten because verification evidence capture and portfolio images were not described. Store text, data-safety answers and the permission review are in `docs/RELEASE.md`. Screenshots BLOCKED (no emulator run). Nothing is uploaded to any store.
+- **Risk:** `apps/mobile/env.prod.json` still points at the free hosted development API; change it before any store build.
+
+## DEC-279 — Production start-up blocker recorded, not worked around (P3-M8, 2026-12-03)
+
+- **Choice:** the API refuses to start in `staging` or `production` while `ATARAH_SMS_PROVIDER=log`, and `log` is the only value the schema accepts. The schema was not changed and no provider was invented. This is an owner decision (items 3 and 19) plus an adapter to build once a provider is chosen; it is the first launch blocker in `docs/PRODUCTION_READINESS.md`.
+
+## DEC-210 — Apply is a separate endpoint and records `aiAssisted` (P3-M2, 2026-12-03)
+
+- **Choice:** drafting (`POST /ai/bio/improve`, `/ai/bio/draft`, `/ai/projects/:id/describe`, `/ai/opportunities/:id/explain`, `/ai/learn/next`) never writes member data. Writing is only `POST /ai/bio/apply` and `POST /ai/projects/:id/apply`, which re-validate the text (length, local moderation), write it for the member's own record, and set `CreativeProfile.bioAiAssisted` or `Project.descriptionAiAssisted` to true (migration `20261203020000_ai_features`, two boolean columns, default false). A manual edit that changes the text clears the mark; saving the same text again keeps it. The onboarding bio uses the same apply endpoint.
+- **Why:** Master Prompt P3-M1 item 6 and P3-M2 item 1. A test proves generation leaves the bio and its `updatedAt` untouched.
+
+## DEC-211 — Bio suggestions fit the 160-character profile bio (P3-M2, 2026-12-03)
+
+- **Choice:** the profile bio is capped at 160 characters (`MAX_BIO`), so the `ai_bio` and `ai_onboarding_bio` output schema now allows at most 160 characters and the prompt states the limit (the template version stays `@1`: no release had used it). Apply refuses longer text with a field error.
+
+## DEC-212 — "In plain words" and "Help me prepare" (P3-M2, 2026-12-03)
+
+- **Choice:** the points "You likely qualify / Prepare / Timing" and the met and missing lists come from the real profile-gap result (`RuleEngineService`, refreshed), never from the model; the model supplies only the summary, key points and preparation ideas. "Help me prepare" writes `OpportunityTracking.checklist` (creating a SAVED record if the member has none and the listing is open): one item per missing requirement (stable id `gap-<ruleId>`, linked to the rule's fix route) plus any preparation ideas the member keeps (id from a hash of the text). Repeating it keeps ticked items and adds nothing twice. It makes no AI call, so it costs no allowance.
+- **Deferred:** a member cannot tick checklist items in the app yet (the sheet shows the list with links); showing the checklist on the opportunity and My opportunities screens is later work.
+
+## DEC-213 — Mobile AI sheets (P3-M2, 2026-12-03)
+
+- **Choice:** one `AiSheetScaffold` over the design system's `AtAiSheet`: tone chips regenerate, Copy, Discard/Apply, "AI preview (test mode)" from the server's `testMode`, the monthly allowance line from `GET /ai/status`. A 429 or a moderation refusal shows the server's message; any other failure shows "AI help isn't available right now. Your work is unchanged." with Try again, and Apply stays disabled. The project editor saves the draft first (the assistant reads the saved project) and asks for a title if there is none. Copy lives in `features/ai/ai_strings.dart` (like the economy strings), with the Master Prompt disclaimers verbatim.
+- **Fix found on the way:** `IntelligenceModule` was not registered in `AppModule`, so `/ai/status` and the admin AI console did not exist at run time; it is now, together with `AiFeaturesModule`.
+- **BLOCKED:** no live provider key; everything above ran against the labelled fake provider.
+
+## DEC-260 — SMS provider: Africa's Talking adapter (P3-M7, 2026-12-04; supersedes the blocker in DEC-279 once the owner confirms)
+
+- **Choice:** the owner's recommended default for Kenya. `ATARAH_SMS_PROVIDER` accepts `africastalking` as well as `log`; `AfricasTalkingSmsProvider` (`src/messaging/africastalking-sms.provider.ts`) posts a form to `https://api.africastalking.com/version1/messaging` with plain `fetch` (no SDK), `apiKey` header, optional `from` (`AT_SENDER_ID`), and treats only status codes 100, 101 and 102 as accepted. Credentials come only from `AT_USERNAME`, `AT_API_KEY`, `AT_SENDER_ID` (secret store; `.env.example` lists the empty names). It is wrapped by the existing `guardSms` circuit breaker; errors carry the HTTP or status code only, never the number or text. In staging and production the schema refuses `log`, a missing `AT_USERNAME`/`AT_API_KEY`, and the `sandbox` username.
+- **Status:** unit-tested with a mocked `fetch` (headers, sandbox host, refusal, no-credential, breaker opening, env validation). **A live send is BLOCKED**: no Africa's Talking account, key or approved sender id exists. DEC-279's "API will not boot in production" blocker therefore becomes "needs `AT_*` secrets and a live test send"; the owner still confirms the provider (Master Prompt section 12 items 3 and 19).
+- **Found on the way:** an optional constructor parameter on the Nest provider broke dependency injection in the application (the whole integration suite failed to boot until it became a property); a unit test cannot see that, which is why the integration suites matter.
+
+## DEC-261 — Dependency overrides applied; Next.js 16.5 (P3-M7, 2026-12-04)
+
+- **Choice:** the six overrides of DEC-256 are in `pnpm-workspace.yaml` (`body-parser ^2.4.0`, `multer ^2.5.0`, `cross-spawn ^7.1.2`, `effect ^3.22.6`, `deepmerge-ts ^8.0.2`, `websocket-driver ^0.8.3`) and the lockfile regenerated. `pnpm audit --audit-level high` now reports no high or critical finding. Web and admin moved from Next.js `^16.4.2` to `^16.4.5` (resolved 16.5.0), which clears the five moderate Next advisories (patched in 16.4.5). Remove each override once its parent ships the fix.
+- **Remaining:** low and moderate advisories (see `docs/SECURITY.md` final status); none reachable from the API's request path as far as reviewed, none accepted as an exception because none is high or critical.
+
+## DEC-262 — Economy nightly job uses the job name as its scheduler id (P3-M7, 2026-12-04)
+
+- **Choice:** `EconomyProcessor` registered its repeating job under the scheduler id `economy-nightly` with job name `economy-refresh-stats`, which the shared `jobs-audit` rule (every scheduled id must be a handled job name) correctly flagged. The scheduler id is now the job name, like every other processor. No deployed scheduler existed under the old id.
+
+## DEC-265 — AtFutureScreen audit: Phase 0 to 3 features are wired, the rest say "Soon · Later" (P3-M7, 2026-12-04)
+
+- **Choice:** Every entry point that read "Soon · P1/P2/P3" was either wired to the screen that now exists or relabelled "Soon · Later". Wired: the Activity "Marketplace" tile to `/marketplace`, Skills "Improve this skill" to Skill Labs, "Find opportunities" to the opportunity list, Profile "Connections" to `/connections`, the Profile tools fallback to Mentorship, the Saved "Listings" chip to a normal filter (listings are saved by the backend). Removed: the Saved "Mentors" chip (the backend reserves MENTOR; mentors cannot be saved yet). Relabelled "Soon · Later": compose "Attach an opportunity" (posts have no opportunity attachment field in the API) and the profile next-step actions for photo, discipline, specialisation and location after setup (no edit screens exist after onboarding).
+- **Why:** Phase 3 gate: no Phase 0-3 label may remain. Pretending these two features exist, or leaving a wrong phase label, would be dishonest or dead UI.
+- **Guard:** `test/audit/dead_ui_audit_test.dart` fails if any `soonPath('p0'..'p3')`, `/soon/p0..p3` literal, "Soon · P0..P3" text or `AtFuturePhase.p0..p3` use appears in `lib` (the component gallery and the label definition files are exempt).
+- **Owner may want:** to schedule the two "Later" gaps (post opportunity attachment; change photo/discipline/location after setup) since they are Phase 1 expectations that were never built.
+
+## DEC-266 — Offline queue tests follow the P3-M5 contract; the test harness keeps the queue in memory (P3-M7, 2026-12-04)
+
+- **Choice:** The two failing P3-M5 tests were wrong, not the code. Saving an opportunity or completing a lesson while the connection fails is a safe action that is queued and shown as done (DEC-240 to DEC-249); the old expectations (bookmark rolls back, "Connect to the internet to continue") described the pre-P3-M5 behaviour. They now assert the queued outcome, plus a new test that a server refusal still rolls the bookmark back. `Harness` now overrides `actionQueueProvider` with an in-memory store (the real one needs platform storage) and accepts `extraOverrides`.
+- **Why:** The product rule (Apply, Book, Post, Pay are never queued; saves and completions are) is intentional and documented.
+
+## DEC-267 — Offline banner owns a Material ancestor (P3-M7, 2026-12-04)
+
+- **Choice:** `AtOfflineBanner` wraps its tappable form in a transparent `Material`. The banner is built above the Navigator, so its `InkWell` threw "No Material widget found" (debug) as soon as the offline screen link was added in P3-M5. This was a real defect, found by three failing app tests.
+
+## DEC-268 — QA method: device matrix, accessibility guidelines, goldens (P3-M7, 2026-12-04)
+
+- **Choice:** `test/qa/` renders 17 key screens (Phases 1-3) at text scale 1.0 and 2.0 on 360x640, 411x891, 480x1000 and 390x844 through the real app, failing on any framework error and naming the offending widget. The matrix found four real overflows (opportunity facts grid, Passport card header, economy map header, Activity tile) which are fixed. Accessibility uses `labeledTapTargetGuideline` and `androidTapTargetGuideline` on every screen; `textContrastGuideline` stays behind `--dart-define=A11Y_CONTRAST=true` because Flutter's pixel sampler reports artefacts over images and gradients (as decided in P1-M12). Goldens are new for the Phase 2 and 3 screens only; Phase 1 goldens already exist.
+- **Not done:** pixel comparison against the HTML prototype (it cannot be rendered headlessly here); goldens were reviewed by eye and only structural deviations are claimed. TalkBack/VoiceOver on a device: NOT RUN (deferred to the phase-end pass).
+
+## DEC-269 — axe-core accessibility scan on the public web (P3-M7, 2026-12-04)
+
+- **Choice:** `apps/web/e2e/a11y.spec.ts` scans six public pages with `@axe-core/playwright` (WCAG 2.0/2.1 A and AA). Serious and critical violations fail; moderate and minor are printed. It runs inside the existing web Playwright job against the stub API. See `docs/TESTING.md` for the run result.
+
+## DEC-263 — Re-authentication policy for admin writes (P3-M7, 2026-12-04)
+
+- **Choice:** money, trust and access decisions carry `@RequiresRecentAuth` (TOTP within 5 minutes): verification approve, reject, revoke and evidence access; Pro grant and extend (revoke and price already did); scholarship approval; plus those already marked in P2 and P3. Day-to-day editorial, catalogue and moderation controllers are exempt by name in `REAUTH_EXEMPT` (`security.int-spec.ts`) because staff are already AAL2 with an idle timeout and every action is audited and reversible. The test still fails when any new admin write route is in neither group. **To confirm (owner):** whether moderation decisions, mentor approval and marketplace direct publish should also require a fresh code.
+
+## DEC-264 — Load test and the 300 ms budget (P3-M7, 2026-12-04)
+
+- **Choice:** `apps/backend/scripts/perf/run-k6.mjs` and `k6-load.js` run k6 in Docker against the API on the volume-seeded scratch database with the Daraja stand-in preloaded (`fake-daraja.cjs`). The P1-M12 one-at-a-time harness (`run-perf.mjs`) is kept. Under about 35 mixed requests per second on a developer laptop, feed, Home and the three searches exceed 300 ms at p95 (medians are under 200 ms); writes meet 600 ms. The all-kinds search now runs its six queries together (p95 1.4 s to about 0.5 s). The gap is reported, not hidden; a fair verdict needs a production build against a sized database. Search `Promise.all` uses up to six pooled connections per request: revisit if the pool becomes the limit.

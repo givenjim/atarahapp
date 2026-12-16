@@ -90,6 +90,7 @@ model PostMedia {
 
   @@unique([postId, mediaAssetId])
   @@unique([postId, sortOrder])
+  @@index([mediaAssetId])
   @@map("post_media")
 }
 
@@ -227,6 +228,7 @@ model GroupPin {
   pinnedBy User? @relation("GroupPinner", fields: [pinnedById], references: [id], onDelete: SetNull)
 
   @@unique([groupId, postId])
+  @@index([postId])
   @@map("group_pins")
 }
 

@@ -16,10 +16,9 @@ class AdminBookingLedgerDto {
     required this.netMinor,
     required this.createdAt,
   });
-
-  factory AdminBookingLedgerDto.fromJson(Map<String, Object?> json) =>
-      _$AdminBookingLedgerDtoFromJson(json);
-
+  
+  factory AdminBookingLedgerDto.fromJson(Map<String, Object?> json) => _$AdminBookingLedgerDtoFromJson(json);
+  
   final String id;
   final String type;
   final num grossMinor;

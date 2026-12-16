@@ -18,10 +18,15 @@ psql() { docker exec -i "$container" psql -U supabase_admin -v ON_ERROR_STOP=1 -
 psql -d postgres -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '$target'" >/dev/null
 psql -d postgres -c "DROP DATABASE IF EXISTS \"$target\""
 psql -d postgres -c "CREATE DATABASE \"$target\""
-psql -d "$target" -c "CREATE SCHEMA IF NOT EXISTS extensions; CREATE EXTENSION IF NOT EXISTS \"uuid-ossp\" SCHEMA extensions; CREATE EXTENSION IF NOT EXISTS pgcrypto SCHEMA extensions; CREATE EXTENSION IF NOT EXISTS citext SCHEMA public; CREATE EXTENSION IF NOT EXISTS pg_trgm SCHEMA public; CREATE EXTENSION IF NOT EXISTS unaccent SCHEMA public"
-# pg_restore reads the file from stdin inside the container.
-docker exec -i "$container" pg_restore -U supabase_admin -d "$target" --no-owner --no-privileges --exit-on-error < "$file" 2>"${TMPDIR:-/tmp}/atarah-restore.err" || {
-  echo "pg_restore reported problems (first lines):" >&2; head -5 "${TMPDIR:-/tmp}/atarah-restore.err" >&2; exit 1; }
+psql -d "$target" -c "CREATE SCHEMA IF NOT EXISTS extensions; CREATE EXTENSION IF NOT EXISTS \"uuid-ossp\" SCHEMA extensions; CREATE EXTENSION IF NOT EXISTS pgcrypto SCHEMA extensions; CREATE EXTENSION IF NOT EXISTS citext SCHEMA public; CREATE EXTENSION IF NOT EXISTS btree_gist SCHEMA public; CREATE EXTENSION IF NOT EXISTS pg_trgm SCHEMA public; CREATE EXTENSION IF NOT EXISTS unaccent SCHEMA public"
+# Newer pg_dump versions include "CREATE SCHEMA public"; the scratch database already has it, so that one entry is
+# skipped through a restore list. The dump is copied into the container because pg_restore needs a seekable file for -L.
+docker exec -i "$container" sh -c 'cat > /tmp/atarah-restore.dump' < "$file"
+docker exec "$container" sh -c "pg_restore -l /tmp/atarah-restore.dump | grep -v ' SCHEMA - public ' > /tmp/atarah-restore.list"
+docker exec "$container" pg_restore -U supabase_admin -d "$target" --no-owner --no-privileges --exit-on-error -L /tmp/atarah-restore.list /tmp/atarah-restore.dump 2>"${TMPDIR:-/tmp}/atarah-restore.err" || {
+  echo "pg_restore reported problems (first lines):" >&2; head -5 "${TMPDIR:-/tmp}/atarah-restore.err" >&2
+  docker exec "$container" rm -f /tmp/atarah-restore.dump /tmp/atarah-restore.list; exit 1; }
+docker exec "$container" rm -f /tmp/atarah-restore.dump /tmp/atarah-restore.list
 for t in users creative_profiles posts comments opportunities notifications audit_logs; do
   echo "$t: $(psql -d "$target" -c "SELECT count(*) FROM public.\"$t\"" 2>/dev/null || echo n/a)"
 done

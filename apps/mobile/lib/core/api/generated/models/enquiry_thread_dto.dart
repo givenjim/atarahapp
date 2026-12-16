@@ -33,10 +33,9 @@ class EnquiryThreadDto {
     this.preferredTiming,
     this.closedAt,
   });
-
-  factory EnquiryThreadDto.fromJson(Map<String, Object?> json) =>
-      _$EnquiryThreadDtoFromJson(json);
-
+  
+  factory EnquiryThreadDto.fromJson(Map<String, Object?> json) => _$EnquiryThreadDtoFromJson(json);
+  
   final String id;
   final String listingId;
   final String listingTitle;

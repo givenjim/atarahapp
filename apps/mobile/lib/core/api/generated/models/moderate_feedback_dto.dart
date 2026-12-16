@@ -8,11 +8,12 @@ part 'moderate_feedback_dto.g.dart';
 
 @JsonSerializable()
 class ModerateFeedbackDto {
-  const ModerateFeedbackDto({required this.reason});
-
-  factory ModerateFeedbackDto.fromJson(Map<String, Object?> json) =>
-      _$ModerateFeedbackDtoFromJson(json);
-
+  const ModerateFeedbackDto({
+    required this.reason,
+  });
+  
+  factory ModerateFeedbackDto.fromJson(Map<String, Object?> json) => _$ModerateFeedbackDtoFromJson(json);
+  
   final String reason;
 
   Map<String, Object?> toJson() => _$ModerateFeedbackDtoToJson(this);

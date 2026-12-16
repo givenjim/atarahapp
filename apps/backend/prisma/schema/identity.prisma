@@ -33,6 +33,8 @@ model User {
   updatedAt       DateTime      @updatedAt
 
   consents              ConsentRecord[]
+  consentEvents         ConsentEvent[]
+  aiInteractions        AiInteraction[]            @relation("AiInteractions")
   roles                 UserRole[]                 @relation("UserRoles")
   rolesGranted          UserRole[]                 @relation("UserRolesGrantedBy")
   memberships           Membership[]
@@ -132,6 +134,23 @@ model ConsentRecord {
 
   @@index([userId, documentType])
   @@map("consent_records")
+}
+
+/// Append-only ledger of optional consents (marketing messages today): every grant and every withdrawal is a row,
+/// so the member's choice and its timing can be shown (Kenya Data Protection Act, 2019). P3-M6.
+model ConsentEvent {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  purpose   String
+  granted   Boolean
+  source    String   @default("app")
+  ip        String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose, createdAt])
+  @@map("consent_events")
 }
 
 /// Legal text is supplied by the product owner. Until then every row is a DRAFT placeholder.

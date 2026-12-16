@@ -1,0 +1,282 @@
+name: Release
+
+# P3-M8 release pipeline. ARCHITECTED ONLY: written and parsed as YAML, NEVER run on GitHub (no AWS account, no signing
+# keys, no repository environments exist yet). Nothing here runs on a push to a branch.
+#
+# Flow: tag vX.Y.Z (or run manually) -> verify CI is green for the commit -> build the backend image and the signed
+# Android App Bundle from CI secrets -> staging migrate (expand only) + deploy -> smoke test -> production migrate + deploy.
+# Approvals are GitHub Environment protection rules (owner configures once, docs/RELEASE.md section 1):
+#   staging     required reviewer: the owner (or a delegate)
+#   production  required reviewer: the OWNER ONLY, no self-approval bypass, deployment branches/tags: v*
+# The owner's approval of the "production" environment is the manual gate required by Master Prompt P3-M8.
+#
+# Secrets and variables (set in the repository or environment settings; none are in the repo):
+#   vars:     AWS_REGION (af-south-1), SENTRY_ORG, SENTRY_PROJECT_MOBILE, SENTRY_PROJECT_BACKEND
+#   secrets:  AWS_ROLE_ARN (OIDC role, per environment), ATARAH_DIRECT_URL, ATARAH_BACKEND_DB_PASSWORD (per environment),
+#             ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD,
+#             SENTRY_AUTH_TOKEN, MOBILE_ENV_JSON_PROD (the env.prod.json contents: public values only)
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+*']
+  workflow_dispatch:
+    inputs:
+      deploy_production:
+        description: Also run the production job (it still waits for the owner's approval)
+        type: boolean
+        default: false
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CLUSTER_PREFIX: atarah
+
+jobs:
+  verify:
+    name: CI and security scans are green for this commit
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: v
+        name: Version from the tag (or the short SHA for a manual run)
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT";
+          else echo "version=0.0.0-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"; fi
+      - name: Require a successful CI and Security scans run on this exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in ci.yml security.yml; do
+            n=$(gh run list --workflow "$wf" --commit "$GITHUB_SHA" --status success --json databaseId --jq 'length')
+            [ "$n" -ge 1 ] || { echo "::error::$wf has no successful run for $GITHUB_SHA"; exit 1; }
+          done
+      - name: Migration policy (expand only unless the directory name contains _contract)
+        run: |
+          git fetch origin main --depth=1000
+          node scripts/check-migration-policy.mjs --base origin/main
+
+  backend-image:
+    name: Build and push the backend image
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: staging # the same image is promoted to production; only staging credentials may push
+    permissions:
+      id-token: write
+      contents: read
+    outputs:
+      image: ${{ steps.meta.outputs.image }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - id: meta
+        run: |
+          # Immutable tag: version plus commit. The ECR repository refuses to overwrite a tag.
+          echo "image=${{ steps.ecr.outputs.registry }}/atarah-staging-backend:${{ needs.verify.outputs.version }}-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - run: docker build -f Dockerfile.backend -t "${{ steps.meta.outputs.image }}" .
+      - name: Image scan (fails on high or critical OS and library findings)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin v0.58.1
+          trivy image --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore "${{ steps.meta.outputs.image }}"
+      - run: docker push "${{ steps.meta.outputs.image }}"
+
+  android-bundle:
+    name: Signed Android App Bundle
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: staging # holds the signing secrets; the artefact is only uploaded to the run, never to a store
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Signing key from the CI secret store (kept outside the checkout, removed at the end)
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          [ -n "$KEYSTORE_B64" ] || { echo "::error::ANDROID_KEYSTORE_BASE64 is not set; refusing to build a debug-signed release"; exit 1; }
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/upload.jks"
+            echo "storePassword=${{ secrets.ANDROID_KEYSTORE_PASSWORD }}"
+            echo "keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}"
+            echo "keyPassword=${{ secrets.ANDROID_KEY_PASSWORD }}"
+          } > apps/mobile/android/key.properties
+      - name: Public build configuration
+        run: printf '%s' '${{ secrets.MOBILE_ENV_JSON_PROD }}' > apps/mobile/env.prod.json
+      - name: Version name from the tag, version code from the run number (see docs/RELEASE.md, Versioning)
+        id: ver
+        run: |
+          VERSION='${{ needs.verify.outputs.version }}'
+          NAME="${VERSION%%-*}"
+          # versionCode = major*10000000 + minor*100000 + patch*1000 + build, kept below Google Play's 2.1 billion cap.
+          IFS=. read -r MA MI PA <<< "$NAME"
+          CODE=$(( MA*10000000 + MI*100000 + PA*1000 + (GITHUB_RUN_NUMBER % 1000) ))
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"; echo "code=$CODE" >> "$GITHUB_OUTPUT"
+      - name: Build (obfuscated Dart, shrunk Android layer)
+        working-directory: apps/mobile
+        run: |
+          flutter pub get
+          flutter build appbundle --release --flavor prod -t lib/main_prod.dart \
+            --dart-define-from-file=env.prod.json \
+            --build-name "${{ steps.ver.outputs.name }}" --build-number "${{ steps.ver.outputs.code }}" \
+            --obfuscate --split-debug-info=build/symbols
+      - name: Verify the bundle is signed with the upload key (not the debug key)
+        run: |
+          keytool -printcert -jarfile apps/mobile/build/app/outputs/bundle/prodRelease/app-prod-release.aab | tee "$RUNNER_TEMP/cert.txt"
+          ! grep -qi "Android Debug" "$RUNNER_TEMP/cert.txt"
+      - name: Sentry release and debug symbols (needed to read obfuscated crash traces)
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT_MOBILE }}
+        run: |
+          curl -sL https://sentry.io/get-cli/ | sh
+          REL="app.atarah.mobile@${{ steps.ver.outputs.name }}+${{ steps.ver.outputs.code }}"
+          sentry-cli releases new "$REL"
+          sentry-cli debug-files upload --include-sources apps/mobile/build/symbols
+          sentry-cli releases set-commits "$REL" --auto
+          sentry-cli releases finalize "$REL"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-release-${{ needs.verify.outputs.version }}
+          path: |
+            apps/mobile/build/app/outputs/bundle/prodRelease/*.aab
+            apps/mobile/build/app/outputs/mapping/prodRelease/mapping.txt
+          retention-days: 30
+      - name: Remove signing material
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks" apps/mobile/android/key.properties apps/mobile/env.prod.json
+
+  deploy-staging:
+    name: Staging - migrate (expand) and deploy
+    needs: [verify, backend-image]
+    runs-on: ubuntu-latest
+    environment: staging # required reviewer = the owner or a delegate: this is the "deploy to staging on approval" step
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      ATARAH_DIRECT_URL: ${{ secrets.ATARAH_DIRECT_URL }}
+      ATARAH_DATABASE_URL: ${{ secrets.ATARAH_DIRECT_URL }}
+      ATARAH_BACKEND_DB_PASSWORD: ${{ secrets.ATARAH_BACKEND_DB_PASSWORD }}
+      TARGET: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @atarah/backend db:generate
+      - name: Migrate (expand only, backward compatible with the version that is still running)
+        run: pnpm --filter @atarah/backend db:migrate:deploy
+      - run: pnpm --filter @atarah/backend db:provision
+      - run: node scripts/check-rls.mjs
+      - name: Reference seed only (no demo data) and launch feature flags
+        env:
+          ATARAH_ENV: staging
+          ATARAH_SEED_REFERENCE_ONLY: '1'
+        run: |
+          pnpm --filter @atarah/backend db:seed
+          pnpm --filter @atarah/backend db:seed:launch-flags -- --apply
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Deploy API and worker (ECS rolls back by itself if the new tasks never become healthy)
+        run: bash scripts/deploy-ecs.sh "${{ env.CLUSTER_PREFIX }}-${{ env.TARGET }}" "${{ needs.backend-image.outputs.image }}"
+      - name: Smoke test
+        env:
+          SMOKE_BASE_URL: ${{ vars.API_BASE_URL }}
+        run: bash scripts/smoke-test.sh "$SMOKE_BASE_URL"
+
+  deploy-production:
+    name: Production - migrate (expand) and deploy
+    needs: [verify, deploy-staging, android-bundle, backend-image]
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.deploy_production
+    runs-on: ubuntu-latest
+    environment: production # REQUIRED REVIEWER = OWNER. The job does not start until the owner approves in GitHub.
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      ATARAH_DIRECT_URL: ${{ secrets.ATARAH_DIRECT_URL }}
+      ATARAH_DATABASE_URL: ${{ secrets.ATARAH_DIRECT_URL }}
+      ATARAH_BACKEND_DB_PASSWORD: ${{ secrets.ATARAH_BACKEND_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @atarah/backend db:generate
+      - name: Pre-migration backup marker (the restore point is Supabase point-in-time recovery; record the time)
+        run: |
+          echo "Migration starts at $(date -u +%FT%TZ). Restore target if needed: just before this time (docs/RUNBOOK.md, Migration failure)." | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Migrate (expand only)
+        run: pnpm --filter @atarah/backend db:migrate:deploy
+      - run: pnpm --filter @atarah/backend db:provision
+      - run: node scripts/check-rls.mjs
+      - name: Reference seed only and launch feature flags (credential-gated flags stay off without their credentials)
+        env:
+          ATARAH_ENV: production
+          ATARAH_SEED_REFERENCE_ONLY: '1'
+        run: |
+          pnpm --filter @atarah/backend db:seed
+          pnpm --filter @atarah/backend db:seed:launch-flags -- --apply
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Promote the staging image (same bytes) to production
+        run: |
+          # The image was built and scanned once. Re-tag it into the production repository (immutable tag), then deploy.
+          SRC='${{ needs.backend-image.outputs.image }}'
+          REG="${SRC%%/*}"
+          TAG="${SRC##*:}"
+          aws ecr get-login-password | docker login --username AWS --password-stdin "$REG"
+          docker pull "$SRC"
+          DST="$REG/atarah-production-backend:$TAG"
+          docker tag "$SRC" "$DST" && docker push "$DST"
+          bash scripts/deploy-ecs.sh "atarah-production" "$DST"
+      - name: Smoke test
+        env:
+          SMOKE_BASE_URL: ${{ vars.API_BASE_URL }}
+        run: bash scripts/smoke-test.sh "$SMOKE_BASE_URL" production
+      - name: Sentry deploy marker (backend)
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT_BACKEND }}
+        run: |
+          curl -sL https://sentry.io/get-cli/ | sh
+          REL="atarah-backend@${{ needs.verify.outputs.version }}"
+          sentry-cli releases new "$REL"
+          sentry-cli releases set-commits "$REL" --auto
+          sentry-cli releases finalize "$REL"
+          sentry-cli releases deploys "$REL" new -e production

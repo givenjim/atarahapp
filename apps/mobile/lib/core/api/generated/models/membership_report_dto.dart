@@ -24,10 +24,9 @@ class MembershipReportDto {
     required this.scholarshipsRejected,
     required this.scholarshipMembersActive,
   });
-
-  factory MembershipReportDto.fromJson(Map<String, Object?> json) =>
-      _$MembershipReportDtoFromJson(json);
-
+  
+  factory MembershipReportDto.fromJson(Map<String, Object?> json) => _$MembershipReportDtoFromJson(json);
+  
   final num activePro;
   final num pastDue;
   final num cancelledStillActive;

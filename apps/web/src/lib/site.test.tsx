@@ -23,10 +23,11 @@ describe('storeLinks', () => {
 });
 
 describe('JoinCta', () => {
-  it('shows a status line and no links while store links are off', () => {
+  it('offers web sign-up and a status line, and no store links, while store links are off', () => {
     render(<JoinCta links={{ enabled: false }} />);
     expect(screen.getByRole('status')).toHaveTextContent('launching soon');
-    expect(screen.queryByRole('link')).toBeNull();
+    expect(screen.getByRole('link', { name: /join atarah/i })).toHaveAttribute('href', '/join');
+    expect(screen.queryByRole('link', { name: /google play|app store/i })).toBeNull();
   });
 
   it('renders one link per configured store when on', () => {

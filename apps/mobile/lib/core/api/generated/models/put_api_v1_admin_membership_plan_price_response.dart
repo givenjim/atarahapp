@@ -14,14 +14,11 @@ class PutApiV1AdminMembershipPlanPriceResponse {
     required this.data,
     this.meta,
   });
-
-  factory PutApiV1AdminMembershipPlanPriceResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$PutApiV1AdminMembershipPlanPriceResponseFromJson(json);
-
+  
+  factory PutApiV1AdminMembershipPlanPriceResponse.fromJson(Map<String, Object?> json) => _$PutApiV1AdminMembershipPlanPriceResponseFromJson(json);
+  
   final MembershipPlanSettingDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$PutApiV1AdminMembershipPlanPriceResponseToJson(this);
+  Map<String, Object?> toJson() => _$PutApiV1AdminMembershipPlanPriceResponseToJson(this);
 }

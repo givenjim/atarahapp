@@ -8,11 +8,13 @@ part 'extend_membership_dto.g.dart';
 
 @JsonSerializable()
 class ExtendMembershipDto {
-  const ExtendMembershipDto({required this.reason, required this.days});
-
-  factory ExtendMembershipDto.fromJson(Map<String, Object?> json) =>
-      _$ExtendMembershipDtoFromJson(json);
-
+  const ExtendMembershipDto({
+    required this.reason,
+    required this.days,
+  });
+  
+  factory ExtendMembershipDto.fromJson(Map<String, Object?> json) => _$ExtendMembershipDtoFromJson(json);
+  
   final String reason;
 
   /// Days to add to the paid period.

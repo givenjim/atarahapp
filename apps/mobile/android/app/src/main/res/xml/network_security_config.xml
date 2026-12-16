@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Network security (P3-M6, MASVS-NETWORK). Release and profile builds: HTTPS only, system trust store only, user-installed
+  CAs are NOT trusted. Certificate pinning is deliberately not enabled yet (DEC-250): the production hosts and their
+  certificate lifecycle are chosen in P3-M8, and a wrong pin locks every member out until an app update ships. The pin-set
+  below is prepared (commented out) for that milestone. Debug builds replace this file (src/debug/res/xml) to allow the
+  cleartext local API on the emulator.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <!--
+    <domain-config>
+        <domain includeSubdomains="true">api.atarah.app</domain>
+        <pin-set expiration="2027-12-31">
+            <pin digest="SHA-256">REPLACE_WITH_LEAF_OR_INTERMEDIATE_SPKI_HASH</pin>
+            <pin digest="SHA-256">REPLACE_WITH_BACKUP_SPKI_HASH</pin>
+        </pin-set>
+    </domain-config>
+    -->
+</network-security-config>

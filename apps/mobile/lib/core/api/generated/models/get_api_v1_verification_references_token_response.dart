@@ -14,14 +14,11 @@ class GetApiV1VerificationReferencesTokenResponse {
     required this.data,
     this.meta,
   });
-
-  factory GetApiV1VerificationReferencesTokenResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$GetApiV1VerificationReferencesTokenResponseFromJson(json);
-
+  
+  factory GetApiV1VerificationReferencesTokenResponse.fromJson(Map<String, Object?> json) => _$GetApiV1VerificationReferencesTokenResponseFromJson(json);
+  
   final ReferenceRequestDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$GetApiV1VerificationReferencesTokenResponseToJson(this);
+  Map<String, Object?> toJson() => _$GetApiV1VerificationReferencesTokenResponseToJson(this);
 }

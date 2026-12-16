@@ -16,10 +16,9 @@ class GrantMembershipDto {
     required this.reason,
     this.source = GrantMembershipDtoSource.adminGrant,
   });
-
-  factory GrantMembershipDto.fromJson(Map<String, Object?> json) =>
-      _$GrantMembershipDtoFromJson(json);
-
+  
+  factory GrantMembershipDto.fromJson(Map<String, Object?> json) => _$GrantMembershipDtoFromJson(json);
+  
   final String userId;
   final num months;
   final GrantMembershipDtoSource source;

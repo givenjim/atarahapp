@@ -1,15 +1,26 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/generated/export.dart';
+import '../../core/auth/session_controller.dart';
+import '../../core/connectivity/connectivity_provider.dart';
 import '../../core/networking/failures.dart';
+import '../../core/offline/action_queue.dart';
 import '../../core/providers.dart';
+import '../../core/storage/offline_cache.dart';
+import '../offline/offline_sync.dart';
 import '../portfolio/portfolio_providers.dart';
 import '../profile/profile_providers.dart';
 import 'learning_cache.dart';
 import 'learning_repository.dart';
 
 final learningRepositoryProvider = Provider<LearningRepository>(
-  (ref) => LearningRepository(api: ref.watch(apiClientProvider)),
+  (ref) => LearningRepository(
+    api: ref.watch(apiClientProvider),
+    cache: OfflineCache(
+      ref.watch(keyValueStoreProvider),
+      ref.watch(sessionControllerProvider).value?.id,
+    ),
+  ),
 );
 
 /// The read-only offline copy of what the member is learning.
@@ -86,12 +97,23 @@ class LearningSaves extends Notifier<Map<String, bool>> {
     final next = !currentlySaved;
     state = {...state, id: next};
     final repo = ref.read(learningRepositoryProvider);
+    final kind = next
+        ? QueuedActionKind.saveLearning
+        : QueuedActionKind.unsaveLearning;
+    // Offline, saving is a safe action: queued and sent when the device is back online (see OfflineSync).
+    if (ref.read(isOfflineProvider)) {
+      await ref.read(offlineSyncProvider.notifier).enqueue(kind, id);
+      return;
+    }
     try {
       if (next) {
         await repo.save(id);
       } else {
         await repo.unsave(id);
       }
+    } on NetworkFailure {
+      await ref.read(offlineSyncProvider.notifier).enqueue(kind, id);
+      return;
     } on Object {
       state = before;
       rethrow;
@@ -135,10 +157,30 @@ class LearningActions {
     return p;
   }
 
-  Future<LearningItemProgressDto> completeItem(String id) async {
-    final p = await _repo.complete(id);
-    _refreshLists(id);
-    return p;
+  /// Marks a single item complete. Offline (or when the connection drops) it is queued and sent later; the result is
+  /// null in that case.
+  Future<LearningItemProgressDto?> completeItem(String id) async {
+    if (_ref.read(isOfflineProvider)) {
+      await _queue(QueuedActionKind.completeLearning, id);
+      return null;
+    }
+    try {
+      final p = await _repo.complete(id);
+      _refreshLists(id);
+      return p;
+    } on NetworkFailure {
+      await _queue(QueuedActionKind.completeLearning, id);
+      return null;
+    }
+  }
+
+  Future<void> _queue(QueuedActionKind kind, String targetId) =>
+      _ref.read(offlineSyncProvider.notifier).enqueue(kind, targetId);
+
+  /// Queues "mark lesson complete" for later (the member is offline). Returns true when it was queued.
+  Future<bool> queueLessonComplete(String lessonId) async {
+    await _queue(QueuedActionKind.completeLesson, lessonId);
+    return true;
   }
 
   /// A position report while the lesson plays. Cheap on purpose: nothing is refreshed until the member leaves.

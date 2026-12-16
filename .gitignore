@@ -59,3 +59,13 @@ apps/admin/e2e/.fixtures/
 
 # Local database dumps (scripts/db-backup.sh)
 backups/
+.lighthouseci/
+
+# Terraform (P3-M8): state, plugins and variable files never go in the repo
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+backend.hcl
+crash.log

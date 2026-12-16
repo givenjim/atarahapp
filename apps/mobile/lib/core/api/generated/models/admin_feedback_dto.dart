@@ -21,10 +21,9 @@ class AdminFeedbackDto {
     this.comment,
     this.moderationNote,
   });
-
-  factory AdminFeedbackDto.fromJson(Map<String, Object?> json) =>
-      _$AdminFeedbackDtoFromJson(json);
-
+  
+  factory AdminFeedbackDto.fromJson(Map<String, Object?> json) => _$AdminFeedbackDtoFromJson(json);
+  
   final String id;
   final String bookingId;
   final String menteeName;

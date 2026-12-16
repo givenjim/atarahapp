@@ -23,8 +23,7 @@ part 'mentorship_bookings_client.g.dart';
 
 @RestApi()
 abstract class MentorshipBookingsClient {
-  factory MentorshipBookingsClient(Dio dio, {String? baseUrl}) =
-      _MentorshipBookingsClient;
+  factory MentorshipBookingsClient(Dio dio, {String? baseUrl}) = _MentorshipBookingsClient;
 
   /// [idempotencyKey] - A fresh UUID per booking attempt.
   @POST('/api/v1/mentorship/bookings')
@@ -76,5 +75,7 @@ abstract class MentorshipBookingsClient {
   });
 
   @GET('/api/v1/mentorship/bookings/{id}/calendar')
-  Future<String> calendar({@Path('id') required String id});
+  Future<String> calendar({
+    @Path('id') required String id,
+  });
 }

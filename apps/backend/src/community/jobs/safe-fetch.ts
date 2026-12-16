@@ -1,3 +1,4 @@
+import { embedsBreaker } from '../../resilience/guarded-providers';
 import { lookup as dnsLookup } from 'node:dns/promises';
 import http from 'node:http';
 import https from 'node:https';
@@ -101,12 +102,28 @@ export type ResolveHost = (host: string) => Promise<string[]>;
 export const defaultResolve: ResolveHost = async (host) =>
   (await dnsLookup(host, { all: true, verbatim: true })).map((r) => r.address);
 
+function hostOf(raw: string): string | null {
+  try {
+    return new URL(raw).hostname || null;
+  } catch {
+    return null;
+  }
+}
+
 @Injectable()
 export class SafeFetcher {
   /** Replaceable in tests; production always uses real DNS. */
   resolve: ResolveHost = defaultResolve;
 
   async fetchHtml(raw: string, opts: SafeFetchOptions = {}): Promise<SafeFetchResult> {
+    // A refused address is the member's problem, not an outage, so it never counts against the host's breaker.
+    const host = hostOf(raw);
+    return host
+      ? embedsBreaker(host).exec(() => this.fetchHtmlUnguarded(raw, opts))
+      : this.fetchHtmlUnguarded(raw, opts);
+  }
+
+  private async fetchHtmlUnguarded(raw: string, opts: SafeFetchOptions): Promise<SafeFetchResult> {
     const maxBytes = opts.maxBytes ?? 512 * 1024;
     const timeoutMs = opts.timeoutMs ?? 5_000;
     let current = assertFetchableUrl(raw);
@@ -134,6 +151,16 @@ export class SafeFetcher {
   async probe(
     raw: string,
     opts: { timeoutMs?: number; maxRedirects?: number } = {},
+  ): Promise<{ status: number; url: string }> {
+    const host = hostOf(raw);
+    return host
+      ? embedsBreaker(host).exec(() => this.probeUnguarded(raw, opts))
+      : this.probeUnguarded(raw, opts);
+  }
+
+  private async probeUnguarded(
+    raw: string,
+    opts: { timeoutMs?: number; maxRedirects?: number },
   ): Promise<{ status: number; url: string }> {
     const timeoutMs = opts.timeoutMs ?? 8_000;
     let current = assertFetchableUrl(raw);

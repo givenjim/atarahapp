@@ -8,11 +8,12 @@ part 'decide_application_dto.g.dart';
 
 @JsonSerializable()
 class DecideApplicationDto {
-  const DecideApplicationDto({this.reason});
-
-  factory DecideApplicationDto.fromJson(Map<String, Object?> json) =>
-      _$DecideApplicationDtoFromJson(json);
-
+  const DecideApplicationDto({
+    this.reason,
+  });
+  
+  factory DecideApplicationDto.fromJson(Map<String, Object?> json) => _$DecideApplicationDtoFromJson(json);
+  
   /// Required when rejecting; shown to the applicant.
   final String? reason;
 

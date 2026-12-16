@@ -282,6 +282,8 @@ export class CreativeProfileService {
         throw ApiException.validation(`Keep your bio to ${MAX_BIO} characters.`, { field: 'bio' });
       }
       data.bio = bio || null;
+      // A manual change to the text clears the AI-assisted mark (P3-M2); re-saving the same text keeps it.
+      if ((data.bio ?? null) !== (profile.bio ?? null)) data.bioAiAssisted = false;
     }
     if (dto.handle !== undefined) {
       const handle = normaliseHandle(dto.handle);

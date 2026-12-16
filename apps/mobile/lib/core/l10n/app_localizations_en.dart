@@ -4204,6 +4204,163 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lnNeedsConnection => 'Connect to the internet to continue.';
 
   @override
+  String get lnQueuedComplete =>
+      'Saved on this device. We\'ll mark this lesson complete when you\'re back online.';
+
+  @override
+  String get osTitle => 'Offline';
+
+  @override
+  String get offlineBackOnline =>
+      'You\'re back online. Saved changes are being sent.';
+
+  @override
+  String get osBanner =>
+      'You\'re offline. Some information may be out of date.';
+
+  @override
+  String get osBannerAction => 'See what\'s saved';
+
+  @override
+  String get osRetry => 'Retry';
+
+  @override
+  String get osSavedHeading => 'Saved for offline';
+
+  @override
+  String osLastUpdated(String when) {
+    return 'Last updated $when';
+  }
+
+  @override
+  String get osNothingSaved =>
+      'Nothing is saved on this device yet. Open Home, your Passport or Skill Labs while you are online and they will be here next time.';
+
+  @override
+  String get osAvailable => 'Available';
+
+  @override
+  String get osOfflineTag => 'Offline';
+
+  @override
+  String get osPassport => 'Your Passport';
+
+  @override
+  String get osPassportSub => 'Profile, skills and progress';
+
+  @override
+  String get osHome => 'Home';
+
+  @override
+  String get osHomeSub => 'Recommendations and people to meet';
+
+  @override
+  String get osExplore => 'Explore';
+
+  @override
+  String get osExploreSub => 'People to meet';
+
+  @override
+  String get osOpportunities => 'Opportunities';
+
+  @override
+  String get osOpportunitiesSub => 'The latest list you opened';
+
+  @override
+  String get osSavedOpportunities => 'Saved opportunities';
+
+  @override
+  String osSavedOpportunitiesSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count saved',
+      one: '1 saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get osLearning => 'Skill Labs in progress';
+
+  @override
+  String osLearningSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count courses and lessons',
+      one: '1 course or lesson',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get osNeedApply => 'Apply to an opportunity';
+
+  @override
+  String get osNeedBook => 'Book a mentor session';
+
+  @override
+  String get osNeedPost => 'Post to the community';
+
+  @override
+  String get osNeedPay => 'Payments and Pro membership';
+
+  @override
+  String osPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes are waiting to be sent',
+      one: '1 change is waiting to be sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get osPendingHint =>
+      'Saves and completed lessons you made offline are sent as soon as you are back online.';
+
+  @override
+  String get osConflictTitle => 'Some offline changes could not be applied';
+
+  @override
+  String osConflictItem(String what, String message) {
+    return '$what: $message';
+  }
+
+  @override
+  String get osConflictOk => 'Got it';
+
+  @override
+  String get osWhatSaveOpp => 'Saving an opportunity';
+
+  @override
+  String get osWhatUnsaveOpp => 'Removing a saved opportunity';
+
+  @override
+  String get osWhatSaveLearning => 'Saving a Skill Lab';
+
+  @override
+  String get osWhatUnsaveLearning => 'Removing a saved Skill Lab';
+
+  @override
+  String get osWhatComplete => 'Marking a Skill Lab complete';
+
+  @override
+  String get osWhatLesson => 'Marking a lesson complete';
+
+  @override
+  String osTimeToday(String time) {
+    return 'today at $time';
+  }
+
+  @override
+  String osTimeOn(String date) {
+    return 'on $date';
+  }
+
+  @override
   String get lnSavedCopyBanner =>
       'Showing your saved copy. Connect to the internet to keep learning.';
 

@@ -10,15 +10,15 @@ part 'get_api_v1_verification_cases_id_response.g.dart';
 
 @JsonSerializable()
 class GetApiV1VerificationCasesIdResponse {
-  const GetApiV1VerificationCasesIdResponse({required this.data, this.meta});
-
-  factory GetApiV1VerificationCasesIdResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$GetApiV1VerificationCasesIdResponseFromJson(json);
-
+  const GetApiV1VerificationCasesIdResponse({
+    required this.data,
+    this.meta,
+  });
+  
+  factory GetApiV1VerificationCasesIdResponse.fromJson(Map<String, Object?> json) => _$GetApiV1VerificationCasesIdResponseFromJson(json);
+  
   final CaseViewDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$GetApiV1VerificationCasesIdResponseToJson(this);
+  Map<String, Object?> toJson() => _$GetApiV1VerificationCasesIdResponseToJson(this);
 }

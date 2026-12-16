@@ -14,14 +14,11 @@ class GetApiV1AdminMentorshipFeedbackResponse {
     required this.data,
     this.meta,
   });
-
-  factory GetApiV1AdminMentorshipFeedbackResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$GetApiV1AdminMentorshipFeedbackResponseFromJson(json);
-
+  
+  factory GetApiV1AdminMentorshipFeedbackResponse.fromJson(Map<String, Object?> json) => _$GetApiV1AdminMentorshipFeedbackResponseFromJson(json);
+  
   final List<AdminFeedbackDto> data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$GetApiV1AdminMentorshipFeedbackResponseToJson(this);
+  Map<String, Object?> toJson() => _$GetApiV1AdminMentorshipFeedbackResponseToJson(this);
 }

@@ -33,8 +33,8 @@ String savedTypeLabel(AppLocalizations l10n, SavedKind k) => switch (k) {
   _ => l10n.sdTypeMentor,
 };
 
-/// The chips, in order. Listings and mentors open their "Soon" screens (the Marketplace and Mentorship arrive in
-/// Phase 2); everything else filters the list.
+/// The chips, in order; each filters the list. Mentors cannot be saved yet (the backend reserves MENTOR), so there
+/// is no mentor chip.
 const _chips = [
   SavedKind.opportunity,
   SavedKind.learning,
@@ -42,7 +42,6 @@ const _chips = [
   SavedKind.article,
   SavedKind.post,
   SavedKind.listing,
-  SavedKind.mentor,
 ];
 
 /// Everything the member saved, whatever it is. One list for every save button in the app.
@@ -72,14 +71,8 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
     super.dispose();
   }
 
-  void _chip(SavedKind k) {
-    if (k == SavedKind.listing || k == SavedKind.mentor) {
-      final l10n = AppLocalizations.of(context);
-      context.push(Routes.soonPath('p2', name: savedTypeLabel(l10n, k)));
-      return;
-    }
-    ref.read(savedControllerProvider.notifier).select(k);
-  }
+  void _chip(SavedKind k) =>
+      ref.read(savedControllerProvider.notifier).select(k);
 
   Future<void> _unsave(SavedItemDto item) async {
     final l10n = AppLocalizations.of(context);

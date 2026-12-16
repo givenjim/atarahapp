@@ -8,11 +8,12 @@ part 'reason_dto.g.dart';
 
 @JsonSerializable()
 class ReasonDto {
-  const ReasonDto({required this.reason});
-
-  factory ReasonDto.fromJson(Map<String, Object?> json) =>
-      _$ReasonDtoFromJson(json);
-
+  const ReasonDto({
+    required this.reason,
+  });
+  
+  factory ReasonDto.fromJson(Map<String, Object?> json) => _$ReasonDtoFromJson(json);
+  
   final String reason;
 
   Map<String, Object?> toJson() => _$ReasonDtoToJson(this);

@@ -19,3 +19,12 @@ allowBuilds:
   protobufjs: false
   ssh2: false
   '@firebase/util': false
+
+# Audit findings (DEC-256). Remove each once the parent package ships the fix.
+overrides:
+  body-parser: ^2.4.0
+  multer: ^2.5.0
+  cross-spawn: ^7.1.2
+  effect: ^3.22.6
+  deepmerge-ts: ^8.0.2
+  websocket-driver: ^0.8.3

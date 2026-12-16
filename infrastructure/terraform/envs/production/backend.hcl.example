@@ -1,0 +1,5 @@
+bucket         = "REPLACE-atarah-tfstate"
+key            = "production/terraform.tfstate"
+region         = "af-south-1"
+dynamodb_table = "REPLACE-atarah-tflock"
+encrypt        = true

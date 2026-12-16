@@ -8,11 +8,13 @@ part 'decide_scholarship_dto.g.dart';
 
 @JsonSerializable()
 class DecideScholarshipDto {
-  const DecideScholarshipDto({required this.note, this.months});
-
-  factory DecideScholarshipDto.fromJson(Map<String, Object?> json) =>
-      _$DecideScholarshipDtoFromJson(json);
-
+  const DecideScholarshipDto({
+    required this.note,
+    this.months,
+  });
+  
+  factory DecideScholarshipDto.fromJson(Map<String, Object?> json) => _$DecideScholarshipDtoFromJson(json);
+  
   /// Approval only. Defaults to the platform setting (6 months).
   final num? months;
 

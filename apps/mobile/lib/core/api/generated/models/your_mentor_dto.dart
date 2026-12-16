@@ -15,10 +15,9 @@ class YourMentorDto {
     required this.sessionsTogether,
     required this.lastSessionAt,
   });
-
-  factory YourMentorDto.fromJson(Map<String, Object?> json) =>
-      _$YourMentorDtoFromJson(json);
-
+  
+  factory YourMentorDto.fromJson(Map<String, Object?> json) => _$YourMentorDtoFromJson(json);
+  
   final BookingMentorDto mentor;
   final num sessionsTogether;
   final DateTime lastSessionAt;

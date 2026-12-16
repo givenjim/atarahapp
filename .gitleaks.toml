@@ -20,8 +20,20 @@ paths = [
   # Git-ignored local environment files hold the local Supabase keys (public demo values from `supabase status`).
   # They are never committed; the committed templates are .env.example.
   '''(^|/)\.env(\.local)?$''',
+  # Other git-ignored local files (`.gitignore`: `.env.*`, apps/mobile `env.*.json`): the hosted-dev and cloud environment
+  # files and the mobile dart-define files. They hold publishable keys and the owner's own deployment secrets on the
+  # developer machine; none of them is tracked, so a clean CI checkout never contains them (P3-M6).
+  '''(^|/)\.env\.(cloud|render|staging|production)$''',
+  '''(^|/)env\.(dev|staging|prod|web)\.json$''',
+  # The committed template has empty values (a key with nothing after the equals sign is not a secret).
+  '''apps/backend/\.env\.example$''',
+  # A made-up token used to prove log redaction works.
+  '''apps/backend/src/common/logger\.config\.spec\.ts$''',
 ]
 regexes = [
   # Throwaway passwords in on-device test journeys.
   '''Journey-(pass|new)-\d''',
+  # Fixed, obviously fake values in unit and integration tests (callback token, redaction sample).
+  '''tok_0123456789abcdef0123456789abcdef0123456789''',
+  '''Zm9vYmFyYmF6cXV4MTIzNDU2Nzg5MGFiY2RlZg''',
 ]

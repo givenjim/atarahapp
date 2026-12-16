@@ -14,10 +14,9 @@ class AdminEventDto {
     this.actorName,
     this.note,
   });
-
-  factory AdminEventDto.fromJson(Map<String, Object?> json) =>
-      _$AdminEventDtoFromJson(json);
-
+  
+  factory AdminEventDto.fromJson(Map<String, Object?> json) => _$AdminEventDtoFromJson(json);
+  
   final String action;
   final String? actorName;
   final String? note;

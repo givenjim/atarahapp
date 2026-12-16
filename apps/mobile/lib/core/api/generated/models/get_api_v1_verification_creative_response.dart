@@ -10,15 +10,15 @@ part 'get_api_v1_verification_creative_response.g.dart';
 
 @JsonSerializable()
 class GetApiV1VerificationCreativeResponse {
-  const GetApiV1VerificationCreativeResponse({required this.data, this.meta});
-
-  factory GetApiV1VerificationCreativeResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$GetApiV1VerificationCreativeResponseFromJson(json);
-
+  const GetApiV1VerificationCreativeResponse({
+    required this.data,
+    this.meta,
+  });
+  
+  factory GetApiV1VerificationCreativeResponse.fromJson(Map<String, Object?> json) => _$GetApiV1VerificationCreativeResponseFromJson(json);
+  
   final CaseViewDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$GetApiV1VerificationCreativeResponseToJson(this);
+  Map<String, Object?> toJson() => _$GetApiV1VerificationCreativeResponseToJson(this);
 }

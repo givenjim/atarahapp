@@ -19,10 +19,9 @@ class AdminReferenceDto {
     this.comment,
     this.respondedAt,
   });
-
-  factory AdminReferenceDto.fromJson(Map<String, Object?> json) =>
-      _$AdminReferenceDtoFromJson(json);
-
+  
+  factory AdminReferenceDto.fromJson(Map<String, Object?> json) => _$AdminReferenceDtoFromJson(json);
+  
   final String id;
   final String name;
 

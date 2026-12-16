@@ -511,7 +511,19 @@ ${slow.map((s) => `| ${s.mean_ms} | ${s.max_ms} | ${s.calls} | ${s.label} | \`${
 ${plans.trim() ? '```\n' + plans.trim() + '\n```' : 'No statement ran longer than 80 ms during this run.'}
 `;
   if (!ONLY) {
-    writeFileSync(join(root, 'docs', 'PERFORMANCE.md'), md);
+    // Sections written by hand after the generated report (the P3-M5 review) start at this marker and are kept.
+    const file = join(root, 'docs', 'PERFORMANCE.md');
+    const MARKER = '<!-- P3-M5 -->';
+    let kept = '';
+    try {
+      const prev = readFileSync(file, 'utf8');
+      const at = prev.indexOf(MARKER);
+      if (at >= 0) kept = '
+' + prev.slice(at);
+    } catch {
+      // first run
+    }
+    writeFileSync(file, md + kept);
     console.log('\nWrote docs/PERFORMANCE.md');
   } else console.log('\n(--only: report not written)');
   if (over.length || nplus.length) {

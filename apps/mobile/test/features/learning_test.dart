@@ -618,7 +618,9 @@ void main() {
       expect(h.router.state.uri.queryParameters['skillName'], 'Colour');
     });
 
-    testWidgets('"What should I learn next?" is a Soon · P3 screen', (t) async {
+    testWidgets('"What should I learn next?" opens the AI recommendations', (
+      t,
+    ) async {
       final h = await openApp(
         t,
         at: '/learning/lessons/lesson-1',
@@ -627,7 +629,13 @@ void main() {
       await revealIn(t, find.text('What should I learn next?'));
       await t.tap(find.text('What should I learn next?'));
       await t.pumpAndSettle();
-      expect(h.path, startsWith('/soon/p3'));
+      expect(find.text('Soon · P3'), findsNothing);
+      expect(h.ai.generated, ['learnNext']);
+      expect(find.text('Colour grading basics'), findsOneWidget);
+      expect(
+        find.text('A good next step for your discipline.'),
+        findsOneWidget,
+      );
     });
 
     testWidgets(
@@ -831,7 +839,7 @@ void main() {
     );
 
     testWidgets(
-      'a lesson opened before is read from the saved copy, but completing needs a connection',
+      'a lesson opened before is read from the saved copy, and completing is queued for when you are back online',
       (t) async {
         final repo = FakeLearningRepository(
           lessons: {'lesson-1': lessonDto(position: 42)},
@@ -854,8 +862,11 @@ void main() {
         );
         await t.tap(find.text('Mark complete & next'));
         await t.pumpAndSettle();
+        // Completing is a safe action: it is queued on the device (P3-M5), not sent and not lost.
         expect(
-          find.text('Connect to the internet to continue.'),
+          find.text(
+            "Saved on this device. We'll mark this lesson complete when you're back online.",
+          ),
           findsOneWidget,
         );
         expect(repo.progressWrites.where((w) => w.completed == true), isEmpty);

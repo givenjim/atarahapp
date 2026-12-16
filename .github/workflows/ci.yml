@@ -191,3 +191,40 @@ jobs:
       - run: flutter test
       - name: Android debug build (dev flavour)
         run: flutter build apk --debug --flavor dev -t lib/main_dev.dart
+
+  web-e2e:
+    name: Public web Playwright, SEO and Lighthouse budgets
+    runs-on: ubuntu-latest
+    needs: node
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: builds
+          path: .
+      - name: Install Chromium
+        working-directory: apps/web
+        run: npx playwright install --with-deps chromium
+      - name: Playwright (landing to profile to join, SEO, consent, deep links) against the stub public API
+        working-directory: apps/web
+        run: pnpm e2e
+      - name: Lighthouse CI budgets (LCP 2.5 s, CLS 0.1, TBT 200 ms as the lab proxy for INP; accessibility and SEO 0.95)
+        working-directory: apps/web
+        run: |
+          export CHROME_PATH="$(node -e "console.log(require('@playwright/test').chromium.executablePath())")"
+          npx --yes @lhci/cli@0.15.x autorun --config=lighthouserc.json
+      - name: Reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-e2e-results
+          path: |
+            apps/web/test-results
+            apps/web/.lighthouseci

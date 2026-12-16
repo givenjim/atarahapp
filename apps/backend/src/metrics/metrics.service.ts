@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { collectDefaultMetrics, Gauge, Histogram, Registry } from 'prom-client';
+import { breakers } from '../resilience/circuit-breaker';
 import { QueueAdminService } from '../queues/queue-admin.service';
 import { QUEUE_NAMES } from '../queues/queues.constants';
 
@@ -24,6 +25,13 @@ export class MetricsService {
     registers: [this.registry],
   });
 
+  private readonly breakerState = new Gauge({
+    name: 'atarah_circuit_breaker_open',
+    help: 'Provider circuit breakers: 1 while open (calls fail fast), 0.5 half open, 0 closed',
+    labelNames: ['breaker'] as const,
+    registers: [this.registry],
+  });
+
   constructor(private readonly queues: QueueAdminService) {
     collectDefaultMetrics({ register: this.registry, prefix: 'atarah_' });
   }
@@ -41,6 +49,12 @@ export class MetricsService {
           this.queueJobs.set({ queue: name, state }, n);
       }),
     );
+    for (const b of breakers.snapshot()) {
+      this.breakerState.set(
+        { breaker: b.name },
+        b.state === 'OPEN' ? 1 : b.state === 'HALF_OPEN' ? 0.5 : 0,
+      );
+    }
     return this.registry.metrics();
   }
 }

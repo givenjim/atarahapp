@@ -6,6 +6,7 @@ import '../../core/api/generated/export.dart';
 import '../../core/design_system/design_system.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/routing/routes.dart';
+import '../../core/security/device_security.dart';
 import '../membership/pro_premium_gate.dart';
 import 'verification_flow.dart';
 import 'verification_providers.dart';
@@ -19,33 +20,39 @@ class VerificationScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      body: AtPage(
-        wash: AtWash.community,
-        child: Column(
-          children: [
-            AtTopBar(
-              title: l10n.vfTitle,
-              onBack: () =>
-                  context.canPop() ? context.pop() : context.go(Routes.profile),
-            ),
-            Expanded(
-              child: VerificationFlow(
-                value: ref.watch(creativeVerificationProvider),
-                intro: l10n.vfIntro,
-                onChanged: ref.read(creativeVerificationProvider.notifier).put,
-                onStart: () =>
-                    ref.read(verificationRepositoryProvider).startCreative(),
-                onRetry: () => ref.invalidate(creativeVerificationProvider),
-                gate: ProPremiumGate(
-                  feature: l10n.vfTitle,
-                  whatItDoes: l10n.vfProWhat,
-                  whyItMatters: l10n.vfProWhy,
-                  howToGet: l10n.vfProHow,
+    // Identity documents and references: no screenshots or recordings while this is open (P3-M6).
+    return SecureScreen(
+      child: Scaffold(
+        body: AtPage(
+          wash: AtWash.community,
+          child: Column(
+            children: [
+              AtTopBar(
+                title: l10n.vfTitle,
+                onBack: () => context.canPop()
+                    ? context.pop()
+                    : context.go(Routes.profile),
+              ),
+              Expanded(
+                child: VerificationFlow(
+                  value: ref.watch(creativeVerificationProvider),
+                  intro: l10n.vfIntro,
+                  onChanged: ref
+                      .read(creativeVerificationProvider.notifier)
+                      .put,
+                  onStart: () =>
+                      ref.read(verificationRepositoryProvider).startCreative(),
+                  onRetry: () => ref.invalidate(creativeVerificationProvider),
+                  gate: ProPremiumGate(
+                    feature: l10n.vfTitle,
+                    whatItDoes: l10n.vfProWhat,
+                    whyItMatters: l10n.vfProWhy,
+                    howToGet: l10n.vfProHow,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -68,37 +75,41 @@ class SkillVerificationScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final value = ref.watch(skillVerificationProvider(skillId));
     final notifier = ref.read(skillVerificationProvider(skillId).notifier);
-    return Scaffold(
-      body: AtPage(
-        wash: AtWash.community,
-        child: Column(
-          children: [
-            AtTopBar(
-              title: l10n.vfSkillTitle,
-              onBack: () =>
-                  context.canPop() ? context.pop() : context.go(Routes.skills),
-            ),
-            Expanded(
-              child: VerificationFlow(
-                value: value,
-                isSkill: true,
-                skillName: skillName,
-                intro: l10n.vfSkillIntro(skillName ?? l10n.vfSkillTitle),
-                onChanged: notifier.put,
-                onStart: () => ref
-                    .read(verificationRepositoryProvider)
-                    .startSkill(skillId),
-                onRetry: () =>
-                    ref.invalidate(skillVerificationProvider(skillId)),
-                gate: ProPremiumGate(
-                  feature: l10n.vfSkillTitle,
-                  whatItDoes: l10n.vfProWhat,
-                  whyItMatters: l10n.vfProWhy,
-                  howToGet: l10n.vfProHow,
+    // Identity documents and references: no screenshots or recordings while this is open (P3-M6).
+    return SecureScreen(
+      child: Scaffold(
+        body: AtPage(
+          wash: AtWash.community,
+          child: Column(
+            children: [
+              AtTopBar(
+                title: l10n.vfSkillTitle,
+                onBack: () => context.canPop()
+                    ? context.pop()
+                    : context.go(Routes.skills),
+              ),
+              Expanded(
+                child: VerificationFlow(
+                  value: value,
+                  isSkill: true,
+                  skillName: skillName,
+                  intro: l10n.vfSkillIntro(skillName ?? l10n.vfSkillTitle),
+                  onChanged: notifier.put,
+                  onStart: () => ref
+                      .read(verificationRepositoryProvider)
+                      .startSkill(skillId),
+                  onRetry: () =>
+                      ref.invalidate(skillVerificationProvider(skillId)),
+                  gate: ProPremiumGate(
+                    feature: l10n.vfSkillTitle,
+                    whatItDoes: l10n.vfProWhat,
+                    whyItMatters: l10n.vfProWhy,
+                    howToGet: l10n.vfProHow,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

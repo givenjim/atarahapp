@@ -120,6 +120,7 @@ export class ArticlesService {
     const rows = await this.prisma.savedItem.findMany({
       where: { userId, type },
       orderBy: { createdAt: 'desc' },
+      take: 500,
     });
     const articles = await this.prisma.article.findMany({
       where: { id: { in: rows.map((r) => r.targetId) }, ...livePublished() },

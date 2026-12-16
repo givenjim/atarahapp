@@ -28,10 +28,9 @@ class AdminCaseRowDto {
     this.reviewerName,
     this.expiresAt,
   });
-
-  factory AdminCaseRowDto.fromJson(Map<String, Object?> json) =>
-      _$AdminCaseRowDtoFromJson(json);
-
+  
+  factory AdminCaseRowDto.fromJson(Map<String, Object?> json) => _$AdminCaseRowDtoFromJson(json);
+  
   final String id;
   final VerificationSubjectType subjectType;
   final VerificationStatus status;

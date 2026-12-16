@@ -17,10 +17,9 @@ class MembershipPlanSettingDto {
     required this.reminderDays,
     required this.scholarshipMonths,
   });
-
-  factory MembershipPlanSettingDto.fromJson(Map<String, Object?> json) =>
-      _$MembershipPlanSettingDtoFromJson(json);
-
+  
+  factory MembershipPlanSettingDto.fromJson(Map<String, Object?> json) => _$MembershipPlanSettingDtoFromJson(json);
+  
   final String priceSettingKey;
   final num priceMinor;
   final String currency;

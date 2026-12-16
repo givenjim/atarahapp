@@ -51,6 +51,7 @@ export class VerificationController {
   @RequiresEntitlement('CREATIVE_VERIFICATION')
   @HttpCode(200)
   @ApiEnvelope(CaseViewDto)
+  @perHour(20)
   @Post('creative/start')
   startCreativeVerification(@CurrentAuth() auth: AuthContext) {
     return this.verification.startCreative(auth.userId);
@@ -68,6 +69,7 @@ export class VerificationController {
   @RequiresEntitlement('SKILL_VERIFICATION')
   @HttpCode(200)
   @ApiEnvelope(CaseViewDto)
+  @perHour(40)
   @Post('skills/:skillId/start')
   startSkillVerification(
     @CurrentAuth() auth: AuthContext,

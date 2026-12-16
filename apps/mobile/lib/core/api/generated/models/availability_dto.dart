@@ -17,10 +17,9 @@ class AvailabilityDto {
     required this.exceptions,
     this.nextAvailableAt,
   });
-
-  factory AvailabilityDto.fromJson(Map<String, Object?> json) =>
-      _$AvailabilityDtoFromJson(json);
-
+  
+  factory AvailabilityDto.fromJson(Map<String, Object?> json) => _$AvailabilityDtoFromJson(json);
+  
   final String timeZone;
   final List<WeeklyRangeDto> weekly;
   final List<ExceptionDto> exceptions;

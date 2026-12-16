@@ -1,0 +1,57 @@
+# Atarah custom Semgrep rules (P3-M6). Run with:  semgrep --config .semgrep/atarah.yml --config p/owasp-top-ten --config p/typescript apps packages
+rules:
+  - id: atarah-prisma-raw-unsafe
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      $queryRawUnsafe / $executeRawUnsafe build SQL from strings. Use the tagged-template forms ($queryRaw`...`) so values
+      are bound as parameters (ASVS V5.3.4).
+    pattern-either:
+      - pattern: $DB.$queryRawUnsafe(...)
+      - pattern: $DB.$executeRawUnsafe(...)
+    paths:
+      include: [apps/backend/src]
+  - id: atarah-no-eval
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: eval() and new Function() execute strings as code. Not allowed (ASVS V5.2.4).
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+  - id: atarah-shell-exec-interpolated
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      child_process exec/execSync with a string runs a shell. Use execFile with an argument array so input cannot
+      inject commands (ASVS V5.3.8).
+    pattern-either:
+      - pattern: exec(...)
+      - pattern: execSync(...)
+    paths:
+      include: [apps/backend/src]
+  - id: atarah-math-random-for-secrets
+    languages: [typescript]
+    severity: WARNING
+    message: Math.random() is not cryptographically secure. Use node:crypto (randomBytes / randomInt) for tokens, codes and ids (ASVS V6.3).
+    pattern: Math.random()
+    paths:
+      include: [apps/backend/src]
+      exclude: ['**/*.spec.ts']
+  - id: atarah-console-log-in-backend
+    languages: [typescript]
+    severity: WARNING
+    message: Use the Nest Logger (pino, with redaction) instead of console.*; console output bypasses log redaction (ASVS V7.1).
+    pattern-either:
+      - pattern: console.log(...)
+      - pattern: console.error(...)
+      - pattern: console.warn(...)
+    paths:
+      include: [apps/backend/src]
+      exclude: ['**/*.spec.ts', 'apps/backend/src/main.ts', 'apps/backend/src/worker.ts']
+  - id: atarah-dangerously-set-inner-html
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: dangerouslySetInnerHTML injects unescaped HTML (XSS). Render text, or sanitise on the server first (ASVS V5.3.3).
+    pattern: <$X dangerouslySetInnerHTML={...} />
+    paths:
+      include: [apps/web, apps/admin]

@@ -57,24 +57,24 @@ final class OpportunitiesRepositoryProvider
 String _$opportunitiesRepositoryHash() =>
     r'cc304659de2fa645c8917dd556642f06da967808';
 
-/// The Opportunities tab's one aggregated payload.
+/// The Opportunities tab's one aggregated payload, stale while revalidating (the saved copy shows at once).
 
 @ProviderFor(opportunitiesHome)
 final opportunitiesHomeProvider = OpportunitiesHomeProvider._();
 
-/// The Opportunities tab's one aggregated payload.
+/// The Opportunities tab's one aggregated payload, stale while revalidating (the saved copy shows at once).
 
 final class OpportunitiesHomeProvider
     extends
         $FunctionalProvider<
           AsyncValue<OpportunitiesHomeDto>,
           OpportunitiesHomeDto,
-          FutureOr<OpportunitiesHomeDto>
+          Stream<OpportunitiesHomeDto>
         >
     with
         $FutureModifier<OpportunitiesHomeDto>,
-        $FutureProvider<OpportunitiesHomeDto> {
-  /// The Opportunities tab's one aggregated payload.
+        $StreamProvider<OpportunitiesHomeDto> {
+  /// The Opportunities tab's one aggregated payload, stale while revalidating (the saved copy shows at once).
   OpportunitiesHomeProvider._()
     : super(
         from: null,
@@ -91,17 +91,17 @@ final class OpportunitiesHomeProvider
 
   @$internal
   @override
-  $FutureProviderElement<OpportunitiesHomeDto> $createElement(
+  $StreamProviderElement<OpportunitiesHomeDto> $createElement(
     $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
+  ) => $StreamProviderElement(pointer);
 
   @override
-  FutureOr<OpportunitiesHomeDto> create(Ref ref) {
+  Stream<OpportunitiesHomeDto> create(Ref ref) {
     return opportunitiesHome(ref);
   }
 }
 
-String _$opportunitiesHomeHash() => r'f85dd083422496f5ce0822177fc7267175ec947a';
+String _$opportunitiesHomeHash() => r'5e5a2a0e21e8f2eb0e089fe7c14c9a61e4ec8cb7';
 
 @ProviderFor(OpportunityListNotifier)
 final opportunityListProvider = OpportunityListNotifierFamily._();
@@ -431,7 +431,7 @@ final class OpportunitySavesProvider
   }
 }
 
-String _$opportunitySavesHash() => r'df68ad3951bddfab33add883a86acb976c57b24e';
+String _$opportunitySavesHash() => r'fb207eb6a4d31a3b793f508fd100aba481eb7640';
 
 /// What the member has just saved or un-saved, ahead of the server's answer. A card shows
 /// `overrides[id] ?? card.saved`.

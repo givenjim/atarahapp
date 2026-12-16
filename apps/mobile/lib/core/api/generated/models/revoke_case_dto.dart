@@ -8,11 +8,12 @@ part 'revoke_case_dto.g.dart';
 
 @JsonSerializable()
 class RevokeCaseDto {
-  const RevokeCaseDto({required this.reason});
-
-  factory RevokeCaseDto.fromJson(Map<String, Object?> json) =>
-      _$RevokeCaseDtoFromJson(json);
-
+  const RevokeCaseDto({
+    required this.reason,
+  });
+  
+  factory RevokeCaseDto.fromJson(Map<String, Object?> json) => _$RevokeCaseDtoFromJson(json);
+  
   /// The reason. The applicant will read it.
   final String reason;
 

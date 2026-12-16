@@ -8,11 +8,12 @@ part 'send_enquiry_message_dto.g.dart';
 
 @JsonSerializable()
 class SendEnquiryMessageDto {
-  const SendEnquiryMessageDto({required this.body});
-
-  factory SendEnquiryMessageDto.fromJson(Map<String, Object?> json) =>
-      _$SendEnquiryMessageDtoFromJson(json);
-
+  const SendEnquiryMessageDto({
+    required this.body,
+  });
+  
+  factory SendEnquiryMessageDto.fromJson(Map<String, Object?> json) => _$SendEnquiryMessageDtoFromJson(json);
+  
   final String body;
 
   Map<String, Object?> toJson() => _$SendEnquiryMessageDtoToJson(this);

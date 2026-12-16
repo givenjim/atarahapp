@@ -17,10 +17,9 @@ class CvProjectChoiceDto {
     this.role,
     this.year,
   });
-
-  factory CvProjectChoiceDto.fromJson(Map<String, Object?> json) =>
-      _$CvProjectChoiceDtoFromJson(json);
-
+  
+  factory CvProjectChoiceDto.fromJson(Map<String, Object?> json) => _$CvProjectChoiceDtoFromJson(json);
+  
   final String id;
   final String title;
   final String? role;

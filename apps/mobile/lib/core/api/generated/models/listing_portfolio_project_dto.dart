@@ -14,10 +14,9 @@ class ListingPortfolioProjectDto {
     this.coverUrl,
     this.category,
   });
-
-  factory ListingPortfolioProjectDto.fromJson(Map<String, Object?> json) =>
-      _$ListingPortfolioProjectDtoFromJson(json);
-
+  
+  factory ListingPortfolioProjectDto.fromJson(Map<String, Object?> json) => _$ListingPortfolioProjectDtoFromJson(json);
+  
   final String id;
   final String title;
   final String? coverUrl;

@@ -14,10 +14,9 @@ class FinanceDayDto {
     required this.grossMinor,
     required this.refundedMinor,
   });
-
-  factory FinanceDayDto.fromJson(Map<String, Object?> json) =>
-      _$FinanceDayDtoFromJson(json);
-
+  
+  factory FinanceDayDto.fromJson(Map<String, Object?> json) => _$FinanceDayDtoFromJson(json);
+  
   /// Nairobi calendar day, YYYY-MM-DD.
   final String day;
   final num payments;

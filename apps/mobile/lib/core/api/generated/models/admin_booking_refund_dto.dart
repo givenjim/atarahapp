@@ -15,10 +15,9 @@ class AdminBookingRefundDto {
     required this.reason,
     required this.createdAt,
   });
-
-  factory AdminBookingRefundDto.fromJson(Map<String, Object?> json) =>
-      _$AdminBookingRefundDtoFromJson(json);
-
+  
+  factory AdminBookingRefundDto.fromJson(Map<String, Object?> json) => _$AdminBookingRefundDtoFromJson(json);
+  
   final String id;
   final num amountMinor;
   final String status;

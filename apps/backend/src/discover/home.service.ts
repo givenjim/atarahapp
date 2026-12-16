@@ -3,6 +3,7 @@ import { notBlockedWhere } from '../community-core/blocks';
 import { type Article } from '@prisma/client';
 import { ArticlesService, livePublished } from '../content/articles.service';
 import { CreativeProfileService } from '../creative/creative-profile.service';
+import { CacheService } from '../redis/cache.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { CARD_INCLUDE, CreativesDiscoveryService } from './creatives-discovery.service';
 import { type CreativeCardDto, type HomeDto, type RecommendationDto } from './discover.dto';
@@ -10,6 +11,8 @@ import { type CreativeCardDto, type HomeDto, type RecommendationDto } from './di
 const MAX_RECOMMENDED = 5;
 const MAX_CREATIVES = 8;
 const CANDIDATES = 150;
+/** The personalised sections are rebuilt at most once a minute per member (P3-M5). The unread count is never cached. */
+const HOME_SECTIONS_TTL_SECONDS = 60;
 
 type TagKind = 'discipline' | 'specialisation' | 'interest' | 'skill';
 
@@ -41,6 +44,7 @@ export class HomeService {
     private readonly profiles: CreativeProfileService,
     private readonly creatives: CreativesDiscoveryService,
     private readonly articles: ArticlesService,
+    private readonly cache: CacheService,
   ) {}
 
   async home(userId: string): Promise<HomeDto> {
@@ -62,10 +66,21 @@ export class HomeService {
       this.prisma.notification.count({ where: { userId, readAt: null } }).catch(() => 0),
       safe('article', () => this.featuredArticle(), null),
     ]);
-    const [recommended, creatives] = await Promise.all([
-      safe('recommended', () => this.recommended(facts, article?.id), [] as RecommendationDto[]),
-      safe('creatives', () => this.creativesToMeet(userId, facts), [] as CreativeCardDto[]),
-    ]);
+    // Sections that failed are not cached (a blip must not be remembered as "nothing to show").
+    const sections = await this.cache.getOrSet(
+      `home:sections:${userId}:${article?.id ?? '-'}`,
+      HOME_SECTIONS_TTL_SECONDS,
+      async () => {
+        const failedBefore = unavailable.length;
+        const [recommended, creatives] = await Promise.all([
+          safe('recommended', () => this.recommended(facts, article?.id), [] as RecommendationDto[]),
+          safe('creatives', () => this.creativesToMeet(userId, facts), [] as CreativeCardDto[]),
+        ]);
+        return { recommended, creatives, clean: unavailable.length === failedBefore };
+      },
+      (v) => v.clean,
+    );
+    const { recommended, creatives } = sections;
 
     return {
       firstName: facts.firstName,

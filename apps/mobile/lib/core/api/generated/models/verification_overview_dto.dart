@@ -16,10 +16,9 @@ class VerificationOverviewDto {
     required this.skillEntitled,
     required this.slaWorkingDays,
   });
-
-  factory VerificationOverviewDto.fromJson(Map<String, Object?> json) =>
-      _$VerificationOverviewDtoFromJson(json);
-
+  
+  factory VerificationOverviewDto.fromJson(Map<String, Object?> json) => _$VerificationOverviewDtoFromJson(json);
+  
   final CaseViewDto creative;
 
   /// The member holds the Pro entitlement for Verified Creative.

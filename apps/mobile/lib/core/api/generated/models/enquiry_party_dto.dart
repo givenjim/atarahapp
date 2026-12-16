@@ -14,10 +14,9 @@ class EnquiryPartyDto {
     this.handle,
     this.avatarUrl,
   });
-
-  factory EnquiryPartyDto.fromJson(Map<String, Object?> json) =>
-      _$EnquiryPartyDtoFromJson(json);
-
+  
+  factory EnquiryPartyDto.fromJson(Map<String, Object?> json) => _$EnquiryPartyDtoFromJson(json);
+  
   final String userId;
   final String displayName;
   final String? handle;

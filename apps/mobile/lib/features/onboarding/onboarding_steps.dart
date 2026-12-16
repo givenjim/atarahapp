@@ -2,14 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/api/generated/export.dart';
 import '../../core/design_system/design_system.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/networking/failures.dart';
-import '../../core/routing/routes.dart';
+import '../ai/ai_sheets.dart';
 import 'device_services.dart';
 import 'onboarding_draft.dart';
 import 'onboarding_icons.dart';
@@ -1294,9 +1293,15 @@ class _BasicsStepState extends ConsumerState<BasicsStep> {
                 size: AtButtonSize.sm,
                 fullWidth: false,
                 icon: LucideIcons.sparkles,
-                // The writing assistant is a Phase 3 feature.
-                onPressed: () =>
-                    context.push(Routes.soonPath('p3', name: l10n.obHelpWrite)),
+                onPressed: () => showBioAiSheet(
+                  context,
+                  onboarding: true,
+                  onApplied: (text) {
+                    _bio.text = text;
+                    draft.bio = text;
+                    draft.update(() {});
+                  },
+                ),
               ),
             ),
           ],

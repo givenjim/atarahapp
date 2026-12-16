@@ -20,10 +20,9 @@ class ReconcileReportDto {
     required this.rejected,
     required this.changedAnything,
   });
-
-  factory ReconcileReportDto.fromJson(Map<String, Object?> json) =>
-      _$ReconcileReportDtoFromJson(json);
-
+  
+  factory ReconcileReportDto.fromJson(Map<String, Object?> json) => _$ReconcileReportDtoFromJson(json);
+  
   final ReconcileSummaryDto summary;
   final List<ReconcileLineDto> lines;
 

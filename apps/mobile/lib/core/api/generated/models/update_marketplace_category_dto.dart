@@ -17,10 +17,9 @@ class UpdateMarketplaceCategoryDto {
     this.sortOrder,
     this.isActive,
   });
-
-  factory UpdateMarketplaceCategoryDto.fromJson(Map<String, Object?> json) =>
-      _$UpdateMarketplaceCategoryDtoFromJson(json);
-
+  
+  factory UpdateMarketplaceCategoryDto.fromJson(Map<String, Object?> json) => _$UpdateMarketplaceCategoryDtoFromJson(json);
+  
   final String? name;
   final String? icon;
   final UpdateMarketplaceCategoryDtoTone? tone;

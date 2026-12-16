@@ -73,7 +73,8 @@ void main() {
         ),
       );
       await tapText(t, 'Add a profile photo');
-      expect(find.text('Soon · P1'), findsOneWidget);
+      // Changing the photo after setup has no screen yet: labelled "Soon · Later", never a Phase 0-3 label.
+      expect(find.text('Soon · Later'), findsOneWidget);
     });
 
     testWidgets('a bio or headline step opens the edit sheet', (t) async {
@@ -159,8 +160,9 @@ void main() {
         // Portfolio, skills, experience, achievements and services are real screens now (see portfolio_test).
         // Activity, Saved, Membership and Settings are real screens now (see account_test and settings_test).
         await tapText(t, 'Connections');
-        expect(find.text('Soon · P1'), findsOneWidget, reason: 'Connections');
-        await tapText(t, 'Go back');
+        expect(h.router.state.uri.path, '/connections');
+        h.router.go('/profile');
+        await t.pumpAndSettle();
         expect(find.byType(AtTabBar), findsOneWidget);
         for (final (label, path) in [
           ('Activity', '/activity'),
@@ -181,11 +183,20 @@ void main() {
       expect(find.text('Free plan'), findsOneWidget);
     });
 
-    testWidgets('"Improve my bio" opens the Phase 3 placeholder', (t) async {
-      await openApp(t);
-      await tapText(t, 'Improve my bio');
-      expect(find.text('Soon · P3'), findsOneWidget);
-    });
+    testWidgets(
+      '"Improve my bio" opens the AI sheet; nothing is written until Apply',
+      (t) async {
+        final h = await openApp(t);
+        await tapText(t, 'Improve my bio');
+        expect(find.text('Soon · P3'), findsNothing);
+        expect(find.text('AI preview (test mode)'), findsOneWidget);
+        expect(find.text('Suggestion'), findsOneWidget);
+        expect(h.ai.generated, ['improveBio']);
+        expect(h.ai.applied, isEmpty);
+        await tapText(t, 'Apply');
+        expect(h.ai.applied, hasLength(1));
+      },
+    );
 
     testWidgets('a profile that cannot load offers a retry', (t) async {
       final repo = FakeProfileRepository(meFailure: const NetworkFailure());

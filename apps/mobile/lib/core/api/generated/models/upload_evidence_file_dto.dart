@@ -15,10 +15,9 @@ class UploadEvidenceFileDto {
     required this.mimeType,
     required this.sizeBytes,
   });
-
-  factory UploadEvidenceFileDto.fromJson(Map<String, Object?> json) =>
-      _$UploadEvidenceFileDtoFromJson(json);
-
+  
+  factory UploadEvidenceFileDto.fromJson(Map<String, Object?> json) => _$UploadEvidenceFileDtoFromJson(json);
+  
   final UploadEvidenceFileDtoKind kind;
   final String mimeType;
   final num sizeBytes;

@@ -19,10 +19,9 @@ class MembershipHistoryItemDto {
     this.paymentId,
     this.reason,
   });
-
-  factory MembershipHistoryItemDto.fromJson(Map<String, Object?> json) =>
-      _$MembershipHistoryItemDtoFromJson(json);
-
+  
+  factory MembershipHistoryItemDto.fromJson(Map<String, Object?> json) => _$MembershipHistoryItemDtoFromJson(json);
+  
   final String id;
   final String type;
   final String? fromStatus;

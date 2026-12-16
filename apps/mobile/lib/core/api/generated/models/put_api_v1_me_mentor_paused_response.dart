@@ -10,11 +10,13 @@ part 'put_api_v1_me_mentor_paused_response.g.dart';
 
 @JsonSerializable()
 class PutApiV1MeMentorPausedResponse {
-  const PutApiV1MeMentorPausedResponse({required this.data, this.meta});
-
-  factory PutApiV1MeMentorPausedResponse.fromJson(Map<String, Object?> json) =>
-      _$PutApiV1MeMentorPausedResponseFromJson(json);
-
+  const PutApiV1MeMentorPausedResponse({
+    required this.data,
+    this.meta,
+  });
+  
+  factory PutApiV1MeMentorPausedResponse.fromJson(Map<String, Object?> json) => _$PutApiV1MeMentorPausedResponseFromJson(json);
+  
   final MyMentorDto data;
   final dynamic meta;
 

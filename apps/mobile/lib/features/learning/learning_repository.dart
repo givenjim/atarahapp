@@ -1,5 +1,6 @@
 import '../../core/api/generated/export.dart';
 import '../../core/networking/failures.dart';
+import '../../core/storage/offline_cache.dart';
 
 /// The tabs of the member's own learning (the API calls the same values `tab`; its generated enum is named
 /// `Tab2`, so screens use this).
@@ -77,9 +78,12 @@ int _total(dynamic meta, int fallback) {
 /// Skill Labs: the hub, categories, courses and lessons, progress and saving, with errors mapped to typed
 /// failures. Widgets go through providers; tests replace this with an in-memory fake.
 class LearningRepository {
-  LearningRepository({required this._api});
+  LearningRepository({required this._api, this._cache});
 
   final AtarahApiClient _api;
+
+  /// Where the member's in-progress list is kept for reading offline (null in tests that do not need it).
+  final OfflineCache? _cache;
 
   Future<T> _guard<T>(Future<T> Function() call) async {
     try {
@@ -167,18 +171,46 @@ class LearningRepository {
     MyLearningTab tab, {
     int page = 1,
     int limit = 50,
-  }) => _guard(() async {
-    final res = await _api.learning.mine(
-      tab: switch (tab) {
-        MyLearningTab.active => Tab2.active,
-        MyLearningTab.completed => Tab2.completed,
-        MyLearningTab.saved => Tab2.saved,
-      },
-      page: page,
-      limit: limit,
-    );
-    return MyLearningPage(res.data, _total(res.meta, res.data.length));
-  });
+  }) =>
+      _guard(() async {
+        final res = await _api.learning.mine(
+          tab: switch (tab) {
+            MyLearningTab.active => Tab2.active,
+            MyLearningTab.completed => Tab2.completed,
+            MyLearningTab.saved => Tab2.saved,
+          },
+          page: page,
+          limit: limit,
+        );
+        final result = MyLearningPage(
+          res.data,
+          _total(res.meta, res.data.length),
+        );
+        // What the member is in the middle of is kept for reading offline.
+        if (tab == MyLearningTab.active && page == 1) {
+          await _cache?.write(OfflineNames.learningMine, {
+            'total': result.total,
+            'items': [for (final i in result.items) i.toJson()],
+          });
+        }
+        return result;
+      }).catchError((Object e) async {
+        // Offline: the in-progress list the member last saw, read-only.
+        if (e is NetworkFailure && tab == MyLearningTab.active && page == 1) {
+          final saved = await _cache?.read(OfflineNames.learningMine);
+          if (saved is Map && saved['items'] is List) {
+            final items = [
+              for (final j in saved['items'] as List)
+                MyLearningItemDto.fromJson((j as Map).cast<String, Object?>()),
+            ];
+            return MyLearningPage(
+              items,
+              (saved['total'] as num?)?.toInt() ?? items.length,
+            );
+          }
+        }
+        throw e;
+      });
 
   Future<LearningStatsDto> stats() =>
       _guard(() async => (await _api.learning.stats()).data);

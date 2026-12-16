@@ -1,0 +1,7 @@
+# OSV-Scanner configuration (P3-M6). An exception needs an owner-approved reason and an end date, and is mirrored in
+# docs/SECURITY.md under "Approved exceptions". None exist at the time of writing.
+#
+# [[IgnoredVulns]]
+# id = "GHSA-xxxx-xxxx-xxxx"
+# ignoreUntil = 2027-03-31
+# reason = "Not reachable: <why>. Approved by <owner> on <date>."

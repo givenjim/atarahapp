@@ -20,10 +20,9 @@ class PayoutRowDto {
     required this.netMinor,
     this.mentorEmail,
   });
-
-  factory PayoutRowDto.fromJson(Map<String, Object?> json) =>
-      _$PayoutRowDtoFromJson(json);
-
+  
+  factory PayoutRowDto.fromJson(Map<String, Object?> json) => _$PayoutRowDtoFromJson(json);
+  
   final String mentorUserId;
   final String mentorName;
   final String? mentorEmail;

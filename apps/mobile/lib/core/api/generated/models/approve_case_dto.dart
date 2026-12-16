@@ -8,11 +8,13 @@ part 'approve_case_dto.g.dart';
 
 @JsonSerializable()
 class ApproveCaseDto {
-  const ApproveCaseDto({this.notes, this.expiresAt});
-
-  factory ApproveCaseDto.fromJson(Map<String, Object?> json) =>
-      _$ApproveCaseDtoFromJson(json);
-
+  const ApproveCaseDto({
+    this.notes,
+    this.expiresAt,
+  });
+  
+  factory ApproveCaseDto.fromJson(Map<String, Object?> json) => _$ApproveCaseDtoFromJson(json);
+  
   /// Reviewer-only notes.
   final String? notes;
 

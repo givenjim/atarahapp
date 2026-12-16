@@ -15,10 +15,9 @@ class BookingMentorDto {
     required this.headline,
     this.avatarUrl,
   });
-
-  factory BookingMentorDto.fromJson(Map<String, Object?> json) =>
-      _$BookingMentorDtoFromJson(json);
-
+  
+  factory BookingMentorDto.fromJson(Map<String, Object?> json) => _$BookingMentorDtoFromJson(json);
+  
   final String id;
   final String userId;
   final String name;

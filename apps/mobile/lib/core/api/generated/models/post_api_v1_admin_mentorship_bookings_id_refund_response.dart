@@ -14,14 +14,11 @@ class PostApiV1AdminMentorshipBookingsIdRefundResponse {
     required this.data,
     this.meta,
   });
-
-  factory PostApiV1AdminMentorshipBookingsIdRefundResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$PostApiV1AdminMentorshipBookingsIdRefundResponseFromJson(json);
-
+  
+  factory PostApiV1AdminMentorshipBookingsIdRefundResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminMentorshipBookingsIdRefundResponseFromJson(json);
+  
   final AdminBookingDetailDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$PostApiV1AdminMentorshipBookingsIdRefundResponseToJson(this);
+  Map<String, Object?> toJson() => _$PostApiV1AdminMentorshipBookingsIdRefundResponseToJson(this);
 }

@@ -20,10 +20,9 @@ class FinanceSummaryDto {
     required this.pendingRefunds,
     required this.integrity,
   });
-
-  factory FinanceSummaryDto.fromJson(Map<String, Object?> json) =>
-      _$FinanceSummaryDtoFromJson(json);
-
+  
+  factory FinanceSummaryDto.fromJson(Map<String, Object?> json) => _$FinanceSummaryDtoFromJson(json);
+  
   final String from;
   final String to;
   final List<FinancePurposeTotalsDto> byPurpose;

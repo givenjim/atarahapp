@@ -10,15 +10,15 @@ part 'get_api_v1_admin_scholarships_response.g.dart';
 
 @JsonSerializable()
 class GetApiV1AdminScholarshipsResponse {
-  const GetApiV1AdminScholarshipsResponse({required this.data, this.meta});
-
-  factory GetApiV1AdminScholarshipsResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$GetApiV1AdminScholarshipsResponseFromJson(json);
-
+  const GetApiV1AdminScholarshipsResponse({
+    required this.data,
+    this.meta,
+  });
+  
+  factory GetApiV1AdminScholarshipsResponse.fromJson(Map<String, Object?> json) => _$GetApiV1AdminScholarshipsResponseFromJson(json);
+  
   final List<AdminScholarshipDto> data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$GetApiV1AdminScholarshipsResponseToJson(this);
+  Map<String, Object?> toJson() => _$GetApiV1AdminScholarshipsResponseToJson(this);
 }

@@ -388,7 +388,7 @@ class _MoreToExplore extends StatelessWidget {
         LucideIcons.chartNoAxesColumn,
         l10n.dcCreativeEconomy,
         l10n.dcCreativeEconomyBody,
-        () => context.push(Routes.soonPath('p3', name: l10n.dcCreativeEconomy)),
+        () => context.push(Routes.economy),
       ),
     ];
     return Column(

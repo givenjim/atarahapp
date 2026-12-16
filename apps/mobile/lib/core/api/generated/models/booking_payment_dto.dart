@@ -20,10 +20,9 @@ class BookingPaymentDto {
     this.sessionName,
     this.mentorName,
   });
-
-  factory BookingPaymentDto.fromJson(Map<String, Object?> json) =>
-      _$BookingPaymentDtoFromJson(json);
-
+  
+  factory BookingPaymentDto.fromJson(Map<String, Object?> json) => _$BookingPaymentDtoFromJson(json);
+  
   final String paymentId;
   final String? bookingId;
   final num amountMinor;

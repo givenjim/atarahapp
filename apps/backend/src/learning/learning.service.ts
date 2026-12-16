@@ -57,6 +57,9 @@ const domainOf = (url: string | null): string | null => {
   }
 };
 
+/** Upper bound on the rows read for one member's own learning list (a member rarely has more than a few dozen). */
+const MINE_ROW_CAP = 500;
+
 @Injectable()
 export class LearningService {
   constructor(
@@ -557,6 +560,7 @@ export class LearningService {
       const saved = await this.prisma.savedItem.findMany({
         where: { userId, type: 'LEARNING' },
         orderBy: { createdAt: 'desc' },
+        take: MINE_ROW_CAP,
       });
       entries = saved.map((s) => ({ id: s.targetId, at: s.createdAt }));
     } else {
@@ -564,13 +568,19 @@ export class LearningService {
       const [enrolments, items, activity] = await Promise.all([
         this.prisma.enrolment.findMany({
           where: { userId, completedAt: completed ? { not: null } : null },
+          orderBy: { enrolledAt: 'desc' },
+          take: MINE_ROW_CAP,
         }),
         this.prisma.contentProgress.findMany({
           where: { userId, status: completed ? 'COMPLETED' : 'IN_PROGRESS' },
+          orderBy: { updatedAt: 'desc' },
+          take: MINE_ROW_CAP,
         }),
         this.prisma.lessonProgress.findMany({
           where: { userId },
           select: { updatedAt: true, lesson: { select: { courseId: true } } },
+          orderBy: { updatedAt: 'desc' },
+          take: MINE_ROW_CAP * 10,
         }),
       ]);
       const lastLesson = new Map<string, Date>();

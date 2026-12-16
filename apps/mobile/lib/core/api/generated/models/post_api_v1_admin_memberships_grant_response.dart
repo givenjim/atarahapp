@@ -10,15 +10,15 @@ part 'post_api_v1_admin_memberships_grant_response.g.dart';
 
 @JsonSerializable()
 class PostApiV1AdminMembershipsGrantResponse {
-  const PostApiV1AdminMembershipsGrantResponse({required this.data, this.meta});
-
-  factory PostApiV1AdminMembershipsGrantResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$PostApiV1AdminMembershipsGrantResponseFromJson(json);
-
+  const PostApiV1AdminMembershipsGrantResponse({
+    required this.data,
+    this.meta,
+  });
+  
+  factory PostApiV1AdminMembershipsGrantResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminMembershipsGrantResponseFromJson(json);
+  
   final AdminMembershipDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$PostApiV1AdminMembershipsGrantResponseToJson(this);
+  Map<String, Object?> toJson() => _$PostApiV1AdminMembershipsGrantResponseToJson(this);
 }

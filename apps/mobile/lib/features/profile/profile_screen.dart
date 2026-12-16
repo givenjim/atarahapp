@@ -9,6 +9,7 @@ import '../../core/design_system/design_system.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/networking/failures.dart';
 import '../../core/routing/routes.dart';
+import '../ai/ai_sheets.dart';
 import '../onboarding/onboarding_providers.dart';
 import 'edit_profile_sheet.dart';
 import 'profile_labels.dart';
@@ -36,8 +37,17 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     }
   }
 
-  void _soon(String phase, String name) =>
-      context.push(Routes.soonPath(phase, name: name));
+  /// Changing the photo, discipline, specialisation or location after setup has no screen yet: an honest
+  /// "Soon · Later" (DEC-265), never a Phase 0-3 label.
+  void _later(String name) =>
+      context.push(Routes.soonPath('later', name: name));
+
+  /// "Improve my bio": the AI sheet. Apply has already written the bio on the server, so reload the profile.
+  Future<void> _improveBio() => showBioAiSheet(
+    context,
+    onboarding: false,
+    onApplied: (_) => ref.read(myProfileProvider.notifier).refresh(),
+  );
 
   Future<void> _edit(OwnProfileDto profile) async {
     final saved = await showEditProfileSheet(context, profile);
@@ -63,7 +73,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       case 'experience':
         return () => context.push(Routes.experience);
       default:
-        return () => _soon('p1', item.label);
+        return () => _later(item.label);
     }
   }
 
@@ -120,7 +130,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       onNext: p.completion.next.isEmpty
                           ? null
                           : _nextAction(p, p.completion.next.first),
-                      onSoon: _soon,
+                      onImproveBio: _improveBio,
                     ),
             ),
             if (tools.isNotEmpty) ...[
@@ -143,7 +153,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             ? () => context.push(Routes.mentorApply)
                             : name == l10n.pfSellerTools
                             ? () => context.push(Routes.myListings)
-                            : () => _soon('p2', name),
+                            : () => context.push(Routes.mentorship),
                       ),
                   ],
                 ),
@@ -206,8 +216,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       profile.value?.counts.connections,
                       waiting: profile.value?.counts.pendingRequests,
                     ),
-                    // Lists and suggestions arrive with the community milestone.
-                    onTap: () => _soon('p1', l10n.pfConnections),
+                    onTap: () => context.push(Routes.connections),
                   ),
                 ],
               ),
@@ -393,14 +402,14 @@ class _Loaded extends StatelessWidget {
     required this.avatarBuilder,
     required this.onEdit,
     required this.onNext,
-    required this.onSoon,
+    required this.onImproveBio,
   });
 
   final OwnProfileDto profile;
   final AvatarImageBuilder avatarBuilder;
   final VoidCallback onEdit;
   final VoidCallback? onNext;
-  final void Function(String phase, String name) onSoon;
+  final VoidCallback onImproveBio;
 
   @override
   Widget build(BuildContext context) {
@@ -519,8 +528,7 @@ class _Loaded extends StatelessWidget {
                   size: AtButtonSize.sm,
                   fullWidth: false,
                   icon: LucideIcons.sparkles,
-                  // The writing assistant is a Phase 3 feature.
-                  onPressed: () => onSoon('p3', l10n.pfImproveBio),
+                  onPressed: onImproveBio,
                 ),
               ),
             ],

@@ -8,6 +8,7 @@ import { cursorPage, decodeCursor } from '../common/pagination';
 import { DomainEventBus } from '../community-core/domain-events';
 import { ParticipationService } from '../community-core/participation.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { AbuseService } from '../security/abuse.service';
 import { type CreatePostDto, type PostViewDto, type SavedPostsQueryDto } from './community.dto';
 import { LINK_PREVIEW_JOB } from './jobs/job-names';
 import { PostViewsService } from './post-views.service';
@@ -36,6 +37,7 @@ export class PostsService {
     private readonly participation: ParticipationService,
     private readonly access: AccessService,
     private readonly events: DomainEventBus,
+    private readonly abuse: AbuseService,
     @InjectQueue('maintenance') private readonly queue: Queue,
   ) {}
 
@@ -86,6 +88,7 @@ export class PostsService {
     }
 
     await this.assertMedia(userId, mediaIds);
+    if (!isAnnouncement && body) await this.abuse.assertContentAllowed(userId, body, 'post');
 
     const post = await this.prisma.$transaction(async (tx) => {
       const created = await tx.post.create({

@@ -8,6 +8,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/api/generated/export.dart';
+import '../../core/connectivity/connectivity_provider.dart';
 import '../../core/design_system/design_system.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/routing/routes.dart';
@@ -129,11 +130,16 @@ class _BookScreenState extends ConsumerState<BookScreen> {
       fallbackRoute: Routes.mentorPath(widget.mentorId),
       bottom: MentorshipBottomBar(
         child: AtButton(
-          label: _selected == null
+          // Booking holds a slot on the server, so it needs a connection.
+          label: ref.watch(isOfflineProvider)
+              ? l10n.stOfflineNeedsConnection
+              : _selected == null
               ? BookingStrings.pickTime
               : BookingStrings.review,
           loading: _busy,
-          onPressed: _selected == null ? null : _review,
+          onPressed: _selected == null || ref.watch(isOfflineProvider)
+              ? null
+              : _review,
         ),
       ),
       body: ListView(
@@ -405,8 +411,12 @@ class _BookingSummaryScreenState extends ConsumerState<BookingSummaryScreen> {
               ),
               MentorshipBottomBar(
                 child: AtButton(
-                  label: BookingStrings.continueToPayment,
-                  onPressed: _busy ? null : () => _pay(b),
+                  label: ref.watch(isOfflineProvider)
+                      ? AppLocalizations.of(context).stOfflineNeedsConnection
+                      : BookingStrings.continueToPayment,
+                  onPressed: _busy || ref.watch(isOfflineProvider)
+                      ? null
+                      : () => _pay(b),
                 ),
               ),
             ],

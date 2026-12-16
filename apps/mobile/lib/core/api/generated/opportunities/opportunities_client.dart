@@ -14,7 +14,7 @@ import '../models/opportunity_trust.dart';
 import '../models/opportunity_type.dart';
 import '../models/post_api_v1_opportunities_id_track_response.dart';
 import '../models/put_api_v1_opportunities_id_save_response.dart';
-import '../models/sort2.dart';
+import '../models/sort.dart';
 import '../models/tab.dart';
 import '../models/track_opportunity_dto.dart';
 
@@ -22,8 +22,7 @@ part 'opportunities_client.g.dart';
 
 @RestApi()
 abstract class OpportunitiesClient {
-  factory OpportunitiesClient(Dio dio, {String? baseUrl}) =
-      _OpportunitiesClient;
+  factory OpportunitiesClient(Dio dio, {String? baseUrl}) = _OpportunitiesClient;
 
   @GET('/api/v1/opportunities/home')
   Future<GetApiV1OpportunitiesHomeResponse> home();
@@ -44,7 +43,7 @@ abstract class OpportunitiesClient {
     @Query('trust') OpportunityTrust? trust,
     @Query('page') num? page = 1,
     @Query('limit') num? limit = 20,
-    @Query('sort') Sort2? sort = Sort2.deadline,
+    @Query('sort') Sort? sort = Sort.deadline,
   });
 
   /// [refresh] - Skip the 5 minute cache of the profile check (after editing a profile).
@@ -60,7 +59,9 @@ abstract class OpportunitiesClient {
   });
 
   @DELETE('/api/v1/opportunities/{id}/save')
-  Future<void> unsave({@Path('id') required String id});
+  Future<void> unsave({
+    @Path('id') required String id,
+  });
 
   @POST('/api/v1/opportunities/{id}/track')
   Future<PostApiV1OpportunitiesIdTrackResponse> track({

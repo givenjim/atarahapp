@@ -163,7 +163,12 @@ export class PortfolioService {
     if (dto.title !== undefined) data.title = (cleanText(dto.title) ?? '').slice(0, 120);
     if (dto.role !== undefined) data.role = cleanText(dto.role) ?? null;
     if (dto.client !== undefined) data.client = cleanText(dto.client) ?? null;
-    if (dto.description !== undefined) data.description = dto.description.trim() || null;
+    if (dto.description !== undefined) {
+      data.description = dto.description.trim() || null;
+      // A manual change to the text clears the AI-assisted mark (P3-M2); re-saving the same text keeps it.
+      if ((data.description ?? null) !== (row.description ?? null))
+        data.descriptionAiAssisted = false;
+    }
     if (dto.outcome !== undefined) data.outcome = dto.outcome.trim() || null;
     if (dto.projectDate !== undefined) data.projectDate = parseDate(dto.projectDate, 'projectDate');
     if (dto.category !== undefined) data.category = dto.category;

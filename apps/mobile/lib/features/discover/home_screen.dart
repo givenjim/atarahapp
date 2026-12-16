@@ -218,21 +218,19 @@ class _HomeBody extends StatelessWidget {
           child: Row(
             children: [
               Expanded(
-                child: _SoonTile(
+                child: _ServiceTile(
                   icon: LucideIcons.store,
                   title: l10n.dcMarketplace,
                   body: l10n.dcMarketplaceBody,
-                  phase: 'p2',
                   route: Routes.marketplace,
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: _SoonTile(
+                child: _ServiceTile(
                   icon: LucideIcons.handshake,
                   title: l10n.dcMentorship,
                   body: l10n.dcMentorshipBody,
-                  phase: 'p2',
                   route: Routes.mentorship,
                 ),
               ),
@@ -485,26 +483,22 @@ class _RecommendationTile extends ConsumerWidget {
   }
 }
 
-class _SoonTile extends StatelessWidget {
-  const _SoonTile({
+class _ServiceTile extends StatelessWidget {
+  const _ServiceTile({
     required this.icon,
     required this.title,
     required this.body,
-    required this.phase,
-    this.route,
+    required this.route,
   });
 
   final IconData icon;
   final String title;
   final String body;
-  final String phase;
-
-  /// A real screen to open instead of the "Soon" placeholder.
-  final String? route;
+  final String route;
 
   @override
   Widget build(BuildContext context) => AtCard(
-    onTap: () => context.push(route ?? Routes.soonPath(phase, name: title)),
+    onTap: () => context.push(route),
     padding: const EdgeInsets.all(14),
     semanticLabel: title,
     child: Column(

@@ -37,10 +37,9 @@ class CaseViewDto {
     this.expiresAt,
     this.slaDueAt,
   });
-
-  factory CaseViewDto.fromJson(Map<String, Object?> json) =>
-      _$CaseViewDtoFromJson(json);
-
+  
+  factory CaseViewDto.fromJson(Map<String, Object?> json) => _$CaseViewDtoFromJson(json);
+  
   /// Null until a draft is started.
   final String? id;
   final VerificationSubjectType subjectType;

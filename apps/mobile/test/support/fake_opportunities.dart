@@ -169,6 +169,9 @@ TrackingStateDto trackingOf(
 /// In-memory stand-in for [OpportunitiesRepository]. The member's saves and steps live in [trackings]; every
 /// call is recorded in [calls] so tests can assert what was (and was not) sent.
 class FakeOpportunitiesRepository implements OpportunitiesRepository {
+  @override
+  Future<OpportunitiesHomeDto?> cachedHome() async => null;
+
   FakeOpportunitiesRepository({
     List<OpportunityDto> opportunities = const [],
     Map<String, TrackingStateDto> trackings = const {},

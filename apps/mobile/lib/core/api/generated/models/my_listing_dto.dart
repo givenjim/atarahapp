@@ -55,10 +55,9 @@ class MyListingDto {
     this.profileServiceId,
     this.priceMax,
   });
-
-  factory MyListingDto.fromJson(Map<String, Object?> json) =>
-      _$MyListingDtoFromJson(json);
-
+  
+  factory MyListingDto.fromJson(Map<String, Object?> json) => _$MyListingDtoFromJson(json);
+  
   final String id;
   final ListingType type;
   final String title;

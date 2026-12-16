@@ -10,15 +10,15 @@ part 'get_api_v1_admin_finance_payouts_response.g.dart';
 
 @JsonSerializable()
 class GetApiV1AdminFinancePayoutsResponse {
-  const GetApiV1AdminFinancePayoutsResponse({required this.data, this.meta});
-
-  factory GetApiV1AdminFinancePayoutsResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$GetApiV1AdminFinancePayoutsResponseFromJson(json);
-
+  const GetApiV1AdminFinancePayoutsResponse({
+    required this.data,
+    this.meta,
+  });
+  
+  factory GetApiV1AdminFinancePayoutsResponse.fromJson(Map<String, Object?> json) => _$GetApiV1AdminFinancePayoutsResponseFromJson(json);
+  
   final PayoutReportDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$GetApiV1AdminFinancePayoutsResponseToJson(this);
+  Map<String, Object?> toJson() => _$GetApiV1AdminFinancePayoutsResponseToJson(this);
 }

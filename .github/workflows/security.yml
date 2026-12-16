@@ -1,0 +1,101 @@
+name: Security scans
+
+# Pipeline definition only (P3-M6): the owner pushes it. It has NOT been executed on GitHub, so treat the first run as the
+# real test of the YAML and of the tool versions. Locally run results are recorded in docs/SECURITY.md ("Scanner runs").
+# Gate rule (Master Prompt P3-M6): no high or critical finding open without an owner-approved exception recorded in
+# docs/SECURITY.md under "Approved exceptions". Exceptions go in .osv-scanner.toml / .trivyignore with the reason and an end date.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 3 * * 1' # Mondays 03:00 UTC: new advisories appear without a code change
+  workflow_dispatch:
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  dependencies:
+    name: Dependency audit (pnpm audit, OSV-Scanner)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: pnpm audit (fails on high or critical, production and development dependencies)
+        run: pnpm audit --audit-level high
+      - name: 'OSV-Scanner (lockfiles: pnpm-lock.yaml and pubspec.lock)'
+        run: |
+          curl -sSfL -o osv-scanner https://github.com/google/osv-scanner/releases/download/v2.0.2/osv-scanner_linux_amd64
+          chmod +x osv-scanner
+          ./osv-scanner scan source --config .osv-scanner.toml -r .
+
+  dart:
+    name: Dart and Flutter dependencies
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.0
+          cache: true
+      - run: flutter pub get
+      - name: Outdated and discontinued packages (informational; advisories for pubspec.lock come from the OSV job)
+        run: dart pub outdated --transitive
+
+  semgrep:
+    name: SAST (Semgrep)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install semgrep==1.100.0
+      - name: Semgrep (OWASP Top Ten, TypeScript, Atarah rules; errors fail the build)
+        run: |
+          semgrep scan --error --severity ERROR --metrics off \
+            --config .semgrep/atarah.yml --config p/owasp-top-ten --config p/typescript --config p/nodejs \
+            --exclude node_modules --exclude dist --exclude .next --exclude '*.spec.ts' --exclude '*.int-spec.ts' \
+            apps packages
+
+  secrets:
+    name: Secret scan (gitleaks, full history)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks over the git history and the working tree
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar -xz gitleaks
+          ./gitleaks git . --config .gitleaks.toml --no-banner --redact
+          ./gitleaks dir . --config .gitleaks.toml --no-banner --redact
+
+  container:
+    name: Container and configuration scan (Trivy)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Trivy
+        run: curl -sSfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin v0.58.0
+      - name: Filesystem scan (vulnerabilities in lockfiles, misconfiguration in Dockerfile and render.yaml)
+        run: trivy fs --scanners vuln,misconfig --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed .
+      - name: Build the backend image
+        run: docker build -f Dockerfile.backend -t atarah-backend:scan .
+      - name: Image scan (OS packages and Node dependencies in the image)
+        run: trivy image --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed atarah-backend:scan

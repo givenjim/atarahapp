@@ -13,10 +13,9 @@ class ScholarshipEvidenceUrlDto {
     required this.expiresAt,
     required this.mimeType,
   });
-
-  factory ScholarshipEvidenceUrlDto.fromJson(Map<String, Object?> json) =>
-      _$ScholarshipEvidenceUrlDtoFromJson(json);
-
+  
+  factory ScholarshipEvidenceUrlDto.fromJson(Map<String, Object?> json) => _$ScholarshipEvidenceUrlDtoFromJson(json);
+  
   final String url;
   final DateTime expiresAt;
   final String mimeType;

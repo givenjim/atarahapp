@@ -9,20 +9,23 @@
     "start": "next start --port 3100",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@atarah/api-contracts": "workspace:*",
     "@atarah/design-tokens": "workspace:*",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.118.0",
-    "next": "^16.4.2",
+    "next": "^16.4.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@atarah/shared-config": "workspace:*",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9",
+    "@playwright/test": "^1.64.1",
     "@testing-library/jest-dom": "^6.9.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^22",

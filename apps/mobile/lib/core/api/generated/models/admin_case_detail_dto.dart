@@ -46,10 +46,9 @@ class AdminCaseDetailDto {
     this.applicantMemberSince,
     this.applicantHeadline,
   });
-
-  factory AdminCaseDetailDto.fromJson(Map<String, Object?> json) =>
-      _$AdminCaseDetailDtoFromJson(json);
-
+  
+  factory AdminCaseDetailDto.fromJson(Map<String, Object?> json) => _$AdminCaseDetailDtoFromJson(json);
+  
   final String id;
   final VerificationSubjectType subjectType;
   final VerificationStatus status;

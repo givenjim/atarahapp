@@ -15,10 +15,9 @@ class AdminSummaryDto {
     required this.byType,
     required this.expiringSoon,
   });
-
-  factory AdminSummaryDto.fromJson(Map<String, Object?> json) =>
-      _$AdminSummaryDtoFromJson(json);
-
+  
+  factory AdminSummaryDto.fromJson(Map<String, Object?> json) => _$AdminSummaryDtoFromJson(json);
+  
   final num slaWorkingDays;
   final List<AdminCaseCountDto> byType;
 

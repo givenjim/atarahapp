@@ -303,16 +303,23 @@ class AtErrorState extends StatelessWidget {
 
 /// Global offline banner: "You're offline. Saved content is still available."
 class AtOfflineBanner extends StatelessWidget {
-  const AtOfflineBanner({super.key});
+  const AtOfflineBanner({super.key, this.onTap, this.actionLabel});
+
+  /// Opens the offline screen (what is saved, what needs a connection). The banner is plain text without it.
+  final VoidCallback? onTap;
+  final String? actionLabel;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Semantics(
+    final banner = Semantics(
       liveRegion: true,
       container: true,
-      label: l10n.offlineBanner,
+      label: onTap == null
+          ? l10n.offlineBanner
+          : '${l10n.offlineBanner} ${actionLabel ?? ''}',
       excludeSemantics: true,
+      button: onTap != null,
       child: Container(
         margin: const EdgeInsets.fromLTRB(12, 0, 12, 6),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
@@ -330,7 +337,30 @@ class AtOfflineBanner extends StatelessWidget {
                 style: AtTextStyles.metaSm.copyWith(color: context.at.white),
               ),
             ),
+            if (onTap != null && actionLabel != null) ...[
+              const SizedBox(width: 8),
+              Text(
+                actionLabel!,
+                style: AtTextStyles.metaSm.copyWith(
+                  color: const Color(0xFFB8AFFF),
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
           ],
+        ),
+      ),
+    );
+    if (onTap == null) return banner;
+    // The banner sits above the Navigator in the app builder, so it brings its own Material for the ink.
+    return Material(
+      type: MaterialType.transparency,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: AtRadii.tileLg,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: banner,
         ),
       ),
     );

@@ -7534,6 +7534,246 @@ abstract class AppLocalizations {
   /// **'Connect to the internet to continue.'**
   String get lnNeedsConnection;
 
+  /// No description provided for @lnQueuedComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device. We\'ll mark this lesson complete when you\'re back online.'**
+  String get lnQueuedComplete;
+
+  /// No description provided for @osTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get osTitle;
+
+  /// No description provided for @offlineBackOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re back online. Saved changes are being sent.'**
+  String get offlineBackOnline;
+
+  /// No description provided for @osBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Some information may be out of date.'**
+  String get osBanner;
+
+  /// No description provided for @osBannerAction.
+  ///
+  /// In en, this message translates to:
+  /// **'See what\'s saved'**
+  String get osBannerAction;
+
+  /// No description provided for @osRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get osRetry;
+
+  /// No description provided for @osSavedHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved for offline'**
+  String get osSavedHeading;
+
+  /// No description provided for @osLastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated {when}'**
+  String osLastUpdated(String when);
+
+  /// No description provided for @osNothingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is saved on this device yet. Open Home, your Passport or Skill Labs while you are online and they will be here next time.'**
+  String get osNothingSaved;
+
+  /// No description provided for @osAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get osAvailable;
+
+  /// No description provided for @osOfflineTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get osOfflineTag;
+
+  /// No description provided for @osPassport.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Passport'**
+  String get osPassport;
+
+  /// No description provided for @osPassportSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile, skills and progress'**
+  String get osPassportSub;
+
+  /// No description provided for @osHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get osHome;
+
+  /// No description provided for @osHomeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommendations and people to meet'**
+  String get osHomeSub;
+
+  /// No description provided for @osExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get osExplore;
+
+  /// No description provided for @osExploreSub.
+  ///
+  /// In en, this message translates to:
+  /// **'People to meet'**
+  String get osExploreSub;
+
+  /// No description provided for @osOpportunities.
+  ///
+  /// In en, this message translates to:
+  /// **'Opportunities'**
+  String get osOpportunities;
+
+  /// No description provided for @osOpportunitiesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The latest list you opened'**
+  String get osOpportunitiesSub;
+
+  /// No description provided for @osSavedOpportunities.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved opportunities'**
+  String get osSavedOpportunities;
+
+  /// No description provided for @osSavedOpportunitiesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 saved} other{{count} saved}}'**
+  String osSavedOpportunitiesSub(int count);
+
+  /// No description provided for @osLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill Labs in progress'**
+  String get osLearning;
+
+  /// No description provided for @osLearningSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 course or lesson} other{{count} courses and lessons}}'**
+  String osLearningSub(int count);
+
+  /// No description provided for @osNeedApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to an opportunity'**
+  String get osNeedApply;
+
+  /// No description provided for @osNeedBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a mentor session'**
+  String get osNeedBook;
+
+  /// No description provided for @osNeedPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Post to the community'**
+  String get osNeedPost;
+
+  /// No description provided for @osNeedPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments and Pro membership'**
+  String get osNeedPay;
+
+  /// No description provided for @osPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change is waiting to be sent} other{{count} changes are waiting to be sent}}'**
+  String osPending(int count);
+
+  /// No description provided for @osPendingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves and completed lessons you made offline are sent as soon as you are back online.'**
+  String get osPendingHint;
+
+  /// No description provided for @osConflictTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some offline changes could not be applied'**
+  String get osConflictTitle;
+
+  /// No description provided for @osConflictItem.
+  ///
+  /// In en, this message translates to:
+  /// **'{what}: {message}'**
+  String osConflictItem(String what, String message);
+
+  /// No description provided for @osConflictOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get osConflictOk;
+
+  /// No description provided for @osWhatSaveOpp.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving an opportunity'**
+  String get osWhatSaveOpp;
+
+  /// No description provided for @osWhatUnsaveOpp.
+  ///
+  /// In en, this message translates to:
+  /// **'Removing a saved opportunity'**
+  String get osWhatUnsaveOpp;
+
+  /// No description provided for @osWhatSaveLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving a Skill Lab'**
+  String get osWhatSaveLearning;
+
+  /// No description provided for @osWhatUnsaveLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Removing a saved Skill Lab'**
+  String get osWhatUnsaveLearning;
+
+  /// No description provided for @osWhatComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Marking a Skill Lab complete'**
+  String get osWhatComplete;
+
+  /// No description provided for @osWhatLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Marking a lesson complete'**
+  String get osWhatLesson;
+
+  /// No description provided for @osTimeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'today at {time}'**
+  String osTimeToday(String time);
+
+  /// No description provided for @osTimeOn.
+  ///
+  /// In en, this message translates to:
+  /// **'on {date}'**
+  String osTimeOn(String date);
+
   /// No description provided for @lnSavedCopyBanner.
   ///
   /// In en, this message translates to:

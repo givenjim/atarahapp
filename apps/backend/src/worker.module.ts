@@ -9,6 +9,8 @@ import { AppConfigService } from './config/app-config.service';
 import { AppConfigModule } from './config/config.module';
 import { CommunityCoreModule } from './community-core/community-core.module';
 import { CvJobsModule } from './cv/cv-jobs.module';
+import { EconomyJobsModule } from './economy/economy-jobs.module';
+import { EconomyProcessor } from './economy/economy.processor';
 import { VerificationJobsModule } from './verification/verification-jobs.module';
 import { VerificationProcessor } from './verification/verification.processor';
 import { CommunityJobsModule } from './community/jobs/community-jobs.module';
@@ -16,6 +18,7 @@ import { CommunityProcessor } from './community/jobs/community.processor';
 import { OpportunityJobsModule } from './opportunities/jobs/opportunity-jobs.module';
 import { LearningJobsModule } from './learning/jobs/learning-jobs.module';
 import { MediaModule } from './media/media.module';
+import { SecurityModule } from './security/security.module';
 import { MediaProcessor } from './media/media.processor';
 import { MembershipWorkerModule } from './membership/membership-worker.module';
 import { MessagingModule } from './messaging/messaging.module';
@@ -60,6 +63,8 @@ import { SupabaseModule } from './supabase/supabase.module';
     MentorshipWorkerModule,
     CvJobsModule,
     VerificationJobsModule,
+    EconomyJobsModule,
+    SecurityModule,
   ],
   providers: [
     SystemProcessor,
@@ -68,6 +73,7 @@ import { SupabaseModule } from './supabase/supabase.module';
     CommunityProcessor,
     AnalyticsProcessor,
     VerificationProcessor,
+    EconomyProcessor,
   ],
 })
 export class WorkerModule {}

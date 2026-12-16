@@ -10,11 +10,14 @@ part 'listing_media_dto.g.dart';
 
 @JsonSerializable()
 class ListingMediaDto {
-  const ListingMediaDto({required this.id, required this.kind, this.url});
-
-  factory ListingMediaDto.fromJson(Map<String, Object?> json) =>
-      _$ListingMediaDtoFromJson(json);
-
+  const ListingMediaDto({
+    required this.id,
+    required this.kind,
+    this.url,
+  });
+  
+  factory ListingMediaDto.fromJson(Map<String, Object?> json) => _$ListingMediaDtoFromJson(json);
+  
   final String id;
   final ListingMediaDtoKind kind;
   final String? url;

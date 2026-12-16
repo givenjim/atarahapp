@@ -22,10 +22,9 @@ class AdminSlaTypeDto {
     required this.decided7d,
     this.medianHoursToDecision30d,
   });
-
-  factory AdminSlaTypeDto.fromJson(Map<String, Object?> json) =>
-      _$AdminSlaTypeDtoFromJson(json);
-
+  
+  factory AdminSlaTypeDto.fromJson(Map<String, Object?> json) => _$AdminSlaTypeDtoFromJson(json);
+  
   final VerificationSubjectType subjectType;
 
   /// Open cases (submitted or under review).

@@ -303,3 +303,19 @@ Tests never call Safaricom: the integration suite (`test/payments.int-spec.ts`) 
 - **Mobile journeys (NOT RUN):** `apps/mobile/integration_test/journey_phase2_test.dart` opens each Phase 2 screen from the real router; it needs an emulator.
 - **Gate commands:** `node scripts/check-rls.mjs`, `cd apps/backend && npx ts-node --transpile-only scripts/check-rate-limits.ts`, `... scripts/check-api-coverage.ts --final`, `node scripts/check-colors.mjs`, `node scripts/check-brand.mjs`, `npx prettier --check . --ignore-path .prettierignore`.
 - **Running behind a proxy:** set `ATARAH_TRUST_PROXY` to the number of proxies in front of the API (1 on Render), otherwise rate limits share one bucket.
+
+## 15. Security tooling and release build (P3-M6)
+
+- **Scanners:** `.github/workflows/security.yml` runs `pnpm audit --audit-level high`, OSV-Scanner, Semgrep, gitleaks (history and tree) and Trivy. Locally: `pnpm audit --audit-level high`, `gitleaks dir . --config .gitleaks.toml --no-banner --redact`, and (Docker) `docker run --rm -v "$PWD:/src:ro" semgrep/semgrep semgrep scan --config /src/.semgrep/atarah.yml --config p/owasp-top-ten /src/apps`.
+- **Android release build** (obfuscated Dart, shrunk Android layer; signing key supplied outside the repo in P3-M8):
+  `cd apps/mobile && flutter build appbundle --release --flavor prod -t lib/main_prod.dart --dart-define-from-file=env.prod.json --obfuscate --split-debug-info=build/symbols`. Keep `build/symbols` per release (private, not in git) to read crash stack traces. **Not run in P3-M6** (needs signing and a device pass).
+- **Admin allow-list:** set `ATARAH_TRUST_PROXY` first, then `security.admin_ip_allowlist` in the console (see `docs/SECURITY.md`, "Admin hardening").
+
+## 16. Production readiness tooling (P3-M8)
+
+- **Infrastructure as code:** `infrastructure/terraform` (staging and production, ARCHITECTED ONLY, README inside); observability spec in `infrastructure/observability`.
+- **Release pipeline:** `.github/workflows/release.yml` (tag `vX.Y.Z`; staging then production, both behind GitHub environment approvals). Helper scripts: `scripts/deploy-ecs.sh`, `scripts/rollback-ecs.sh`, `scripts/smoke-test.sh <base-url> [production]`.
+- **Migrations:** `node scripts/check-migration-policy.mjs --base origin/main` enforces expand/contract (DEC-275).
+- **Launch flags:** `pnpm --filter @atarah/backend db:seed:launch-flags` (dry run) / `-- --apply`, with `ATARAH_ENV=staging|production` (DEC-273).
+- **Backups:** `bash scripts/db-backup-test.sh` proves a local dump restores into a scratch database with identical row counts.
+- Operations: `docs/RUNBOOK.md`; release checklist, store text and data-safety answers: `docs/RELEASE.md`; readiness and launch risks: `docs/PRODUCTION_READINESS.md`.

@@ -2,7 +2,13 @@ import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Query } fr
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { type AuthContext } from '../access/access.types';
-import { ClientIp, CurrentAuth, RequestIdParam, RequiresPermission } from '../access/decorators';
+import {
+  ClientIp,
+  CurrentAuth,
+  RequestIdParam,
+  RequiresPermission,
+  RequiresRecentAuth,
+} from '../access/decorators';
 import { ApiEnvelope } from '../common/api-envelope';
 import { Paged } from '../common/response-envelope.interceptor';
 import {
@@ -89,6 +95,7 @@ export class VerificationAdminController {
     return this.review.release(this.actor(auth, ip, requestId), id);
   }
 
+  @RequiresRecentAuth()
   @RequiresPermission('verification.review')
   @Throttle({ default: { limit: 120, ttl: 60_000 } })
   @HttpCode(200)
@@ -104,6 +111,7 @@ export class VerificationAdminController {
     return this.review.evidenceAccess(this.actor(auth, ip, requestId), id, evidenceId);
   }
 
+  @RequiresRecentAuth()
   @RequiresPermission('verification.decide')
   @HttpCode(200)
   @ApiEnvelope(AdminCaseDetailDto)
@@ -118,6 +126,7 @@ export class VerificationAdminController {
     return this.review.approve(this.actor(auth, ip, requestId), id, dto.notes, dto.expiresAt);
   }
 
+  @RequiresRecentAuth()
   @RequiresPermission('verification.decide')
   @HttpCode(200)
   @ApiEnvelope(AdminCaseDetailDto)
@@ -146,6 +155,7 @@ export class VerificationAdminController {
     return this.review.requestInfo(this.actor(auth, ip, requestId), id, dto.message);
   }
 
+  @RequiresRecentAuth()
   @RequiresPermission('verification.decide')
   @HttpCode(200)
   @ApiEnvelope(AdminCaseDetailDto)

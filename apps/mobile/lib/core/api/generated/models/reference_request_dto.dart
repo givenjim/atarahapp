@@ -19,10 +19,9 @@ class ReferenceRequestDto {
     required this.status,
     this.skillName,
   });
-
-  factory ReferenceRequestDto.fromJson(Map<String, Object?> json) =>
-      _$ReferenceRequestDtoFromJson(json);
-
+  
+  factory ReferenceRequestDto.fromJson(Map<String, Object?> json) => _$ReferenceRequestDtoFromJson(json);
+  
   final String refereeName;
 
   /// The applicant, by display name only.

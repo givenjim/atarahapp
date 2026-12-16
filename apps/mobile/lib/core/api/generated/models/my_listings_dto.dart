@@ -18,10 +18,9 @@ class MyListingsDto {
     required this.listings,
     this.sellerStatus,
   });
-
-  factory MyListingsDto.fromJson(Map<String, Object?> json) =>
-      _$MyListingsDtoFromJson(json);
-
+  
+  factory MyListingsDto.fromJson(Map<String, Object?> json) => _$MyListingsDtoFromJson(json);
+  
   final bool isSeller;
   final SellerStatus? sellerStatus;
   final MyListingsStatsDto stats;

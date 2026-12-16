@@ -14,14 +14,11 @@ class PostApiV1AdminMembershipsIdExtendResponse {
     required this.data,
     this.meta,
   });
-
-  factory PostApiV1AdminMembershipsIdExtendResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$PostApiV1AdminMembershipsIdExtendResponseFromJson(json);
-
+  
+  factory PostApiV1AdminMembershipsIdExtendResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminMembershipsIdExtendResponseFromJson(json);
+  
   final AdminMembershipDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$PostApiV1AdminMembershipsIdExtendResponseToJson(this);
+  Map<String, Object?> toJson() => _$PostApiV1AdminMembershipsIdExtendResponseToJson(this);
 }

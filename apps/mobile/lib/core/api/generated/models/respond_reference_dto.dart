@@ -8,11 +8,13 @@ part 'respond_reference_dto.g.dart';
 
 @JsonSerializable()
 class RespondReferenceDto {
-  const RespondReferenceDto({required this.confirm, this.comment});
-
-  factory RespondReferenceDto.fromJson(Map<String, Object?> json) =>
-      _$RespondReferenceDtoFromJson(json);
-
+  const RespondReferenceDto({
+    required this.confirm,
+    this.comment,
+  });
+  
+  factory RespondReferenceDto.fromJson(Map<String, Object?> json) => _$RespondReferenceDtoFromJson(json);
+  
   /// True when the referee confirms they know the applicant in the stated relationship.
   final bool confirm;
 

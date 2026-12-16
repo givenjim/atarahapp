@@ -197,6 +197,7 @@ model MentorshipBooking {
   @@index([mentorId, startsAt])
   @@index([status, startsAt])
   @@index([status, holdExpiresAt])
+  @@index([mentorUserId])
   @@map("mentorship_bookings")
 }
 

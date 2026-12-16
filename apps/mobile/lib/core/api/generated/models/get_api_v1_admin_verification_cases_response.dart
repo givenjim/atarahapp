@@ -10,15 +10,15 @@ part 'get_api_v1_admin_verification_cases_response.g.dart';
 
 @JsonSerializable()
 class GetApiV1AdminVerificationCasesResponse {
-  const GetApiV1AdminVerificationCasesResponse({required this.data, this.meta});
-
-  factory GetApiV1AdminVerificationCasesResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$GetApiV1AdminVerificationCasesResponseFromJson(json);
-
+  const GetApiV1AdminVerificationCasesResponse({
+    required this.data,
+    this.meta,
+  });
+  
+  factory GetApiV1AdminVerificationCasesResponse.fromJson(Map<String, Object?> json) => _$GetApiV1AdminVerificationCasesResponseFromJson(json);
+  
   final List<AdminCaseRowDto> data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$GetApiV1AdminVerificationCasesResponseToJson(this);
+  Map<String, Object?> toJson() => _$GetApiV1AdminVerificationCasesResponseToJson(this);
 }

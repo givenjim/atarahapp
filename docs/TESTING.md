@@ -137,3 +137,169 @@ Run these at the end of every milestone and before the gate. Commands are from t
 | ER diagram                                | `pnpm --filter @atarah/backend db:erd`                                                                                                                                                      | Regenerates `docs/DATABASE-ERD.md` from the Prisma schema.                                                                                                                                                                                                                                                                                                 |
 
 Other P1-M12 suites: `test/analytics.int-spec.ts` (events, privacy, roll-up, partitions and retention, dashboard, charts, user overview, roles, temporary suspension), `test/feed-window.int-spec.ts` (the feed's windowed ranking equals ranking every post), `test/hardening.int-spec.ts` (payload limits, documented errors, request ids and metrics, anon key), and the unit specs `src/analytics/analytics.spec.ts` and `src/queues/jobs-audit.spec.ts`.
+
+## P3-M7 mobile and QA results
+
+Written by the mobile/QA half of P3-M7 (2026-12-04). Backend security, coverage and load results are in the sibling P3-M7a section. Nothing below was run on an emulator or device (owner deferral); the iOS simulator is impossible on Windows (NOT RUN).
+
+### Final totals (last run, after every fix)
+
+| Check                         | Command                                                          | Result                                                                                                   |
+| ----------------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Flutter analyze               | `cd apps/mobile && flutter analyze`                              | No issues found (includes `integration_test/`)                                                           |
+| Flutter tests                 | `cd apps/mobile && flutter test`                                 | 1414 passed, 140 skipped, 0 failed (skips: opt-in text-contrast runs `A11Y_CONTRAST`, plus earlier skips) |
+| Web lint, typecheck, vitest   | `pnpm --filter @atarah/web lint`, `typecheck`, `test`            | clean, clean, 19/19 (4 files)                                                                            |
+| Web Playwright (stub API)     | `pnpm --filter @atarah/web build`, then `pnpm --filter @atarah/web e2e` | 21/21 (15 existing plus 6 axe pages); run once on this machine                                     |
+| Admin lint, typecheck, vitest | `pnpm --filter @atarah/admin lint`, `typecheck`, `test`          | clean, clean, 423/423 (39 files)                                                                         |
+| Goldens                       | `flutter test test/qa/qa_goldens_test.dart`                      | 190 PNGs in total: 180 existing (Phase 1 screens, design system, community, people) plus 10 new          |
+
+### What changed in the existing suite
+
+* Failing at the start: 6 tests (learning offline completion, opportunities failed save, offline banner in `app_flow`, two in `system_states`, the Explore economy tile). One real defect: `AtOfflineBanner` had no `Material` ancestor (DEC-267). The rest were stale expectations: the queued-offline contract of P3-M5 (DEC-266) and the economy tile that now opens `/economy`.
+* Lint leftovers fixed: `app_router` directive order, `action_queue_test` braces, initializing formals, one `const`.
+* `test/support/app_harness.dart`: in-memory offline queue store and an `extraOverrides` list.
+
+### New suites
+
+| Suite                                       | Covers                                                                                                                                                                                                                      |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `test/qa/device_matrix_test.dart` (136)     | 17 screens (home, explore, opportunities, opportunity detail, profile, Passport, Skill Labs, lesson, community, saved, activity, settings, membership, mentorship, marketplace, creative economy, offline) x 4 sizes (360x640, 411x891, 480x1000, 390x844) x text 1.0 and 2.0. Zero exceptions. |
+| `test/qa/accessibility_test.dart`           | Labelled tap targets and 48 dp targets on the same 17 screens; contrast guideline behind `--dart-define=A11Y_CONTRAST=true`; the county map has a screen-reader list; every raw `IconButton` carries a tooltip or label.   |
+| `test/qa/qa_goldens_test.dart` (10)         | Mentorship, marketplace, economy, offline, membership; light and dark; 390x844 at 1x with the real fonts.                                                                                                                   |
+| `test/audit/dead_ui_audit_test.dart` (+1)   | Fails if any entry point in `lib` is labelled "Soon" with phase P0 to P3 (DEC-265).                                                                                                                                         |
+| `apps/web/e2e/a11y.spec.ts` (6)             | axe-core (WCAG 2.0 and 2.1, A and AA) on `/`, a public profile, opportunities, articles, join and legal terms. Serious and critical violations fail.                                                                        |
+| `integration_test/journey_phase3_test.dart` | Journeys (g) creative economy, (h) AI entry, (i) offline screen, (j) explore, learning and opportunities. NOT RUN.                                                                                                          |
+
+### Bug bash: defects found and fixed in this pass (mobile and web)
+
+| ID      | Severity | Where                                  | Defect                                                                                    | Resolution                                    |
+| ------- | -------- | -------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------- |
+| QA-M-01 | High     | `AtOfflineBanner`                      | Tappable banner threw "No Material widget found" (no Material above the Navigator)        | Fixed (transparent Material), DEC-267         |
+| QA-M-02 | Medium   | Opportunity detail facts grid          | Tiles overflowed 22 px at 200% text on 360 px                                             | Fixed (extent grows with text)                |
+| QA-M-03 | Medium   | Passport card header                   | Title overflowed 24 px at 200% text on 360 px                                             | Fixed (Flexible)                              |
+| QA-M-04 | Medium   | Creative economy map header            | Overflowed 7 px at 200% text on 360 px                                                    | Fixed (Flexible)                              |
+| QA-M-05 | Medium   | Activity hub tiles                     | A longer Marketplace caption overflowed 37 px at 200% text                                | Fixed (short caption)                         |
+| QA-M-06 | Low      | Creative economy "Creatives" stat      | "1,240 creatives" broke mid-word in a narrow tile (seen in the golden)                    | Fixed (shows the number; label if suppressed) |
+| QA-M-07 | Medium   | Entry points                           | "Soon" labels with phases P1/P2 on built features (Connections, Marketplace, Listings, skill actions) | Wired to the real screens, DEC-265    |
+| QA-M-08 | Low      | Compose, profile next steps            | Attach opportunity, and change photo, discipline, specialisation or location, have no screen | "Soon · Later" (OPEN gap, owner decision)  |
+| QA-W-01 | High     | Web header "Join" button               | `.nav a` colour won over the primary button: ink text on purple, 2.62:1, on every page    | Fixed (`.nav a.btn-primary`)                  |
+| QA-W-02 | Medium   | Web muted text                         | `#77758F` is 4.44:1 on white and 4.1:1 on the mist footer, below AA                       | Fixed for light (`#6b6983`); dark unchanged   |
+| QA-M-09 | Low      | l10n                                   | `aySoonP2` string is unused                                                               | OPEN: remove at the next string regeneration  |
+
+### Prototype comparison
+
+PARTIAL. The prototype is HTML and was not rendered here. Goldens were inspected by eye for structure and copy (the economy map and offline screen read correctly; the one deviation found, QA-M-06, was fixed). No pixel comparison against the prototype is claimed.
+
+### Phase-end emulator pass: what the owner runs
+
+Integration journeys, all NOT RUN, each as `flutter test integration_test/<file> --flavor dev -d emulator-5554 --dart-define-from-file=env.dev.json` after `adb reverse tcp:55321 tcp:55321`, with the local backend running:
+
+| File                                   | Journeys                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| `auth_journeys_test.dart`              | register and verify, sign in failure then success, forgot and reset password          |
+| `onboarding_journey_test.dart`         | onboarding to Passport                                                                |
+| `journey_new_creative_test.dart`       | new creative end to end                                                               |
+| `journey_opportunity_test.dart`        | search, detail, gap card, save, leave, applied, completed                             |
+| `journey_learning_test.dart`           | hub, course, lesson, resume, complete, certificate                                    |
+| `journey_community_test.dart`          | post, reply, report, moderation outcome                                               |
+| `journey_settings_test.dart`           | privacy change seen by another account, delete account                                |
+| `journey_phase2_test.dart`             | (a) Pro, (b, c) mentorship, (d) marketplace, (e) verification, (f) CV and EPK screens |
+| `journey_phase3_test.dart`             | (g) economy, (h) AI entry, (i) offline screen, (j) explore, learning, opportunities   |
+
+Manual checks that cannot be automated here: airplane mode, then save an opportunity and complete a lesson, reconnect and confirm both replay and any conflict message; a visual check against the prototype on a device; cold start and app size budgets; a real M-Pesa sandbox payment.
+
+TalkBack walkthrough checklist (NOT RUN, deferred to the phase-end pass):
+
+1. Welcome to sign-in: every control is announced with a role and a name.
+2. Home: swipe order follows the visual order; the bell announces its unread count.
+3. Explore and search: the filter sheet opens focused on its title and returns focus to its trigger.
+4. Opportunity detail: the facts grid reads as "label: value"; Save announces saved or not saved.
+5. Creative economy: the map announces itself; the county list below is fully reachable; each row reads name, code and counts; "Fewer than 5" is never replaced by a number.
+6. Mentorship booking: the slot picker is reachable and the selected slot announced; the payment sheet reads the amount and the M-Pesa prompt.
+7. Offline screen: the banner is a live region and the pending count is announced.
+8. AI sheets: the AI-assisted and test-mode labels are read; Apply is the only action that writes.
+9. Largest font and display size: no clipped or overlapping controls.
+10. Dark mode and reduce-motion on: contrast and animation behave.
+
+## P3-M7 backend results
+
+Run on 2026-12-04, Windows 11, local Supabase stack (ports 553xx), Redis 56379, one developer machine. Every number below is from a command run in this milestone.
+
+### Final pass (after all changes)
+
+| Check | Result |
+| --- | --- |
+| `pnpm lint` (backend) | clean |
+| `pnpm typecheck` (backend) | clean |
+| Unit project (`pnpm test:unit`) | 42 suites, **527 passed, 0 failed, 0 skipped** |
+| Integration project, one spec file at a time under the shared tool lock | 40 spec files, **577 tests passed, 0 failed, 0 skipped** |
+| `pnpm build` backend, web, admin | all three exit 0 (Next.js 16.5.0) |
+| `pnpm audit --audit-level high` | exit 0: no high or critical; 15 low and moderate remain |
+| gitleaks 8.30.1 (tree and 13 commits of history) | no leaks |
+
+The first full integration pass found 5 failing files (authz-matrix, community, finance, mentorship-booking, security: 6 failing tests, plus a boot failure caused by my own SMS adapter that was fixed before that pass); after the fixes below every file passed in the final pass.
+
+### Coverage (honest)
+
+Jest/istanbul line coverage over `src/**/*.ts` (specs excluded). Unit project alone: **45.6 %** (8,510 of 18,642 lines). Unit plus all 40 integration files, merged: **93.8 %** (17,548 of 18,700 lines). The merged run was taken before the last small changes (search parallelisation, finance BOM line, security re-auth decorators), which touched a handful of lines. Domain modules, merged line coverage:
+
+| Module | % | Module | % | Module | % |
+| --- | ---: | --- | ---: | --- | ---: |
+| creative | 97.2 | marketplace | 94.0 | media | 80.0 |
+| mentorship | 94.1 | payments | 94.6 | verification | 87.8 |
+| community | 92.4 | learning | 93.4 | storage | 82.5 |
+| opportunities | 95.0 | membership | 95.4 | cv | 90.5 |
+| economy | 94.4 | account | 93.1 | content | 92.1 |
+| finance | 95.4 | intelligence | 92.8 | security | 98.2 |
+| identity | 100 | access | 98.6 | admin | 97.9 |
+
+Every domain module is at or above the 80 % target. Not covered by either project: the process entry points `main.ts`, `worker.ts` and `worker.module.ts` (0 %; they are exercised only by starting the processes). Lowest: `media` (80.0 %, image and video paths that need ffmpeg and real files) and `storage` (82.5 %, the Supabase storage adapter). Line coverage shows a line ran, not that its behaviour was asserted; no coverage-only tests were added.
+
+**Controller-vs-spec audit.** A script listed every `@Get/@Post/@Put/@Patch/@Delete` route (498) and searched `test/` for a literal reference to its path: 397 have one; 101 do not by that rough check (admin catalogue edits such as taxonomy and learning categories, help, FAQ and legal CRUD, mentor availability and session-type edits, mentorship refund and no-show, some verification admin actions, AI admin settings). Most of those lines still run through shared helpers (see the merged coverage), but a success test and a main-failure test per route are **not** in place for those 101: they are the backlog. The authorisation matrix suite (`authz-matrix.int-spec.ts`) does exercise every route for each caller kind, which is the cross-cutting protection. I did not add per-route tests for the 101 in this milestone.
+
+### Load test (k6)
+
+Script `apps/backend/scripts/perf/k6-load.js`, driver `run-k6.mjs` (creates throw-away members and one mentor in the scratch database `atarah_perf` and the local Auth, starts the API with `fake-daraja.cjs` preloaded, runs `grafana/k6` in Docker, removes everything it created). Data: 10,000 members, 50,000 posts, 200,000 comments, 2,000 opportunities. All scenarios ran together for 60 s at about 35 requests/s (2,082 requests, 0 failed, 100 % of checks passed): sign-in, home, search (all kinds, opportunities, people), opportunity list and detail, feed, lesson progress, booking (hold a slot, then start an M-Pesa payment against the fake Daraja). Sustained: about 35 requests/s and 24.5 iterations/s. Local hardware, API under ts-node, Postgres with default small settings, other agents' tests running on the same machine: **the absolute numbers are indicative only.**
+
+| Scenario | p50 ms | p95 ms | p99 ms | Budget (p95) | Result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Sign-in (Supabase Auth password grant) | 120 | 303 | 419 | 600 | within |
+| Home | 64 | 318 | 1,080 | 300 | **over** |
+| Search, all kinds | 198 | 496 | 1,360 | 300 | **over** (p95 1,447 before the change below) |
+| Search, opportunities | 45 | 658 | 829 | 300 | **over** (p95 236 in the earlier run: noisy) |
+| Search, people | 171 | 582 | 861 | 300 | **over** (earlier run 624) |
+| Opportunity list | 43 | 192 | 653 | 300 | within |
+| Opportunity detail | 37 | 169 | 765 | 300 | within |
+| Feed (first page and next) | 94 | 418 | 1,100 | 300 | **over** (earlier run 489) |
+| Lesson progress (write) | 87 | 463 | 1,330 | 600 | within |
+| Booking hold (write) | 96 | 272 | 1,290 | 600 | within |
+| Booking payment start (write, fake Daraja) | 103 | 416 | 521 | 600 | within |
+
+Reading: reads that were within budget one request at a time in P1-M12 miss 300 ms at p95 when the API handles about 35 mixed requests per second on this machine, while the medians stay under 200 ms. Runs differ a lot (opportunity search p95 was 236 ms in one run and 658 ms in the next), so a single p95 here is not stable; p99 spikes near 1 s coincide with other jobs on the host. **Gap reported, not closed**: feed, home and all three searches. Cheap wins taken: the all-kinds search ran its six group queries one after another and now runs them together (p95 1,447 ms to 496 ms, same data and load); people-search cards are built together instead of one at a time. Not done (needs design, not a quick fix): reshaping the feed query, caching Home, tuning Postgres and moving the API off ts-node (a production build on a real database is the fair test). Not measured: k6 against a production-like deployment; the booking payment callback (the fake Daraja only answers the push); sign-in followed by an API call with the new token (a fresh session is not mirrored into the scratch database's auth schema).
+
+### Bug bash register (Phase 3)
+
+| # | Defect | Found by | Severity | Resolution |
+| --- | --- | --- | --- | --- |
+| 1 | Transitive dependencies with 2 critical and 9 high advisories (F-01) | pnpm audit (P3-M6) | Critical | Fixed: overrides applied, no high or critical left (DEC-261) |
+| 2 | Next.js 16.4.2: 5 moderate advisories including a cache leak across root params | pnpm audit | Medium | Fixed: 16.5.0 |
+| 3 | Optional constructor parameter in the new SMS adapter broke Nest dependency injection, so the app failed to boot (every integration spec) | integration run | Critical (my own change, before merge) | Fixed: property instead of parameter (DEC-260) |
+| 4 | `compression.middleware` called `res.vary` after headers were sent: CSV exports and the calendar file failed | finance, mentorship-booking and authz-matrix int specs | High | Fixed: guard on `headersSent` |
+| 5 | Money and trust admin actions (verification approve, reject, revoke and evidence access, Pro grant and extend, scholarship approval) had no recent-authenticator check, and no test walked the rest | security.int-spec | High | Fixed: `@RequiresRecentAuth` added; other admin writes exempted by name with a reason |
+| 6 | `Dockerfile.backend` ran as root (Trivy DS-0002) | Trivy | High | Fixed in the file; image build not run |
+| 7 | Economy nightly job scheduled under an id that is not a job name (`jobs-audit` failure) | unit suite | Medium | Fixed (DEC-262) |
+| 8 | Community rate-limit test posted identical text and then 8 posts in 10 minutes; the P3-M6 spam rules stopped it first | community.int-spec | Low (test) | Fixed: distinct text, burst setting raised for that test and restored |
+| 9 | All-kinds search ran six queries serially (p95 1.4 s under load) | k6 | Medium | Improved to p95 about 0.5 s; still over the 300 ms budget (open) |
+| 10 | `finance.rules.ts` had a literal byte-order mark in a regex (lint error); `phase2-journeys` unused variable | lint | Low | Fixed |
+| 11 | `IntelligenceModule` not registered in `AppModule` (AI routes absent at run time) | P3-M2 | High | Fixed by P3-M2 |
+| 12 | `test/performance.int-spec.ts` type errors; stale `userPerMinute` expectation in `ai.int-spec` | P3-M2, P3-M5 | Low | Fixed before this milestone's final run |
+| 13 | Phase 2 hardening items P2M8-01 to P2M8-05 (client address behind a proxy, callback token in logs, staff self-decision on scholarships and others) | P2-M8 review | High to Medium | Fixed in P2-M8 (see DECISIONS and SECURITY) |
+| 14 | No `Cache-Control: no-store` on private API responses (F-08), no strict CSP (F-09), no maintenance switch (F-10), no audit-log retention job (F-11) | P3-M6 review | Low | **Open**: P3-M8 or owner decision |
+| 15 | Feed, home and three searches over the 300 ms p95 budget in the load test | k6 | Medium | **Open** (see Load test) |
+| 16 | Live SMS send, live Anthropic call, live Daraja, Lighthouse, device budgets | not testable here | n/a | **BLOCKED or NOT RUN**, see PRODUCTION_READINESS |
+
+No critical or high defect found by the backend work this phase is open. Mobile, golden and accessibility defects are recorded by P3-M7b.
+
+### Not run
+
+Semgrep (stopped at the 400 s limit, no findings produced), OSV-Scanner (not installed), whole-repository and image Trivy scans, any run against a hosted environment, any live provider call (Africa's Talking, Anthropic, Daraja).

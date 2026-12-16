@@ -38,6 +38,7 @@ export class QueueAdminService {
     @InjectQueue('maintenance') maintenance: Queue,
     @InjectQueue('verification') verification: Queue,
     @InjectQueue('mentorship') mentorship: Queue,
+    @InjectQueue('economy') economy: Queue,
   ) {
     this.queues = {
       system,
@@ -49,6 +50,7 @@ export class QueueAdminService {
       maintenance,
       verification,
       mentorship,
+      economy,
     };
   }
 

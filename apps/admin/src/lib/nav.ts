@@ -165,8 +165,9 @@ export const NAV: readonly NavSection[] = [
     label: 'Creative Economy',
     href: '/creative-economy',
     permission: 'creative-economy.manage',
-    phase: 'P3',
-    summary: 'Organisations, county ecosystem data and rising talent.',
+    phase: 'live',
+    summary:
+      'Organisations (CRUD and CSV import), rising talent, county figures refresh and data quality.',
   },
   {
     slug: 'payments',
@@ -198,8 +199,8 @@ export const NAV: readonly NavSection[] = [
     label: 'AI',
     href: '/ai',
     permission: 'ai.configure',
-    phase: 'P3',
-    summary: 'AI capabilities, limits and usage.',
+    phase: 'live',
+    summary: 'Switch AI features on and off, set limits, and see aggregate usage.',
   },
   {
     slug: 'analytics',

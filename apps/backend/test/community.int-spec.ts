@@ -4,6 +4,7 @@ import { CommunityJobsModule } from '../src/community/jobs/community-jobs.module
 import { CommunityJobsService } from '../src/community/jobs/community-jobs.service';
 import { SafeFetcher } from '../src/community/jobs/safe-fetch';
 import { REPORT_OUTCOME_COPY } from '../src/community/community-notifications.listener';
+import { PlatformSettingsService } from '../src/feature-flags/platform-settings.service';
 import { PrismaService } from '../src/prisma/prisma.service';
 import {
   adminSignIn,
@@ -504,16 +505,26 @@ describe('Community: feed, posts, groups, connections and safety (integration)',
 
     it('limits posting to a sample of 10 per hour (rate limiting is real, not mocked)', async () => {
       const m = await member();
-      const hit = () =>
-        http()
-          .post('/api/v1/posts')
-          .set(...bearer(m.token))
-          .set('X-Test-Throttle', 'on')
-          .send({ type: 'UPDATE', body: 'rate limited post' });
-      for (let i = 0; i < 10; i += 1) await hit().expect(201);
-      const res = await hit().expect(429);
-      expect(res.body.error.code).toBe('RATE_LIMITED');
-      expect(res.headers['retry-after']).toBeDefined();
+      // The spam burst rule (8 in 10 minutes, P3-M6) would stop this sample first; raise it for this test only.
+      const settings = app.get(PlatformSettingsService);
+      const sys = { id: '00000000-0000-0000-0000-000000000000' };
+      await settings.set('abuse.post_burst_10min', 100, sys);
+      try {
+        // Distinct text each time: identical posts trip the spam rule (P3-M6, 'repeated_text'), which is tested in security.int-spec.
+        let n = 0;
+        const hit = () =>
+          http()
+            .post('/api/v1/posts')
+            .set(...bearer(m.token))
+            .set('X-Test-Throttle', 'on')
+            .send({ type: 'UPDATE', body: `rate limited post number ${(n += 1)} ${uniq()}` });
+        for (let i = 0; i < 10; i += 1) await hit().expect(201);
+        const res = await hit().expect(429);
+        expect(res.body.error.code).toBe('RATE_LIMITED');
+        expect(res.headers['retry-after']).toBeDefined();
+      } finally {
+        await settings.set('abuse.post_burst_10min', 8, sys);
+      }
     });
   });
 

@@ -48,6 +48,9 @@ Future<void> bootstrap(Flavor flavor) async {
       ..dsn = config.sentryDsn
       ..environment = flavor.name
       ..sendDefaultPii = false
+      // P3-M6 (MASVS-STORAGE/PRIVACY): no screenshots, no request URLs or bodies in error reports.
+      ..attachScreenshot = false
+      ..captureFailedRequests = false
       ..tracesSampleRate = 0.1;
   }, appRunner: run);
 }

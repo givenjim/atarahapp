@@ -14,14 +14,11 @@ class GetApiV1AdminVerificationSummaryResponse {
     required this.data,
     this.meta,
   });
-
-  factory GetApiV1AdminVerificationSummaryResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$GetApiV1AdminVerificationSummaryResponseFromJson(json);
-
+  
+  factory GetApiV1AdminVerificationSummaryResponse.fromJson(Map<String, Object?> json) => _$GetApiV1AdminVerificationSummaryResponseFromJson(json);
+  
   final AdminSummaryDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$GetApiV1AdminVerificationSummaryResponseToJson(this);
+  Map<String, Object?> toJson() => _$GetApiV1AdminVerificationSummaryResponseToJson(this);
 }

@@ -29,8 +29,14 @@ describe('UpdateAccountPreferencesDto', () => {
 
 describe('PreferencesService', () => {
   const upsert = jest.fn(async (args: { create: object }) => args.create);
-  const service = new PreferencesService({ memberPreference: { upsert } } as never);
-  beforeEach(() => upsert.mockClear());
+  const recordMarketing = jest.fn(async () => undefined);
+  const service = new PreferencesService({ memberPreference: { upsert } } as never, {
+    recordMarketing,
+  } as never);
+  beforeEach(() => {
+    upsert.mockClear();
+    recordMarketing.mockClear();
+  });
 
   it('get creates with defaults and changes nothing on an existing row', async () => {
     await service.get('u1');
@@ -42,5 +48,11 @@ describe('PreferencesService', () => {
     await service.update('u1', { appearance: 'DARK' });
     const arg = upsert.mock.calls[0]![0] as unknown as { update: object };
     expect(arg.update).toEqual({ appearance: 'DARK' });
+  });
+  it('records a marketing consent change in the ledger, and only when marketingOptIn is sent', async () => {
+    await service.update('u1', { appearance: 'DARK' });
+    expect(recordMarketing).not.toHaveBeenCalled();
+    await service.update('u1', { marketingOptIn: true });
+    expect(recordMarketing).toHaveBeenCalledWith('u1', true, 'settings');
   });
 });

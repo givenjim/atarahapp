@@ -10,6 +10,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { REDIS } from '../redis/redis.module';
 import { SupabaseJwtService } from '../supabase/supabase-jwt.service';
 import { AccessService } from './access.service';
+import { ipAllowed } from '../security/ip-allowlist';
 import { twoStepVerdict } from './two-step.policy';
 import {
   ALLOW_DEACTIVATED,
@@ -26,6 +27,7 @@ import {
 export const isAdminPath = (req: Request): boolean => /^\/api\/v1\/admin(\/|$)/.test(req.path);
 
 const ADMIN_ACTIVITY_PREFIX = 'auth:admin-activity:';
+const ADMIN_SESSION_START_PREFIX = 'auth:admin-session-start:';
 
 /**
  * Authenticates every request that is not @Public. The bearer token is a Supabase Auth JWT: it is verified
@@ -108,6 +110,7 @@ export class SupabaseAuthGuard implements CanActivate {
           reason: 'MFA_REQUIRED',
         });
       }
+      await this.enforceAdminNetwork(req);
       await this.enforceAdminIdleTimeout(claims.sessionId, claims.sub);
     }
 
@@ -171,16 +174,46 @@ export class SupabaseAuthGuard implements CanActivate {
     }
   }
 
+  /**
+   * Admin console network control: when `security.admin_ip_allowlist` is set (comma-separated IPs or IPv4 CIDR ranges),
+   * only those addresses may call `/admin`. Empty means no restriction. Behind a proxy, `req.ip` honours the configured
+   * trust-proxy hop count, so the list matches the real client address.
+   */
+  private async enforceAdminNetwork(req: Request): Promise<void> {
+    const list = await this.settings.get<string>('security.admin_ip_allowlist', '');
+    if (typeof list === 'string' && !ipAllowed(req.ip, list)) {
+      throw ApiException.forbidden('The admin console is not available from this network.', {
+        reason: 'ADMIN_IP_NOT_ALLOWED',
+      });
+    }
+  }
+
   /** Staff are signed out after `auth.admin_idle_timeout_minutes` without a request (default 30). */
   private async enforceAdminIdleTimeout(sessionId: string, userId: string): Promise<void> {
     const idleMinutes = await this.settings.get<number>('auth.admin_idle_timeout_minutes', 30);
     const key = `${ADMIN_ACTIVITY_PREFIX}${sessionId}`;
+    const startKey = `${ADMIN_SESSION_START_PREFIX}${sessionId}`;
     const now = Date.now();
+    // Absolute lifetime: however active, an admin session ends after `auth.admin_session_max_hours` (default 12).
+    const maxHours = await this.settings.get<number>('auth.admin_session_max_hours', 12);
+    const started = Number(await this.redis.get(startKey).catch(() => null));
+    if (started && now - started > maxHours * 3_600_000) {
+      await this.prisma.$queryRaw`
+        SELECT public.atarah_auth_delete_session(${sessionId}::uuid, ${userId}::uuid)`;
+      await this.redis.del(key, startKey).catch(() => undefined);
+      throw new ApiException(
+        ErrorCode.AUTHENTICATION_REQUIRED,
+        'Your admin session reached its time limit. Please sign in again.',
+        401,
+        { reason: 'SESSION_EXPIRED' },
+      );
+    }
+    if (!started) await this.redis.set(startKey, String(now), 'EX', 7 * 24 * 3600).catch(() => undefined);
     const last = Number(await this.redis.get(key).catch(() => null));
     if (last && now - last > idleMinutes * 60_000) {
       await this.prisma.$queryRaw`
         SELECT public.atarah_auth_delete_session(${sessionId}::uuid, ${userId}::uuid)`;
-      await this.redis.del(key).catch(() => undefined);
+      await this.redis.del(key, startKey).catch(() => undefined);
       throw new ApiException(
         ErrorCode.AUTHENTICATION_REQUIRED,
         'You were signed out after a period of inactivity.',

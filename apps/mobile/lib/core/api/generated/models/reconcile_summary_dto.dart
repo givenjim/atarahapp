@@ -18,10 +18,9 @@ class ReconcileSummaryDto {
     required this.statementTotalMinor,
     required this.matchedTotalMinor,
   });
-
-  factory ReconcileSummaryDto.fromJson(Map<String, Object?> json) =>
-      _$ReconcileSummaryDtoFromJson(json);
-
+  
+  factory ReconcileSummaryDto.fromJson(Map<String, Object?> json) => _$ReconcileSummaryDtoFromJson(json);
+  
   final num statementRows;
   final num matched;
   final num mismatched;

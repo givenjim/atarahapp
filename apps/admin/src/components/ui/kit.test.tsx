@@ -272,14 +272,17 @@ describe('navigation and Soon panels', () => {
       'groups',
       'announcements',
       'portfolio',
+      'creative-economy',
       'payments',
       'finance',
       'notifications',
+      'ai',
       'analytics',
       'audit-logs',
       'settings',
     ]);
-    render(<SoonPanel section={sectionBySlug('creative-economy')!} />);
+    // Every section is built now; the panel still names its phase for any future unbuilt section.
+    render(<SoonPanel section={{ ...sectionBySlug('ai')!, phase: 'P3' }} />);
     expect(screen.getByText('Soon · P3')).toBeInTheDocument();
   });
 });

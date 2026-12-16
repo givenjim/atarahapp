@@ -6,6 +6,7 @@ import { notBlockedWhere } from '../community-core/blocks';
 import { DomainEventBus } from '../community-core/domain-events';
 import { ParticipationService } from '../community-core/participation.service';
 import { PrismaService, type TxClient } from '../prisma/prisma.service';
+import { AbuseService } from '../security/abuse.service';
 import {
   type CommentsQueryDto,
   type CommentViewDto,
@@ -37,6 +38,7 @@ export class CommentsService {
     private readonly views: PostViewsService,
     private readonly participation: ParticipationService,
     private readonly events: DomainEventBus,
+    private readonly abuse: AbuseService,
   ) {}
 
   async list(viewerId: string, postId: string, q: CommentsQueryDto) {
@@ -120,6 +122,7 @@ export class CommentsService {
     await this.views.visiblePost(userId, postId);
     const body = cleanText(dto.body);
     if (!body) throw ApiException.validation('Write a comment first.', { field: 'body' });
+    await this.abuse.assertContentAllowed(userId, body, 'comment');
 
     if (dto.parentCommentId) {
       const parent = await this.prisma.comment.findFirst({

@@ -18,10 +18,9 @@ class ReferenceItemDto {
     required this.status,
     this.sentAt,
   });
-
-  factory ReferenceItemDto.fromJson(Map<String, Object?> json) =>
-      _$ReferenceItemDtoFromJson(json);
-
+  
+  factory ReferenceItemDto.fromJson(Map<String, Object?> json) => _$ReferenceItemDtoFromJson(json);
+  
   final String id;
   final String name;
 

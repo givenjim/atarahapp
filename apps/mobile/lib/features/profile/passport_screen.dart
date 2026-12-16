@@ -202,9 +202,14 @@ class _PassportCard extends ConsumerWidget {
           children: [
             const AtLogo.symbol(width: 20, style: AtLogoStyle.monoWhite),
             const SizedBox(width: 8),
-            Opacity(
-              opacity: 0.8,
-              child: Text(l10n.pfPassportCardTitle.toUpperCase(), style: style),
+            Flexible(
+              child: Opacity(
+                opacity: 0.8,
+                child: Text(
+                  l10n.pfPassportCardTitle.toUpperCase(),
+                  style: style,
+                ),
+              ),
             ),
           ],
         ),

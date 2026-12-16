@@ -14,14 +14,11 @@ class DeleteApiV1VerificationCasesIdEvidenceEvidenceIdResponse {
     required this.data,
     this.meta,
   });
-
-  factory DeleteApiV1VerificationCasesIdEvidenceEvidenceIdResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$DeleteApiV1VerificationCasesIdEvidenceEvidenceIdResponseFromJson(json);
-
+  
+  factory DeleteApiV1VerificationCasesIdEvidenceEvidenceIdResponse.fromJson(Map<String, Object?> json) => _$DeleteApiV1VerificationCasesIdEvidenceEvidenceIdResponseFromJson(json);
+  
   final CaseViewDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$DeleteApiV1VerificationCasesIdEvidenceEvidenceIdResponseToJson(this);
+  Map<String, Object?> toJson() => _$DeleteApiV1VerificationCasesIdEvidenceEvidenceIdResponseToJson(this);
 }

@@ -8,11 +8,12 @@ part 'mentor_status_change_dto.g.dart';
 
 @JsonSerializable()
 class MentorStatusChangeDto {
-  const MentorStatusChangeDto({required this.reason});
-
-  factory MentorStatusChangeDto.fromJson(Map<String, Object?> json) =>
-      _$MentorStatusChangeDtoFromJson(json);
-
+  const MentorStatusChangeDto({
+    required this.reason,
+  });
+  
+  factory MentorStatusChangeDto.fromJson(Map<String, Object?> json) => _$MentorStatusChangeDtoFromJson(json);
+  
   /// Why; recorded in the audit log and shown to the mentor.
   final String reason;
 

@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { AdminModule } from '../admin/admin.module';
 import { MediaModule } from '../media/media.module';
+import { SecurityModule } from '../security/security.module';
 import { AdminCommunityController } from './admin-community.controller';
 import { AdminGroupsService } from './admin-groups.service';
 import { CommentsService } from './comments.service';
@@ -17,7 +18,7 @@ import { SafetyService } from './safety.service';
 
 /** Community (P1-M8): feed, posts, comments, reactions, groups, blocks, mutes, reports and the moderation queue. */
 @Module({
-  imports: [AdminModule, MediaModule],
+  imports: [AdminModule, MediaModule, SecurityModule],
   controllers: [CommunityController, GroupsController, SafetyController, AdminCommunityController],
   providers: [
     PostViewsService,

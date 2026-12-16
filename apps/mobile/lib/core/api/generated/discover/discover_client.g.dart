@@ -57,7 +57,7 @@ class _DiscoverClient implements DiscoverClient {
     bool? verified,
     num? page = 1,
     num? limit = 20,
-    Sort? sort = Sort.relevance,
+    Sort2? sort = Sort2.relevance,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{

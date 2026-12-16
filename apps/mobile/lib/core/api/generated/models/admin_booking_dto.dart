@@ -24,10 +24,9 @@ class AdminBookingDto {
     required this.createdAt,
     this.refundMinor,
   });
-
-  factory AdminBookingDto.fromJson(Map<String, Object?> json) =>
-      _$AdminBookingDtoFromJson(json);
-
+  
+  factory AdminBookingDto.fromJson(Map<String, Object?> json) => _$AdminBookingDtoFromJson(json);
+  
   final String id;
   final BookingStatus status;
   final AdminPersonDto mentee;

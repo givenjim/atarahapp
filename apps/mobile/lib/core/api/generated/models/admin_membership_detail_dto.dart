@@ -25,10 +25,9 @@ class AdminMembershipDetailDto {
     this.currentPeriodEnd,
     this.cancelledAt,
   });
-
-  factory AdminMembershipDetailDto.fromJson(Map<String, Object?> json) =>
-      _$AdminMembershipDetailDtoFromJson(json);
-
+  
+  factory AdminMembershipDetailDto.fromJson(Map<String, Object?> json) => _$AdminMembershipDetailDtoFromJson(json);
+  
   final String id;
   final String userId;
   final String memberName;

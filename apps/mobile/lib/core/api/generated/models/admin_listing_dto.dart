@@ -42,10 +42,9 @@ class AdminListingDto {
     this.featuredUntil,
     this.publishedAt,
   });
-
-  factory AdminListingDto.fromJson(Map<String, Object?> json) =>
-      _$AdminListingDtoFromJson(json);
-
+  
+  factory AdminListingDto.fromJson(Map<String, Object?> json) => _$AdminListingDtoFromJson(json);
+  
   final String id;
   final ListingType type;
   final String title;

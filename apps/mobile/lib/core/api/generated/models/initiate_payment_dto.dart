@@ -18,10 +18,9 @@ class InitiatePaymentDto {
     this.phone,
     this.sandboxAmountMinor,
   });
-
-  factory InitiatePaymentDto.fromJson(Map<String, Object?> json) =>
-      _$InitiatePaymentDtoFromJson(json);
-
+  
+  factory InitiatePaymentDto.fromJson(Map<String, Object?> json) => _$InitiatePaymentDtoFromJson(json);
+  
   final InitiatePaymentDtoPurpose purpose;
 
   /// What is being paid for (a booking, a membership order). The server decides the amount.

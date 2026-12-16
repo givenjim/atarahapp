@@ -15,6 +15,7 @@ import { ApiException } from '../common/api.exception';
 import { FeatureFlagService } from '../feature-flags/feature-flag.service';
 import { PlatformSettingsService } from '../feature-flags/platform-settings.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { ipAllowed, isValidAllowlistEntry, parseAllowlist } from '../security/ip-allowlist';
 
 class FeatureFlagDto {
   @ApiProperty({ example: 'opportunities' }) key!: string;
@@ -124,6 +125,21 @@ export class AdminPlatformController {
       throw ApiException.validation(`That setting holds a ${kind(existing.value)}.`, {
         field: 'value',
       });
+    }
+    if (existing.key === 'security.admin_ip_allowlist' && typeof dto.value === 'string') {
+      // A bad entry or a list that excludes the person saving it would lock every admin out.
+      const bad = parseAllowlist(dto.value).filter((e) => !isValidAllowlistEntry(e));
+      if (bad.length > 0) {
+        throw ApiException.validation(`Not an IP address or IPv4 range: ${bad.join(', ')}`, {
+          field: 'value',
+        });
+      }
+      if (!ipAllowed(ip, dto.value)) {
+        throw ApiException.validation(
+          'That list does not include the address you are using now, so it would lock you out.',
+          { field: 'value', reason: 'WOULD_LOCK_OUT' },
+        );
+      }
     }
     await this.settings.set(
       existing.key,

@@ -18,10 +18,9 @@ class AdminPriorCaseDto {
     this.decidedAt,
     this.feedback,
   });
-
-  factory AdminPriorCaseDto.fromJson(Map<String, Object?> json) =>
-      _$AdminPriorCaseDtoFromJson(json);
-
+  
+  factory AdminPriorCaseDto.fromJson(Map<String, Object?> json) => _$AdminPriorCaseDtoFromJson(json);
+  
   final String id;
   final VerificationSubjectType subjectType;
   final VerificationStatus status;

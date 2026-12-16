@@ -1,7 +1,17 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Release signing (P3-M8). The upload keystore and its passwords are NEVER in the repository: CI decodes them from its
+// secret store into android/key.properties (git-ignored) and the keystore file outside the tree. Without that file
+// (local builds) the release build type falls back to the debug key so `flutter run --release` keeps working.
+val keyProperties = Properties().apply {
+    val f = rootProject.file("key.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
 }
 
 android {
@@ -51,11 +61,32 @@ android {
         }
     }
 
+    signingConfigs {
+        create("release") {
+            if (keyProperties.containsKey("storeFile")) {
+                storeFile = file(keyProperties.getProperty("storeFile"))
+                storePassword = keyProperties.getProperty("storePassword")
+                keyAlias = keyProperties.getProperty("keyAlias")
+                keyPassword = keyProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // Release signing keys live OUTSIDE the repository and are supplied by CI (P3-M8).
-            // Until then local release builds are signed with the debug key so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (keyProperties.containsKey("storeFile")) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
+            // P3-M6 (MASVS-RESILIENCE): R8 shrinking and name obfuscation of the Android layer. Dart code is obfuscated
+            // by the build flags `--obfuscate --split-debug-info=build/symbols` (see docs/DEVELOPMENT.md, "Release build").
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 }

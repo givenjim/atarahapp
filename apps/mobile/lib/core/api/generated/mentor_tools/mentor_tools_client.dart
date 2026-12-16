@@ -61,7 +61,9 @@ abstract class MentorToolsClient {
   });
 
   @DELETE('/api/v1/me/mentor/availability/exceptions/{id}')
-  Future<void> removeException({@Path('id') required String id});
+  Future<void> removeException({
+    @Path('id') required String id,
+  });
 
   @POST('/api/v1/me/mentor/session-types')
   Future<PostApiV1MeMentorSessionTypesResponse> createSessionType({
@@ -75,7 +77,9 @@ abstract class MentorToolsClient {
   });
 
   @DELETE('/api/v1/me/mentor/session-types/{id}')
-  Future<void> deactivateSessionType({@Path('id') required String id});
+  Future<void> deactivateSessionType({
+    @Path('id') required String id,
+  });
 
   @GET('/api/v1/me/mentor/booking-requests')
   Future<GetApiV1MeMentorBookingRequestsResponse> bookingRequests({

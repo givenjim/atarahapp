@@ -17,10 +17,9 @@ class CvRenderDto {
     this.readyAt,
     this.error,
   });
-
-  factory CvRenderDto.fromJson(Map<String, Object?> json) =>
-      _$CvRenderDtoFromJson(json);
-
+  
+  factory CvRenderDto.fromJson(Map<String, Object?> json) => _$CvRenderDtoFromJson(json);
+  
   final String id;
   final CvRenderDtoStatus status;
   final DateTime requestedAt;

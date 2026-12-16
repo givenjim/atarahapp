@@ -2,7 +2,10 @@ import { Global, Inject, Injectable, Module, type OnModuleDestroy } from '@nestj
 import { Redis } from 'ioredis';
 import { AppConfigService } from '../config/app-config.service';
 
-export const REDIS = Symbol('REDIS');
+import { CacheService } from './cache.service';
+import { REDIS } from './redis.constants';
+
+export { REDIS };
 
 @Injectable()
 class RedisShutdown implements OnModuleDestroy {
@@ -34,7 +37,8 @@ class RedisShutdown implements OnModuleDestroy {
       },
     },
     RedisShutdown,
+    CacheService,
   ],
-  exports: [REDIS],
+  exports: [REDIS, CacheService],
 })
 export class RedisModule {}

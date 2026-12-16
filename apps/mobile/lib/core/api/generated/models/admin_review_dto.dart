@@ -21,10 +21,9 @@ class AdminReviewDto {
     this.body,
     this.hiddenReason,
   });
-
-  factory AdminReviewDto.fromJson(Map<String, Object?> json) =>
-      _$AdminReviewDtoFromJson(json);
-
+  
+  factory AdminReviewDto.fromJson(Map<String, Object?> json) => _$AdminReviewDtoFromJson(json);
+  
   final String id;
   final String listingId;
   final String listingTitle;

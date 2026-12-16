@@ -8,6 +8,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../core/design_system/design_system.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/notices/app_notice.dart';
+import '../../core/security/device_security.dart';
 
 /// The five-tab shell (Home, Explore, Community, Opportunities, Profile). Each tab keeps its own navigation
 /// stack. Detail, creation and settings screens are routed outside the shell, so the tab bar hides on them
@@ -26,6 +27,22 @@ class AppShell extends ConsumerStatefulWidget {
 class _AppShellState extends ConsumerState<AppShell> {
   Timer? _hideTimer;
 
+  /// The rooted-device advisory is shown once per app run (P3-M6). It warns; it never blocks.
+  static bool _advisedThisRun = false;
+
+  Future<void> _adviseIfCompromised() async {
+    if (_advisedThisRun) return;
+    _advisedThisRun = true;
+    final risky = await ref.read(deviceSecurityProvider).looksCompromised();
+    if (!risky || !mounted) return;
+    ref
+        .read(appNoticeProvider.notifier)
+        .show(
+          'This device looks rooted or jailbroken. Atarah still works, but other apps on it may be able to see '
+          'what you do. Avoid making payments or sharing ID documents on this device.',
+        );
+  }
+
   @override
   void dispose() {
     _hideTimer?.cancel();
@@ -35,6 +52,7 @@ class _AppShellState extends ConsumerState<AppShell> {
   @override
   void initState() {
     super.initState();
+    unawaited(_adviseIfCompromised());
     // Also fires for a notice queued before this shell existed (sign-in completes, then the notice is set).
     ref.listenManual<String?>(appNoticeProvider, fireImmediately: true, (
       _,

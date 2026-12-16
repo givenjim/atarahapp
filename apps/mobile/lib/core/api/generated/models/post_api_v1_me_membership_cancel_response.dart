@@ -10,15 +10,15 @@ part 'post_api_v1_me_membership_cancel_response.g.dart';
 
 @JsonSerializable()
 class PostApiV1MeMembershipCancelResponse {
-  const PostApiV1MeMembershipCancelResponse({required this.data, this.meta});
-
-  factory PostApiV1MeMembershipCancelResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$PostApiV1MeMembershipCancelResponseFromJson(json);
-
+  const PostApiV1MeMembershipCancelResponse({
+    required this.data,
+    this.meta,
+  });
+  
+  factory PostApiV1MeMembershipCancelResponse.fromJson(Map<String, Object?> json) => _$PostApiV1MeMembershipCancelResponseFromJson(json);
+  
   final MembershipViewDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$PostApiV1MeMembershipCancelResponseToJson(this);
+  Map<String, Object?> toJson() => _$PostApiV1MeMembershipCancelResponseToJson(this);
 }

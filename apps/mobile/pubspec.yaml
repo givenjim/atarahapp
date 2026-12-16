@@ -60,6 +60,7 @@ flutter:
   assets:
     - assets/images/
     - assets/brand/
+    - assets/geo/
 
   fonts:
     - family: Plus Jakarta Sans

@@ -46,22 +46,22 @@ export class SearchService {
       ? { page: dto.page, limit: dto.limit }
       : { page: 1, limit: GROUP_PREVIEW };
 
-    const groups: SearchGroupDto[] = [];
-    for (const type of types) {
-      groups.push(
+    // The groups are independent reads: run them together (the all-kinds search was the sum of six queries, P3-M7).
+    const groups: SearchGroupDto[] = await Promise.all(
+      types.map((type) =>
         type === 'creatives'
-          ? await this.creativeGroup(viewerId, q, page)
+          ? this.creativeGroup(viewerId, q, page)
           : type === 'posts'
-            ? await this.postGroup(viewerId, q, page)
+            ? this.postGroup(viewerId, q, page)
             : type === 'opportunities'
-              ? await this.opportunityGroup(viewerId, q, page)
+              ? this.opportunityGroup(viewerId, q, page)
               : type === 'learning'
-                ? await this.learningGroup(viewerId, q, page)
+                ? this.learningGroup(viewerId, q, page)
                 : type === 'marketplace'
-                  ? await this.marketplaceGroup(viewerId, q, page)
-                  : await this.articleGroup(q, page),
-      );
-    }
+                  ? this.marketplaceGroup(viewerId, q, page)
+                  : this.articleGroup(q, page),
+      ),
+    );
     // Counts only: the words searched for are never recorded.
     void this.events.emit({
       type: 'SearchPerformed',

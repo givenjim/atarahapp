@@ -23,10 +23,9 @@ class AdminEvidenceDto {
     this.mimeType,
     this.purgeAfter,
   });
-
-  factory AdminEvidenceDto.fromJson(Map<String, Object?> json) =>
-      _$AdminEvidenceDtoFromJson(json);
-
+  
+  factory AdminEvidenceDto.fromJson(Map<String, Object?> json) => _$AdminEvidenceDtoFromJson(json);
+  
   final String id;
   final VerificationEvidenceType type;
   final String? label;

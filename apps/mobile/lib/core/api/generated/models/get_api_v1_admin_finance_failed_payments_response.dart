@@ -14,14 +14,11 @@ class GetApiV1AdminFinanceFailedPaymentsResponse {
     required this.data,
     this.meta,
   });
-
-  factory GetApiV1AdminFinanceFailedPaymentsResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$GetApiV1AdminFinanceFailedPaymentsResponseFromJson(json);
-
+  
+  factory GetApiV1AdminFinanceFailedPaymentsResponse.fromJson(Map<String, Object?> json) => _$GetApiV1AdminFinanceFailedPaymentsResponseFromJson(json);
+  
   final List<FailedPaymentDto> data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$GetApiV1AdminFinanceFailedPaymentsResponseToJson(this);
+  Map<String, Object?> toJson() => _$GetApiV1AdminFinanceFailedPaymentsResponseToJson(this);
 }

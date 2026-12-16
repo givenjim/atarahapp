@@ -10,15 +10,15 @@ part 'post_api_v1_me_scholarship_withdraw_response.g.dart';
 
 @JsonSerializable()
 class PostApiV1MeScholarshipWithdrawResponse {
-  const PostApiV1MeScholarshipWithdrawResponse({required this.data, this.meta});
-
-  factory PostApiV1MeScholarshipWithdrawResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$PostApiV1MeScholarshipWithdrawResponseFromJson(json);
-
+  const PostApiV1MeScholarshipWithdrawResponse({
+    required this.data,
+    this.meta,
+  });
+  
+  factory PostApiV1MeScholarshipWithdrawResponse.fromJson(Map<String, Object?> json) => _$PostApiV1MeScholarshipWithdrawResponseFromJson(json);
+  
   final ScholarshipApplicationDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$PostApiV1MeScholarshipWithdrawResponseToJson(this);
+  Map<String, Object?> toJson() => _$PostApiV1MeScholarshipWithdrawResponseToJson(this);
 }

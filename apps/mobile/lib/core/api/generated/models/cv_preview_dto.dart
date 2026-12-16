@@ -24,10 +24,9 @@ class CvPreviewDto {
     this.avatarUrl,
     this.summary,
   });
-
-  factory CvPreviewDto.fromJson(Map<String, Object?> json) =>
-      _$CvPreviewDtoFromJson(json);
-
+  
+  factory CvPreviewDto.fromJson(Map<String, Object?> json) => _$CvPreviewDtoFromJson(json);
+  
   final String displayName;
 
   /// The format label shown under the name, e.g. "Creative CV".

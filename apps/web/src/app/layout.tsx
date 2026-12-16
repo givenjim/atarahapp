@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
-import { siteUrl } from '@/lib/site';
+import { ConsentBanner } from '@/components/consent-banner';
+import { SiteFooter } from '@/components/site-footer';
+import { SiteHeader } from '@/components/site-header';
+import { analyticsSrc, siteUrl } from '@/lib/site';
 import './globals.css';
 
 const plusJakarta = localFont({
@@ -21,6 +24,7 @@ export const metadata: Metadata = {
   title: { default: 'Atarah — Create · Connect · Grow', template: '%s · Atarah' },
   description:
     'Atarah is the creative operating layer for Kenyan creatives: one identity, many connected possibilities.',
+  alternates: { types: { 'application/rss+xml': '/rss.xml' } },
   openGraph: { siteName: 'Atarah', type: 'website', locale: 'en_KE' },
   icons: {
     icon: [
@@ -33,12 +37,20 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#FFFFFF', width: 'device-width', initialScale: 1 };
 
-/** The public holding page always uses the light appearance (data-theme="light" pins it). */
+/** The public site always uses the light appearance (data-theme="light" pins it). */
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme="light" className={plusJakarta.variable}>
-      <body style={{ fontFamily: `var(--font-plus-jakarta), var(--at-font-family)` }}>
-        {children}
+      <body style={{ fontFamily: 'var(--font-plus-jakarta), var(--at-font-family)' }}>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <SiteFooter />
+        <ConsentBanner analyticsSrc={analyticsSrc()} />
       </body>
     </html>
   );

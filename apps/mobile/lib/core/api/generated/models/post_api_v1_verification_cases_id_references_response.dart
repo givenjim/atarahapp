@@ -14,14 +14,11 @@ class PostApiV1VerificationCasesIdReferencesResponse {
     required this.data,
     this.meta,
   });
-
-  factory PostApiV1VerificationCasesIdReferencesResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$PostApiV1VerificationCasesIdReferencesResponseFromJson(json);
-
+  
+  factory PostApiV1VerificationCasesIdReferencesResponse.fromJson(Map<String, Object?> json) => _$PostApiV1VerificationCasesIdReferencesResponseFromJson(json);
+  
   final CaseViewDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$PostApiV1VerificationCasesIdReferencesResponseToJson(this);
+  Map<String, Object?> toJson() => _$PostApiV1VerificationCasesIdReferencesResponseToJson(this);
 }

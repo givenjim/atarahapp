@@ -79,8 +79,16 @@ export class AppConfigService {
       from: this.env.ATARAH_EMAIL_FROM,
     };
   }
-  get smsProvider(): 'log' {
+  get smsProvider(): 'log' | 'africastalking' {
     return this.env.ATARAH_SMS_PROVIDER;
+  }
+  /** Africa's Talking credentials (DEC-279); empty unless the provider is configured. */
+  get africasTalking(): { username: string; apiKey: string; senderId: string } {
+    return {
+      username: this.env.AT_USERNAME,
+      apiKey: this.env.AT_API_KEY,
+      senderId: this.env.AT_SENDER_ID,
+    };
   }
   get appLinkBaseUrl(): string {
     return this.env.ATARAH_APP_LINK_BASE_URL.replace(/\/$/, '');
@@ -113,6 +121,17 @@ export class AppConfigService {
         callbackUrl: `${base}/api/v1/webhooks/payments/mpesa/${e.ATARAH_MPESA_CALLBACK_TOKEN}`,
         allowedIps: e.ATARAH_MPESA_CALLBACK_IPS,
       },
+    };
+  }
+  /** AI foundation (P3-M1). The key is never logged or returned. */
+  get ai() {
+    const e = this.env;
+    return {
+      provider: e.ATARAH_AI_PROVIDER,
+      apiKey: e.ATARAH_AI_API_KEY,
+      model: e.ATARAH_AI_MODEL,
+      baseUrl: (e.ATARAH_AI_BASE_URL ?? 'https://api.anthropic.com').replace(/\/$/, ''),
+      timeoutMs: e.ATARAH_AI_TIMEOUT_MS,
     };
   }
   get metricsToken(): string {

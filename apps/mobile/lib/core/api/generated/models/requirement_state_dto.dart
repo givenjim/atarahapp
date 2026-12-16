@@ -16,10 +16,9 @@ class RequirementStateDto {
     required this.count,
     required this.met,
   });
-
-  factory RequirementStateDto.fromJson(Map<String, Object?> json) =>
-      _$RequirementStateDtoFromJson(json);
-
+  
+  factory RequirementStateDto.fromJson(Map<String, Object?> json) => _$RequirementStateDtoFromJson(json);
+  
   final String key;
   final String label;
   final String description;

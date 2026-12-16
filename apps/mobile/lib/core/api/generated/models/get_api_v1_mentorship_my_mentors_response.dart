@@ -10,15 +10,15 @@ part 'get_api_v1_mentorship_my_mentors_response.g.dart';
 
 @JsonSerializable()
 class GetApiV1MentorshipMyMentorsResponse {
-  const GetApiV1MentorshipMyMentorsResponse({required this.data, this.meta});
-
-  factory GetApiV1MentorshipMyMentorsResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$GetApiV1MentorshipMyMentorsResponseFromJson(json);
-
+  const GetApiV1MentorshipMyMentorsResponse({
+    required this.data,
+    this.meta,
+  });
+  
+  factory GetApiV1MentorshipMyMentorsResponse.fromJson(Map<String, Object?> json) => _$GetApiV1MentorshipMyMentorsResponseFromJson(json);
+  
   final List<YourMentorDto> data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$GetApiV1MentorshipMyMentorsResponseToJson(this);
+  Map<String, Object?> toJson() => _$GetApiV1MentorshipMyMentorsResponseToJson(this);
 }

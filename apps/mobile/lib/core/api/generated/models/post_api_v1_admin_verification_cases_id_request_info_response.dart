@@ -14,14 +14,11 @@ class PostApiV1AdminVerificationCasesIdRequestInfoResponse {
     required this.data,
     this.meta,
   });
-
-  factory PostApiV1AdminVerificationCasesIdRequestInfoResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$PostApiV1AdminVerificationCasesIdRequestInfoResponseFromJson(json);
-
+  
+  factory PostApiV1AdminVerificationCasesIdRequestInfoResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminVerificationCasesIdRequestInfoResponseFromJson(json);
+  
   final AdminCaseDetailDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$PostApiV1AdminVerificationCasesIdRequestInfoResponseToJson(this);
+  Map<String, Object?> toJson() => _$PostApiV1AdminVerificationCasesIdRequestInfoResponseToJson(this);
 }

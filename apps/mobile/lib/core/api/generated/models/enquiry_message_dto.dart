@@ -15,10 +15,9 @@ class EnquiryMessageDto {
     required this.fromMe,
     required this.createdAt,
   });
-
-  factory EnquiryMessageDto.fromJson(Map<String, Object?> json) =>
-      _$EnquiryMessageDtoFromJson(json);
-
+  
+  factory EnquiryMessageDto.fromJson(Map<String, Object?> json) => _$EnquiryMessageDtoFromJson(json);
+  
   final String id;
   final String senderId;
   final String body;

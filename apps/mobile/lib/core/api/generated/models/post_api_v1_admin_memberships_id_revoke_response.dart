@@ -14,14 +14,11 @@ class PostApiV1AdminMembershipsIdRevokeResponse {
     required this.data,
     this.meta,
   });
-
-  factory PostApiV1AdminMembershipsIdRevokeResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$PostApiV1AdminMembershipsIdRevokeResponseFromJson(json);
-
+  
+  factory PostApiV1AdminMembershipsIdRevokeResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminMembershipsIdRevokeResponseFromJson(json);
+  
   final AdminMembershipDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$PostApiV1AdminMembershipsIdRevokeResponseToJson(this);
+  Map<String, Object?> toJson() => _$PostApiV1AdminMembershipsIdRevokeResponseToJson(this);
 }

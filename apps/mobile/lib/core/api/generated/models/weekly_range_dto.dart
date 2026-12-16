@@ -13,10 +13,9 @@ class WeeklyRangeDto {
     required this.startMinute,
     required this.endMinute,
   });
-
-  factory WeeklyRangeDto.fromJson(Map<String, Object?> json) =>
-      _$WeeklyRangeDtoFromJson(json);
-
+  
+  factory WeeklyRangeDto.fromJson(Map<String, Object?> json) => _$WeeklyRangeDtoFromJson(json);
+  
   /// ISO weekday: 1 = Monday ... 7 = Sunday.
   final num weekday;
 

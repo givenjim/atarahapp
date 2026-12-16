@@ -55,19 +55,22 @@ final class DiscoverRepositoryProvider
 }
 
 String _$discoverRepositoryHash() =>
-    r'2dab6afb09bb00114695b94dd5373fe407b576a8';
+    r'8eacc7633114e99c56776f1a47bda8ac4e8951d0';
 
-/// The Home tab's one aggregated payload.
+/// The Home tab's one aggregated payload. Stale while revalidating: the copy saved on the device shows at once,
+/// the server's answer replaces it, and offline the saved copy simply stays.
 
 @ProviderFor(homeFeed)
 final homeFeedProvider = HomeFeedProvider._();
 
-/// The Home tab's one aggregated payload.
+/// The Home tab's one aggregated payload. Stale while revalidating: the copy saved on the device shows at once,
+/// the server's answer replaces it, and offline the saved copy simply stays.
 
 final class HomeFeedProvider
-    extends $FunctionalProvider<AsyncValue<HomeDto>, HomeDto, FutureOr<HomeDto>>
-    with $FutureModifier<HomeDto>, $FutureProvider<HomeDto> {
-  /// The Home tab's one aggregated payload.
+    extends $FunctionalProvider<AsyncValue<HomeDto>, HomeDto, Stream<HomeDto>>
+    with $FutureModifier<HomeDto>, $StreamProvider<HomeDto> {
+  /// The Home tab's one aggregated payload. Stale while revalidating: the copy saved on the device shows at once,
+  /// the server's answer replaces it, and offline the saved copy simply stays.
   HomeFeedProvider._()
     : super(
         from: null,
@@ -84,16 +87,16 @@ final class HomeFeedProvider
 
   @$internal
   @override
-  $FutureProviderElement<HomeDto> $createElement($ProviderPointer pointer) =>
-      $FutureProviderElement(pointer);
+  $StreamProviderElement<HomeDto> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
 
   @override
-  FutureOr<HomeDto> create(Ref ref) {
+  Stream<HomeDto> create(Ref ref) {
     return homeFeed(ref);
   }
 }
 
-String _$homeFeedHash() => r'800f6f84fb311c725d38dff597302cc746aabe1e';
+String _$homeFeedHash() => r'f31da217fd760c872baaac24572e855fb9798369';
 
 /// The filters Explore is showing. Kept while the app runs so coming back to the tab finds the same list.
 
@@ -255,7 +258,7 @@ final class ExploreCreativesProvider
   ExploreCreatives create() => ExploreCreatives();
 }
 
-String _$exploreCreativesHash() => r'6bc8e54b9f240a8f655364eb7cc7e99f89854716';
+String _$exploreCreativesHash() => r'5d9039702f56e49074c25959c84f173a8f192682';
 
 abstract class _$ExploreCreatives extends $AsyncNotifier<CreativeList> {
   FutureOr<CreativeList> build();

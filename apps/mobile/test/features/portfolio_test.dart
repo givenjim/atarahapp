@@ -627,11 +627,32 @@ void main() {
       expect(find.text('Waiting to accept'), findsOneWidget);
     });
 
-    testWidgets('the writing helper opens its labelled screen', (t) async {
-      await openApp(t, at: '/portfolio/new/edit');
-      await tapText(t, 'Help me describe this');
-      expect(find.text('Soon · P3'), findsOneWidget);
-    });
+    testWidgets(
+      'the writing helper asks for a title first, then opens the AI sheet',
+      (t) async {
+        final h = await openApp(t, at: '/portfolio/new/edit');
+        await tapText(t, 'Help me describe this');
+        expect(find.text('Soon · P3'), findsNothing);
+        expect(h.ai.generated, isEmpty);
+        expect(
+          find.text(
+            'Add a title and save this project first, then ask for help.',
+          ),
+          findsOneWidget,
+        );
+        await t.enterText(fieldWithLabel('Title'), 'Mama Mboga');
+        await tapText(t, 'Help me describe this');
+        expect(h.ai.generated, ['describeProject']);
+        expect(find.text('AI preview (test mode)'), findsOneWidget);
+        expect(h.ai.applied, isEmpty);
+        await tapText(t, 'Apply');
+        expect(h.ai.applied, ['Mvua video, where I worked as editor.']);
+        expect(
+          find.text('Mvua video, where I worked as editor.'),
+          findsOneWidget,
+        );
+      },
+    );
 
     testWidgets('deleting asks first and removes the project', (t) async {
       final repo = withCatalogue()
@@ -673,12 +694,14 @@ void main() {
     testWidgets('shows each skill with its level, usage and ways to grow it', (
       t,
     ) async {
-      await openApp(t, portfolio: seeded(), at: '/skills');
+      final h = await openApp(t, portfolio: seeded(), at: '/skills');
       expect(find.text('Animation'), findsOneWidget);
       expect(find.text('Advanced · Used in 2 projects'), findsOneWidget);
       expect(find.text('Self-declared'), findsOneWidget);
       await tapText(t, 'Improve this skill');
-      expect(find.text('Soon · P1'), findsOneWidget);
+      // Skill Labs is a real screen (P1), not a "Soon" placeholder.
+      expect(h.path, '/learning');
+      expect(find.text('Soon · P1'), findsNothing);
     });
 
     testWidgets('Verify opens the skill verification screen (P2-M6)', (

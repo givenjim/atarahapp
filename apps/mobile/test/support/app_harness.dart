@@ -4,15 +4,18 @@ import 'package:atarah/core/analytics/analytics.dart';
 import 'package:atarah/core/api/generated/export.dart';
 import 'package:atarah/core/app/app.dart';
 import 'package:atarah/core/appearance/appearance_controller.dart';
+import 'package:atarah/core/auth/session_controller.dart';
 import 'package:atarah/core/config/app_config.dart';
 import 'package:atarah/core/connectivity/connectivity_provider.dart';
 import 'package:atarah/core/content/content_repository.dart';
 import 'package:atarah/core/design_system/design_system.dart';
 import 'package:atarah/core/networking/failures.dart';
+import 'package:atarah/core/offline/action_queue.dart';
 import 'package:atarah/core/providers.dart';
 import 'package:atarah/core/routing/app_router.dart';
 import 'package:atarah/core/storage/secure_storage.dart';
 import 'package:atarah/features/account/account_providers.dart';
+import 'package:atarah/features/ai/ai_providers.dart';
 import 'package:atarah/features/community/community_providers.dart';
 import 'package:atarah/features/community/compose_draft.dart';
 import 'package:atarah/features/community/groups/groups_providers.dart';
@@ -22,6 +25,7 @@ import 'package:atarah/features/learning/learning_cache.dart';
 import 'package:atarah/features/learning/learning_providers.dart';
 import 'package:atarah/features/learning/lesson_players.dart';
 import 'package:atarah/features/marketplace/marketplace_providers.dart';
+import 'package:atarah/features/offline/offline_sync.dart';
 import 'package:atarah/features/onboarding/onboarding_providers.dart';
 import 'package:atarah/features/opportunities/opportunities_providers.dart';
 import 'package:atarah/features/portfolio/portfolio_providers.dart';
@@ -30,10 +34,12 @@ import 'package:atarah/features/settings/two_step_screen.dart'
     show twoStepVerifierProvider;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import 'fake_account.dart';
+import 'fake_ai.dart';
 import 'fake_community.dart';
 import 'fake_discover.dart';
 import 'fake_groups.dart';
@@ -169,12 +175,14 @@ class Harness {
     FakeHelpRepository? help,
     FakeTwoStepVerifier? twoStep,
     FakeLearningRepository? learning,
+    FakeAiRepository? ai,
     this.groups,
     this.people,
     FakeMarketplaceRepository? marketplace,
     Flavor flavor = Flavor.dev,
     this.appearance = AtAppearance.light,
     bool online = true,
+    this.extraOverrides = const [],
   }) : auth = auth ?? FakeAuthRepository(),
        content = content ?? FakeContentRepository(),
        // Most tests are about a member whose profile setup is finished.
@@ -198,6 +206,7 @@ class Harness {
        account = account ?? FakeAccountRepository(),
        help = help ?? FakeHelpRepository(),
        twoStep = twoStep ?? FakeTwoStepVerifier(),
+       ai = ai ?? FakeAiRepository(),
        learning = learning ?? FakeLearningRepository(),
        marketplace = marketplace ?? FakeMarketplaceRepository(),
        analytics = RecordingAnalytics(),
@@ -229,10 +238,18 @@ class Harness {
         helpRepositoryProvider.overrideWithValue(this.help),
         twoStepVerifierProvider.overrideWithValue(this.twoStep),
         learningRepositoryProvider.overrideWithValue(this.learning),
+        aiRepositoryProvider.overrideWithValue(this.ai),
         if (groups != null) groupsRepositoryProvider.overrideWithValue(groups!),
         if (people != null) peopleRepositoryProvider.overrideWithValue(people!),
         marketplaceRepositoryProvider.overrideWithValue(this.marketplace),
         learningCacheProvider.overrideWithValue(LearningCache(learningStorage)),
+        // The offline action queue (P3-M5) is kept in memory so queued actions can be asserted.
+        actionQueueProvider.overrideWith(
+          (ref) => ActionQueue(
+            queueStorage,
+            ref.watch(sessionControllerProvider).value?.id,
+          ),
+        ),
         lessonVideoBuilderProvider.overrideWithValue(videos.build),
         lessonEmbedBuilderProvider.overrideWithValue(embeds.build),
         composeDraftStoreProvider.overrideWithValue(
@@ -254,6 +271,7 @@ class Harness {
         analyticsProvider.overrideWithValue(analytics),
         notificationsRealtimeProvider.overrideWithValue(realtime),
         isOnlineProvider.overrideWith((ref) => Stream.value(online)),
+        ...extraOverrides,
       ],
     );
   }
@@ -277,6 +295,7 @@ class Harness {
   final FakeHelpRepository help;
   final FakeTwoStepVerifier twoStep;
   final FakeLearningRepository learning;
+  final FakeAiRepository ai;
 
   /// Optional: when null the real repositories are used (which fail without a network).
   final FakeGroupsRepository? groups;
@@ -285,6 +304,12 @@ class Harness {
 
   /// The offline copy of what the member is learning, and the players a lesson asked for.
   final MemoryKeyValueStore learningStorage = MemoryKeyValueStore();
+
+  /// Where the offline action queue keeps its entries.
+  final MemoryKeyValueStore queueStorage = MemoryKeyValueStore();
+
+  /// More provider overrides (a test for a feature the harness has no named fake for).
+  final List<Override> extraOverrides;
   final FakeVideoPlayers videos = FakeVideoPlayers();
   final FakeEmbeds embeds = FakeEmbeds();
 

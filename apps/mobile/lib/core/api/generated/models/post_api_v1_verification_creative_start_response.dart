@@ -14,14 +14,11 @@ class PostApiV1VerificationCreativeStartResponse {
     required this.data,
     this.meta,
   });
-
-  factory PostApiV1VerificationCreativeStartResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$PostApiV1VerificationCreativeStartResponseFromJson(json);
-
+  
+  factory PostApiV1VerificationCreativeStartResponse.fromJson(Map<String, Object?> json) => _$PostApiV1VerificationCreativeStartResponseFromJson(json);
+  
   final CaseViewDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$PostApiV1VerificationCreativeStartResponseToJson(this);
+  Map<String, Object?> toJson() => _$PostApiV1VerificationCreativeStartResponseToJson(this);
 }

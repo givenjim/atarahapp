@@ -144,6 +144,7 @@ model Enrolment {
 
   @@unique([userId, courseId])
   @@index([userId, completedAt])
+  @@index([courseId])
   @@map("enrolments")
 }
 
@@ -163,6 +164,7 @@ model LessonProgress {
 
   @@unique([userId, lessonId])
   @@index([userId, updatedAt(sort: Desc)])
+  @@index([lessonId])
   @@map("lesson_progress")
 }
 
@@ -181,6 +183,7 @@ model ContentProgress {
 
   @@unique([userId, contentId])
   @@index([userId, updatedAt(sort: Desc)])
+  @@index([contentId])
   @@map("content_progress")
 }
 

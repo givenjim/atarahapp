@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars (git-ignored). NO secrets here: tokens come from CI secrets / environment variables.
+cloudflare_zone_id  = "REPLACE_WITH_ZONE_ID"
+api_hostname        = "api.atarah.app"
+web_origin          = "https://atarah.app"
+admin_origin        = "https://admin.atarah.app"
+certificate_arn     = "arn:aws:acm:af-south-1:ACCOUNT_ID:certificate/REPLACE"
+image               = "ACCOUNT_ID.dkr.ecr.af-south-1.amazonaws.com/atarah-production-backend:0.0.0"
+supabase_public_url = "https://PROJECT_REF.supabase.co"
+alert_emails        = ["oncall-primary@example.invalid"] # on-call placeholder, see docs/RUNBOOK.md
+redis_mode          = "elasticache" # or "external" (Upstash): then store the URL in the ATARAH_REDIS_URL secret yourself
+supabase_enabled    = false         # true only if Terraform should create the project (owner decision 18)

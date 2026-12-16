@@ -4,9 +4,12 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/api/generated/export.dart';
+import '../../core/connectivity/connectivity_provider.dart';
 import '../../core/design_system/design_system.dart';
+import '../../core/l10n/app_localizations.dart';
 import '../../core/networking/failures.dart';
 import '../../core/routing/routes.dart';
+import '../../core/security/device_security.dart';
 import '../account/account_common.dart' show SubPage;
 import 'payment_models.dart';
 import 'payment_widgets.dart';
@@ -35,11 +38,14 @@ class PaymentScreen extends StatelessWidget {
               ctaLabel: 'Go home',
               onCta: () => context.go(Routes.home),
             )
-          : PaymentFlow(
-              request: req,
-              onPaid: (p) => context.canPop()
-                  ? context.pop(PaymentOutcome(p))
-                  : context.go(Routes.home),
+          // Phone numbers, card redirects and amounts: no screenshots or recordings while this is open (P3-M6).
+          : SecureScreen(
+              child: PaymentFlow(
+                request: req,
+                onPaid: (p) => context.canPop()
+                    ? context.pop(PaymentOutcome(p))
+                    : context.go(Routes.home),
+              ),
             ),
     );
   }
@@ -182,9 +188,14 @@ class _PaymentFlowState extends ConsumerState<PaymentFlow> {
           ],
           const SizedBox(height: 20),
           AtButton(
-            label: PaymentStrings.pay(widget.request.amountLabel),
+            // Paying needs the provider and the server, so it is off while the device is offline.
+            label: ref.watch(isOfflineProvider)
+                ? AppLocalizations.of(context).stOfflineNeedsConnection
+                : PaymentStrings.pay(widget.request.amountLabel),
             loading: submitting,
-            onPressed: submitting ? null : () => _pay(selected),
+            onPressed: submitting || ref.watch(isOfflineProvider)
+                ? null
+                : () => _pay(selected),
           ),
           const SizedBox(height: 20),
           const PaymentSecureNote(),

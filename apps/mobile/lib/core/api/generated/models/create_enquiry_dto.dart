@@ -13,10 +13,9 @@ class CreateEnquiryDto {
     this.budget,
     this.preferredTiming,
   });
-
-  factory CreateEnquiryDto.fromJson(Map<String, Object?> json) =>
-      _$CreateEnquiryDtoFromJson(json);
-
+  
+  factory CreateEnquiryDto.fromJson(Map<String, Object?> json) => _$CreateEnquiryDtoFromJson(json);
+  
   /// What you need.
   final String message;
 

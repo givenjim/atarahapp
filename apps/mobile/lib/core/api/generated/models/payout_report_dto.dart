@@ -15,10 +15,9 @@ class PayoutReportDto {
     required this.to,
     required this.rows,
   });
-
-  factory PayoutReportDto.fromJson(Map<String, Object?> json) =>
-      _$PayoutReportDtoFromJson(json);
-
+  
+  factory PayoutReportDto.fromJson(Map<String, Object?> json) => _$PayoutReportDtoFromJson(json);
+  
   final DateTime from;
   final DateTime to;
   final List<PayoutRowDto> rows;

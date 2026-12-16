@@ -14,14 +14,11 @@ class PostApiV1VerificationSkillsSkillIdStartResponse {
     required this.data,
     this.meta,
   });
-
-  factory PostApiV1VerificationSkillsSkillIdStartResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$PostApiV1VerificationSkillsSkillIdStartResponseFromJson(json);
-
+  
+  factory PostApiV1VerificationSkillsSkillIdStartResponse.fromJson(Map<String, Object?> json) => _$PostApiV1VerificationSkillsSkillIdStartResponseFromJson(json);
+  
   final CaseViewDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$PostApiV1VerificationSkillsSkillIdStartResponseToJson(this);
+  Map<String, Object?> toJson() => _$PostApiV1VerificationSkillsSkillIdStartResponseToJson(this);
 }

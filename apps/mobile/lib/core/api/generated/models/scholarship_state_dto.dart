@@ -17,10 +17,9 @@ class ScholarshipStateDto {
     this.applicationId,
     this.decisionNote,
   });
-
-  factory ScholarshipStateDto.fromJson(Map<String, Object?> json) =>
-      _$ScholarshipStateDtoFromJson(json);
-
+  
+  factory ScholarshipStateDto.fromJson(Map<String, Object?> json) => _$ScholarshipStateDtoFromJson(json);
+  
   /// The status of the latest application, or NONE.
   final ScholarshipStateDtoStatus status;
 

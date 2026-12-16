@@ -40,8 +40,7 @@ part 'admin_marketplace_client.g.dart';
 
 @RestApi()
 abstract class AdminMarketplaceClient {
-  factory AdminMarketplaceClient(Dio dio, {String? baseUrl}) =
-      _AdminMarketplaceClient;
+  factory AdminMarketplaceClient(Dio dio, {String? baseUrl}) = _AdminMarketplaceClient;
 
   /// [q] - Name, handle or email.
   @GET('/api/v1/admin/marketplace/sellers')
@@ -70,8 +69,7 @@ abstract class AdminMarketplaceClient {
   });
 
   @PATCH('/api/v1/admin/marketplace/sellers/{id}/direct-publish')
-  Future<PatchApiV1AdminMarketplaceSellersIdDirectPublishResponse>
-  directPublish({
+  Future<PatchApiV1AdminMarketplaceSellersIdDirectPublishResponse> directPublish({
     @Path('id') required String id,
     @Body() required SetDirectPublishDto body,
   });

@@ -23,10 +23,9 @@ class AdminPaymentEventDto {
     required this.actorId,
     required this.createdAt,
   });
-
-  factory AdminPaymentEventDto.fromJson(Map<String, Object?> json) =>
-      _$AdminPaymentEventDtoFromJson(json);
-
+  
+  factory AdminPaymentEventDto.fromJson(Map<String, Object?> json) => _$AdminPaymentEventDtoFromJson(json);
+  
   final String id;
   final AdminPaymentEventDtoKind kind;
   final AdminPaymentEventDtoSource source;

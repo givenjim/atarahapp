@@ -16,10 +16,9 @@ class CvSectionAudienceDto {
     required this.visibility,
     required this.available,
   });
-
-  factory CvSectionAudienceDto.fromJson(Map<String, Object?> json) =>
-      _$CvSectionAudienceDtoFromJson(json);
-
+  
+  factory CvSectionAudienceDto.fromJson(Map<String, Object?> json) => _$CvSectionAudienceDtoFromJson(json);
+  
   final CvSectionAudienceDtoSection section;
   final CvSectionAudienceDtoVisibility visibility;
 

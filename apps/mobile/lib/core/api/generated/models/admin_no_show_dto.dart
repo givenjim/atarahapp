@@ -10,11 +10,13 @@ part 'admin_no_show_dto.g.dart';
 
 @JsonSerializable()
 class AdminNoShowDto {
-  const AdminNoShowDto({required this.party, required this.reason});
-
-  factory AdminNoShowDto.fromJson(Map<String, Object?> json) =>
-      _$AdminNoShowDtoFromJson(json);
-
+  const AdminNoShowDto({
+    required this.party,
+    required this.reason,
+  });
+  
+  factory AdminNoShowDto.fromJson(Map<String, Object?> json) => _$AdminNoShowDtoFromJson(json);
+  
   final NoShowParty party;
   final String reason;
 

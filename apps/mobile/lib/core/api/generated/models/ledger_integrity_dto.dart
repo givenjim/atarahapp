@@ -15,10 +15,9 @@ class LedgerIntegrityDto {
     required this.feeNetMismatches,
     required this.reconciled,
   });
-
-  factory LedgerIntegrityDto.fromJson(Map<String, Object?> json) =>
-      _$LedgerIntegrityDtoFromJson(json);
-
+  
+  factory LedgerIntegrityDto.fromJson(Map<String, Object?> json) => _$LedgerIntegrityDtoFromJson(json);
+  
   /// Sum of settled payments, all time, minor units.
   final num paymentsMinor;
 

@@ -24,6 +24,10 @@ import '../../features/discover/articles_screen.dart';
 import '../../features/discover/explore_screen.dart';
 import '../../features/discover/home_screen.dart';
 import '../../features/discover/search_screen.dart';
+import '../../features/economy/county_screen.dart';
+import '../../features/economy/economy_screen.dart';
+import '../../features/economy/organisation_screen.dart';
+import '../../features/economy/rising_talent_screen.dart';
 import '../../features/learning/course_screen.dart';
 import '../../features/learning/learning_category_screen.dart';
 import '../../features/learning/learning_hub_screen.dart';
@@ -48,6 +52,7 @@ import '../../features/mentorship/mentors_list_screen.dart';
 import '../../features/mentorship/mentorship_hub_screen.dart';
 import '../../features/mentorship/my_sessions_screen.dart';
 import '../../features/notifications/notifications_screen.dart';
+import '../../features/offline/offline_screen.dart';
 import '../../features/onboarding/onboarding_providers.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/opportunities/my_opportunities_screen.dart';
@@ -165,6 +170,22 @@ GoRouter appRouter(Ref ref) {
       ),
       GoRoute(path: Routes.passport, builder: (_, _) => const PassportScreen()),
       GoRoute(path: Routes.cv, builder: (_, _) => const CvScreen()),
+      GoRoute(path: Routes.economy, builder: (_, _) => const EconomyScreen()),
+      GoRoute(
+        path: Routes.risingTalent,
+        builder: (_, state) =>
+            RisingTalentScreen(county: state.uri.queryParameters['county']),
+      ),
+      GoRoute(
+        path: Routes.county,
+        builder: (_, state) =>
+            CountyScreen(code: state.pathParameters['code'] ?? ''),
+      ),
+      GoRoute(
+        path: Routes.organisation,
+        builder: (_, state) =>
+            OrganisationScreen(id: state.pathParameters['id'] ?? ''),
+      ),
       GoRoute(
         path: Routes.portfolio,
         builder: (_, _) => const PortfolioScreen(),
@@ -269,6 +290,7 @@ GoRouter appRouter(Ref ref) {
       ),
       GoRoute(path: Routes.activity, builder: (_, _) => const ActivityScreen()),
       GoRoute(path: Routes.saved, builder: (_, _) => const SavedScreen()),
+      GoRoute(path: Routes.offline, builder: (_, _) => const OfflineScreen()),
       GoRoute(
         path: Routes.applications,
         builder: (_, _) => const ApplicationsScreen(),
@@ -297,6 +319,8 @@ GoRouter appRouter(Ref ref) {
                     t.json == state.uri.queryParameters['type'],
               )
               .firstOrNull,
+          countyId: state.uri.queryParameters['countyId'],
+          countyName: state.uri.queryParameters['countyName'],
         ),
       ),
       GoRoute(

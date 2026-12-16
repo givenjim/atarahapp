@@ -22,10 +22,9 @@ class EvidenceItemDto {
     this.url,
     this.referenceId,
   });
-
-  factory EvidenceItemDto.fromJson(Map<String, Object?> json) =>
-      _$EvidenceItemDtoFromJson(json);
-
+  
+  factory EvidenceItemDto.fromJson(Map<String, Object?> json) => _$EvidenceItemDtoFromJson(json);
+  
   final String id;
   final VerificationEvidenceType type;
   final String? label;

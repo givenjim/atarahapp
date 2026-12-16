@@ -14,14 +14,11 @@ class PostApiV1AdminMentorshipFeedbackIdRestoreResponse {
     required this.data,
     this.meta,
   });
-
-  factory PostApiV1AdminMentorshipFeedbackIdRestoreResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$PostApiV1AdminMentorshipFeedbackIdRestoreResponseFromJson(json);
-
+  
+  factory PostApiV1AdminMentorshipFeedbackIdRestoreResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminMentorshipFeedbackIdRestoreResponseFromJson(json);
+  
   final AdminFeedbackDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$PostApiV1AdminMentorshipFeedbackIdRestoreResponseToJson(this);
+  Map<String, Object?> toJson() => _$PostApiV1AdminMentorshipFeedbackIdRestoreResponseToJson(this);
 }

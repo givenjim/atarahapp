@@ -10,11 +10,13 @@ part 'get_api_v1_verification_response.g.dart';
 
 @JsonSerializable()
 class GetApiV1VerificationResponse {
-  const GetApiV1VerificationResponse({required this.data, this.meta});
-
-  factory GetApiV1VerificationResponse.fromJson(Map<String, Object?> json) =>
-      _$GetApiV1VerificationResponseFromJson(json);
-
+  const GetApiV1VerificationResponse({
+    required this.data,
+    this.meta,
+  });
+  
+  factory GetApiV1VerificationResponse.fromJson(Map<String, Object?> json) => _$GetApiV1VerificationResponseFromJson(json);
+  
   final VerificationOverviewDto data;
   final dynamic meta;
 

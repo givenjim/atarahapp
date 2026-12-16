@@ -8,11 +8,12 @@ part 'cancel_booking_dto.g.dart';
 
 @JsonSerializable()
 class CancelBookingDto {
-  const CancelBookingDto({this.reason});
-
-  factory CancelBookingDto.fromJson(Map<String, Object?> json) =>
-      _$CancelBookingDtoFromJson(json);
-
+  const CancelBookingDto({
+    this.reason,
+  });
+  
+  factory CancelBookingDto.fromJson(Map<String, Object?> json) => _$CancelBookingDtoFromJson(json);
+  
   final String? reason;
 
   Map<String, Object?> toJson() => _$CancelBookingDtoToJson(this);

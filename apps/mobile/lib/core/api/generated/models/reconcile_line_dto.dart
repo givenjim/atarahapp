@@ -21,10 +21,9 @@ class ReconcileLineDto {
     this.paymentAmountMinor,
     this.paymentStatus,
   });
-
-  factory ReconcileLineDto.fromJson(Map<String, Object?> json) =>
-      _$ReconcileLineDtoFromJson(json);
-
+  
+  factory ReconcileLineDto.fromJson(Map<String, Object?> json) => _$ReconcileLineDtoFromJson(json);
+  
   final num line;
   final String reference;
   final num statementAmountMinor;

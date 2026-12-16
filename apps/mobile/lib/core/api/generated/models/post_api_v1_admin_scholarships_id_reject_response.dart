@@ -14,14 +14,11 @@ class PostApiV1AdminScholarshipsIdRejectResponse {
     required this.data,
     this.meta,
   });
-
-  factory PostApiV1AdminScholarshipsIdRejectResponse.fromJson(
-    Map<String, Object?> json,
-  ) => _$PostApiV1AdminScholarshipsIdRejectResponseFromJson(json);
-
+  
+  factory PostApiV1AdminScholarshipsIdRejectResponse.fromJson(Map<String, Object?> json) => _$PostApiV1AdminScholarshipsIdRejectResponseFromJson(json);
+  
   final AdminScholarshipDto data;
   final dynamic meta;
 
-  Map<String, Object?> toJson() =>
-      _$PostApiV1AdminScholarshipsIdRejectResponseToJson(this);
+  Map<String, Object?> toJson() => _$PostApiV1AdminScholarshipsIdRejectResponseToJson(this);
 }

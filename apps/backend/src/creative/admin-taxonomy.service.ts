@@ -1,3 +1,4 @@
+import { CacheService } from '../redis/cache.service';
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { AuditService } from '../audit/audit.service';
@@ -142,6 +143,7 @@ export class AdminTaxonomyService {
     private readonly audit: AuditService,
     private readonly notifications: NotificationsService,
     private readonly profiles: CreativeProfileService,
+    private readonly cache: CacheService,
   ) {}
 
   async list(kind: TaxonomyKind, q: AdminTaxonomyQueryDto) {
@@ -205,6 +207,7 @@ export class AdminTaxonomyService {
         );
         return row;
       });
+      await this.cache.delByPrefix('taxonomy:');
       return view(await this.reload(kind, created.id), new Map());
     } catch (err) {
       if (isUnique(err)) {
@@ -255,6 +258,7 @@ export class AdminTaxonomyService {
         throw ApiException.conflict('That name is already in use.', { field: 'name' });
       throw err;
     }
+    await this.cache.delByPrefix('taxonomy:');
     return view(await this.reload(kind, id), await cfg.usage(this.prisma));
   }
 
@@ -287,6 +291,7 @@ export class AdminTaxonomyService {
         tx,
       );
     });
+    await this.cache.delByPrefix('taxonomy:');
     return this.list(kind, {
       includeArchived: true,
       ...(cfg.scoped && rows[0]?.disciplineId ? { disciplineId: rows[0].disciplineId } : {}),
@@ -363,6 +368,7 @@ export class AdminTaxonomyService {
       throw err;
     }
     await this.tell(suggestion.userId, suggestion.name, 'APPROVED');
+    await this.cache.delByPrefix('taxonomy:');
     return this.suggestionView(id);
   }
 
@@ -382,6 +388,7 @@ export class AdminTaxonomyService {
       await this.attachToAuthor(tx, suggestion.userId, suggestion.disciplineId, target.id);
     });
     await this.tell(suggestion.userId, suggestion.name, 'MERGED', target.name);
+    await this.cache.delByPrefix('taxonomy:');
     return this.suggestionView(id);
   }
 

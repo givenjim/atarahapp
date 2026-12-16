@@ -17,10 +17,9 @@ class AdminCaseCountDto {
     required this.overdue,
     this.oldestHours,
   });
-
-  factory AdminCaseCountDto.fromJson(Map<String, Object?> json) =>
-      _$AdminCaseCountDtoFromJson(json);
-
+  
+  factory AdminCaseCountDto.fromJson(Map<String, Object?> json) => _$AdminCaseCountDtoFromJson(json);
+  
   final VerificationSubjectType subjectType;
   final num waiting;
   final num underReview;
